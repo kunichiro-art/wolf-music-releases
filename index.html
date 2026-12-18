@@ -17,6 +17,40 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <!-- Real SVG feDisplacementMap Liquid Glass optical refraction filters (populated with analytical lens maps in app.js) -->
+  <svg class="liquid-svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="liquid-glass-pill" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="1.4" result="soft" />
+        <feImage id="lg-map-pill" href="" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="dispMap" />
+        <feDisplacementMap in="soft" in2="dispMap" scale="24" xChannelSelector="R" yChannelSelector="G" result="dispR" />
+        <feDisplacementMap in="soft" in2="dispMap" scale="19" xChannelSelector="R" yChannelSelector="G" result="dispG" />
+        <feDisplacementMap in="soft" in2="dispMap" scale="14" xChannelSelector="R" yChannelSelector="G" result="dispB" />
+        <feColorMatrix in="dispR" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="onlyR" />
+        <feColorMatrix in="dispG" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="onlyG" />
+        <feColorMatrix in="dispB" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="onlyB" />
+        <feBlend in="onlyR" in2="onlyG" mode="screen" result="rg" />
+        <feBlend in="rg" in2="onlyB" mode="screen" result="rgb" />
+        <feImage id="lg-spec-pill" href="" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="specMap" />
+        <feBlend in="rgb" in2="specMap" mode="screen" />
+      </filter>
+      <filter id="liquid-glass-card" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="2.2" result="soft" />
+        <feImage id="lg-map-card" href="" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="dispMap" />
+        <feDisplacementMap in="soft" in2="dispMap" scale="20" xChannelSelector="R" yChannelSelector="G" result="dispR" />
+        <feDisplacementMap in="soft" in2="dispMap" scale="16" xChannelSelector="R" yChannelSelector="G" result="dispG" />
+        <feDisplacementMap in="soft" in2="dispMap" scale="12" xChannelSelector="R" yChannelSelector="G" result="dispB" />
+        <feColorMatrix in="dispR" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="onlyR" />
+        <feColorMatrix in="dispG" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="onlyG" />
+        <feColorMatrix in="dispB" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="onlyB" />
+        <feBlend in="onlyR" in2="onlyG" mode="screen" result="rg" />
+        <feBlend in="rg" in2="onlyB" mode="screen" result="rgb" />
+        <feImage id="lg-spec-card" href="" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="specMap" />
+        <feBlend in="rgb" in2="specMap" mode="screen" />
+      </filter>
+    </defs>
+  </svg>
+
   <a class="skip-link" href="#main-content" data-i18n="skip">Bỏ qua đến nội dung chính</a>
 
   <!-- Ambient Liquid Glass optical backdrop -->

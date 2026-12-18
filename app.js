@@ -638,9 +638,165 @@
     }
   }
 
+  /**
+   * Generate true analytical convex-squircle optical displacement + specular maps
+   * for SVG <feDisplacementMap> Liquid Glass refraction (Chromium backdrop-filter: url(#...)).
+   */
+  function buildLiquidMaps(w, h, radius, bezel) {
+    const disp = document.createElement("canvas");
+    disp.width = w;
+    disp.height = h;
+    const dctx = disp.getContext("2d");
+
+    const spec = document.createElement("canvas");
+    spec.width = w;
+    spec.height = h;
+    const sctx = spec.getContext("2d");
+
+    if (!dctx || !sctx) return null;
+
+    const dImg = dctx.createImageData(w, h);
+    const sImg = sctx.createImageData(w, h);
+    const dd = dImg.data;
+    const sd = sImg.data;
+
+    const hw = w * 0.5;
+    const hh = h * 0.5;
+    const r = Math.min(radius, hw, hh);
+    const bx = hw - r;
+    const by = hh - r;
+
+    for (let y = 0; y < h; y++) {
+      const py = y + 0.5 - hh;
+      for (let x = 0; x < w; x++) {
+        const px = x + 0.5 - hw;
+        const qx = Math.abs(px) - bx;
+        const qy = Math.abs(py) - by;
+        const ox = Math.max(qx, 0);
+        const oy = Math.max(qy, 0);
+        const dist = Math.hypot(ox, oy) + Math.min(Math.max(qx, qy), 0) - r;
+
+        let nx = 0;
+        let ny = 0;
+        const sx = px >= 0 ? 1 : -1;
+        const sy = py >= 0 ? 1 : -1;
+        if (qx > 0 && qy > 0) {
+          const len = Math.max(Math.hypot(qx, qy), 1e-4);
+          nx = (sx * qx) / len;
+          ny = (sy * qy) / len;
+        } else if (qx > qy) {
+          nx = sx;
+        } else {
+          ny = sy;
+        }
+
+        // Convex lens slope along the bezel (zero in flat center, smooth high slope near outer rim)
+        const tRim = Math.max(0, Math.min(1, 1 + dist / bezel));
+        const slope = Math.pow(tRim, 2.2);
+        // Subtle inward droplet magnification + strong Snell edge bend
+        const magX = (-px / hw) * 0.08 * (1 - slope);
+        const magY = (-py / hh) * 0.08 * (1 - slope);
+        const vx = Math.max(-1, Math.min(1, -nx * slope + magX));
+        const vy = Math.max(-1, Math.min(1, -ny * slope + magY));
+
+        const idx = (y * w + x) * 4;
+        dd[idx] = Math.round(128 + vx * 127);
+        dd[idx + 1] = Math.round(128 + vy * 127);
+        dd[idx + 2] = 128;
+        dd[idx + 3] = 255;
+
+        // Opposing diagonal Fresnel specular rim highlight
+        const rimMask = Math.max(0, Math.min(1, (dist + 3.2) / 3.0)) * (dist <= 0.5 ? 1 : 0);
+        const topArc = Math.pow(Math.max(0, -(nx * 0.6 + ny * 0.8)), 1.6);
+        const botArc = Math.pow(Math.max(0, nx * 0.6 + ny * 0.8), 1.9);
+        const lum = Math.min(1, rimMask * (0.14 + 0.72 * topArc + 0.34 * botArc));
+        const sv = Math.round(lum * 255);
+        sd[idx] = sv;
+        sd[idx + 1] = Math.min(255, Math.round(sv * 1.02));
+        sd[idx + 2] = Math.min(255, Math.round(sv * 1.06));
+        sd[idx + 3] = Math.round(lum * 165);
+      }
+    }
+
+    dctx.putImageData(dImg, 0, 0);
+    sctx.putImageData(sImg, 0, 0);
+    return { dispUrl: disp.toDataURL("image/png"), specUrl: spec.toDataURL("image/png") };
+  }
+
+  function initLiquidGlass() {
+    // Only Chromium-family browsers support SVG filter URLs inside backdrop-filter.
+    const isChromium = Boolean(window.chrome) || /edg\/|chrome\/|chromium\//i.test(navigator.userAgent);
+    const supportsUrlBackdrop =
+      typeof CSS !== "undefined" &&
+      CSS.supports &&
+      (CSS.supports("backdrop-filter", "url(#liquid-glass-pill)") ||
+        CSS.supports("-webkit-backdrop-filter", "url(#liquid-glass-pill)"));
+
+    if (isChromium && supportsUrlBackdrop) {
+      const pill = buildLiquidMaps(256, 64, 32, 20);
+      const card = buildLiquidMaps(256, 192, 24, 22);
+      if (pill && card) {
+        const setHref = (id, url) => {
+          const el = document.getElementById(id);
+          if (el) {
+            el.setAttribute("href", url);
+            el.setAttributeNS("http://www.w3.org/1999/xlink", "href", url);
+          }
+        };
+        setHref("lg-map-pill", pill.dispUrl);
+        setHref("lg-spec-pill", pill.specUrl);
+        setHref("lg-map-card", card.dispUrl);
+        setHref("lg-spec-card", card.specUrl);
+        document.documentElement.classList.add("has-svg-liquid");
+      }
+    }
+
+    // Pointer-reactive liquid caustic sheen (skipped for reduced-motion preference)
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return;
+    }
+    let activeCard = null;
+    let rafId = 0;
+    let lastX = 0;
+    let lastY = 0;
+
+    document.addEventListener(
+      "pointermove",
+      (e) => {
+        const el = e.target instanceof Element ? e.target.closest(".glass") : null;
+        if (activeCard && activeCard !== el) {
+          activeCard.style.setProperty("--glow-op", "0");
+        }
+        activeCard = el;
+        if (!activeCard) return;
+        lastX = e.clientX;
+        lastY = e.clientY;
+        if (!rafId) {
+          rafId = window.requestAnimationFrame(() => {
+            rafId = 0;
+            if (!activeCard) return;
+            const rect = activeCard.getBoundingClientRect();
+            activeCard.style.setProperty("--mx", `${(lastX - rect.left).toFixed(1)}px`);
+            activeCard.style.setProperty("--my", `${(lastY - rect.top).toFixed(1)}px`);
+            activeCard.style.setProperty("--glow-op", "1");
+          });
+        }
+      },
+      { passive: true }
+    );
+
+    document.addEventListener("pointerleave", () => {
+      if (activeCard) {
+        activeCard.style.setProperty("--glow-op", "0");
+        activeCard = null;
+      }
+    });
+  }
+
   function init() {
     applyTheme();
     applyStaticCopy();
+    initLiquidGlass();
 
     const themeBtn = document.getElementById("theme-toggle");
     if (themeBtn) {
