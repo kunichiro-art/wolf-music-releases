@@ -1238,12 +1238,31 @@ void main() {
     });
   }
 
+  function compareVersionTags(a, b) {
+    const parse = (tag) =>
+      String(tag || "")
+        .replace(/^v/i, "")
+        .split("-")[0]
+        .split(".")
+        .map((n) => parseInt(n, 10) || 0);
+    const pa = parse(a);
+    const pb = parse(b);
+    const len = Math.max(pa.length, pb.length);
+    for (let i = 0; i < len; i++) {
+      const diff = (pb[i] || 0) - (pa[i] || 0);
+      if (diff !== 0) return diff;
+    }
+    return 0;
+  }
+
   async function loadReleases() {
     try {
       const resp = await fetch(API_URL, { headers: { Accept: "application/vnd.github+json" } });
       if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
       const data = await resp.json();
-      state.releases = Array.isArray(data) ? data : [];
+      state.releases = Array.isArray(data)
+        ? data.slice().sort((a, b) => compareVersionTags(a.tag_name, b.tag_name))
+        : [];
       state.loadError = false;
     } catch {
       state.loadError = true;
