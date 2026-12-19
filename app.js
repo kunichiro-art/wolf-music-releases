@@ -5,14 +5,12 @@
   const API_URL = `https://api.github.com/repos/${REPO}/releases?per_page=6`;
   const RELEASES_URL = `https://github.com/${REPO}/releases`;
   const LATEST_URL = `https://github.com/${REPO}/releases/latest`;
-  const SVG_NS = "http://www.w3.org/2000/svg";
-  const XLINK_NS = "http://www.w3.org/1999/xlink";
 
   const I18N = {
     vi: {
       skip: "Bỏ qua đến nội dung chính",
-      nav_preview: "Giao diện",
       nav_playground: "Thử kính lỏng",
+      nav_preview: "Giao diện",
       nav_download: "Tải xuống",
       nav_features: "Tính năng",
       nav_changelog: "Phiên bản",
@@ -20,29 +18,30 @@
       loading_version: "Đang kiểm tra phiên bản mới nhất…",
       latest_badge: (tag, date) => `Phiên bản mới nhất ${tag} · ${date}`,
       fallback_badge: "Xem bản phát hành mới nhất trên GitHub",
-      hero_title: 'YouTube Music thuần Rust.<br>Khúc xạ thật trong lớp <span class="nowrap">Liquid Glass</span>.',
+      hero_title: "YouTube Music thuần Rust.<br>Kính lỏng bẻ cong ánh sáng.",
       hero_subtitle:
-        "Không Electron. Biên dịch gốc bằng Rust & OpenGL với quang học thấu kính lồi Snell, Discord Rich Presence tích hợp sẵn và tự động cập nhật cho Windows, macOS & Linux.",
+        "Biên dịch gốc bằng Rust & GPU OpenGL — không Electron, khởi động tức thì, đồng bộ tài khoản YouTube Music, Discord Rich Presence tích hợp sẵn và tự động cập nhật.",
       hero_download_loading: "Tải Wolf Music",
       hero_download_for: (os) => `Tải cho ${os}`,
-      hero_try_glass: "Thử kéo kính lỏng",
+      hero_try_glass: "Thử kính WebGL2 trực tiếp",
       hero_platforms_note: "Windows 10/11 (x64) · macOS 11+ (Apple Silicon & Intel) · Linux (x86_64)",
       hero_hint_ready: (name, size, tag) => `${name} · ${size} · Bản ${tag}`,
-      showcase_heading: "Ảnh chụp giao diện thực tế",
+      pg_eyebrow: "WebGL2 Real-Time Optics · 7-Tap Spectral Dispersion",
+      pg_title: "Cầm kéo viên kính lỏng trực tiếp",
+      pg_desc:
+        "Vẽ trực tiếp bằng WebGL2 (không dùng bộ lọc SVG) — kéo thanh trình phát Wolf Music lướt qua lưới ô vuông và các thẻ nhạc màu để thấy đường thẳng uốn cong, tán sắc pha lê và độ co giãn đàn hồi như giọt lỏng.",
+      pg_drag_hint: "Kéo thanh kính này đi quanh khung (hoặc dùng phím mũi tên)",
+      mood_studio: "Studio Grid",
+      mood_vibrant: "Music Pills",
+      mood_light: "Daylight",
+      sc_eyebrow: "Ảnh chụp thực tế trên Desktop",
+      showcase_heading: "Giao diện Wolf Music gốc bằng OpenGL",
       tab_dark: "Tối · Liquid Glass",
       tab_light: "Sáng · Crystal Glass",
       tab_compact: "Menu thu gọn",
-      caption_dark: "Chế độ Tối Liquid Glass — khúc xạ Snell 3D theo đường cong squircle, phản xạ màu ảnh bìa ngay trên viền kính.",
-      caption_light: "Chế độ Sáng Crystal Glass — tự thích ứng độ sáng nền giữ chữ sắc nét, mép kính bẻ cong ảnh bìa tự nhiên.",
+      caption_dark: "Chế độ Tối Liquid Glass — khúc xạ thấu kính theo đường cong vành kính, phản xạ màu ảnh bìa tự nhiên.",
+      caption_light: "Chế độ Sáng Crystal Glass — tự cân bằng độ sáng nền giữ chữ sắc nét, mép kính bẻ cong ảnh bìa tự nhiên.",
       caption_compact: "Thanh điều hướng thu gọn căn giữa tuyệt đối, tối ưu không gian cho album và danh sách phát.",
-      pg_eyebrow: "Quang học thực tế · SVG Convex-Squircle Snell",
-      pg_title: "Kéo thanh kính lỏng qua ảnh bìa",
-      pg_desc:
-        "Cầm kéo thanh trình phát bên dưới trượt qua ảnh bìa và chữ để xem độ bẻ cong thấu kính, ánh phản xạ Fresnel và tán sắc pha lê thời gian thực.",
-      pg_drag_hint: "Kéo thanh kính này đi quanh khung (hoặc dùng phím mũi tên)",
-      mood_wine: "Midnight Wine",
-      mood_prism: "Ocean Prism",
-      mood_daylight: "Daylight Pearl",
       dl_eyebrow: "Tải xuống chính thức",
       dl_title: "Chọn phiên bản cho máy của bạn",
       dl_recommended: "Khuyên dùng",
@@ -55,19 +54,19 @@
       copy: "Sao chép",
       copied: "Đã sao chép",
       feat_eyebrow: "Kiến trúc thuần gốc",
-      feat_title: "Thiết kế tối giản cho trải nghiệm nghe nhạc hằng ngày",
-      f1_title: "Rust thuần & Shader GPU Convex-Squircle",
+      feat_title: "Thiết kế tinh gọn cho trải nghiệm nghe nhạc hằng ngày",
+      f1_title: "Rust thuần & Shader GPU Liquid Glass",
       f1_desc:
-        "Không dùng trình duyệt Electron cồng kềnh. Wolf Music vẽ trực tiếp trên GPU OpenGL theo quang học Snell 3D, phản xạ màu ảnh bìa và tự cân bằng độ sáng nền.",
+        "Không dùng Electron cồng kềnh. Wolf Music vẽ trực tiếp trên GPU OpenGL với quang học vành cung tròn, tán sắc phổ 7 điểm và tự cân bằng độ sáng nền.",
       f2_title: "Âm thanh gốc rodio & EQ 10 băng tần",
       f2_desc:
-        "Giải mã âm thanh chất lượng gốc, hỗ trợ bộ cân bằng EQ 10 băng tần, chuyển tiếp mượt (crossfade), giữ cao độ khi đổi tốc độ và lời bài hát đồng bộ thời gian thực.",
+        "Giải mã âm thanh chất lượng gốc, hỗ trợ EQ 10 băng tần, chuyển tiếp mượt (crossfade), giữ cao độ khi đổi tốc độ và lời bài hát đồng bộ thời gian thực.",
       f3_title: "Discord Rich Presence tích hợp sẵn",
       f3_desc:
-        "Hiển thị bài hát đang phát, ảnh bìa, huy hiệu Wolf Music, thanh tiến trình và nút nghe trên YouTube Music tự động ngay khi mở app — có bản xem trước trực tiếp trong Cài đặt.",
+        "Tự động hiển thị bài hát đang phát, ảnh bìa, huy hiệu Wolf Music, thanh tiến trình và nút nghe trên YouTube Music — có xem trước trực tiếp trong Cài đặt.",
       f4_title: "Tự động cập nhật & xác thực SHA-256",
       f4_desc:
-        "Tự kiểm tra phiên bản mới khi mở app hoặc theo nút trong Cài đặt, tải nền tự động, kiểm tra mã băm SHA-256 và cài đè liền mạch không mất danh sách phát.",
+        "Tự kiểm tra phiên bản mới khi mở app hoặc bấm nút trong Cài đặt, tải nền tự động, xác thực mã băm SHA-256 và cài đè liền mạch không mất danh sách phát.",
       f5_title: "Song ngữ Tiếng Việt & English 100%",
       f5_desc:
         "Toàn bộ giao diện, cài đặt và thông báo được dịch đầy đủ, chuyển đổi linh hoạt giữa Tiếng Việt và Tiếng Anh ngay trong Cài đặt → Chung.",
@@ -112,8 +111,8 @@
     },
     en: {
       skip: "Skip to main content",
-      nav_preview: "Interface",
       nav_playground: "Try Glass",
+      nav_preview: "Interface",
       nav_download: "Download",
       nav_features: "Features",
       nav_changelog: "Releases",
@@ -121,29 +120,30 @@
       loading_version: "Checking latest release…",
       latest_badge: (tag, date) => `Latest release ${tag} · ${date}`,
       fallback_badge: "View latest releases on GitHub",
-      hero_title: 'Native Rust YouTube Music.<br>Real optical <span class="nowrap">Liquid Glass</span>.',
+      hero_title: "Native Rust YouTube Music.<br>Glass that truly bends the light.",
       hero_subtitle:
-        "Zero Electron. Compiled natively in Rust & OpenGL with Convex-Squircle Snell lensing, built-in Discord Rich Presence, and verified auto-updates for Windows, macOS & Linux.",
+        "Compiled natively in Rust & OpenGL — zero Electron, instant launch, full YouTube Music account sync, built-in Discord Rich Presence, and verified auto-updates.",
       hero_download_loading: "Download Wolf Music",
       hero_download_for: (os) => `Download for ${os}`,
-      hero_try_glass: "Try interactive glass",
+      hero_try_glass: "Try live WebGL2 glass",
       hero_platforms_note: "Windows 10/11 (x64) · macOS 11+ (Apple Silicon & Intel) · Linux (x86_64)",
       hero_hint_ready: (name, size, tag) => `${name} · ${size} · Release ${tag}`,
-      showcase_heading: "Real app interface captures",
+      pg_eyebrow: "WebGL2 Real-Time Optics · 7-Tap Spectral Dispersion",
+      pg_title: "Grab and drag the Liquid Glass pill",
+      pg_desc:
+        "Rendered directly in WebGL2 (zero SVG filter artifacts) — slide the Wolf Music player over the grid and vibrant music pills to see circular-bezel bending, 7-tap dispersion, and elastic gel pull.",
+      pg_drag_hint: "Drag this glass pill around the stage (or use arrow keys)",
+      mood_studio: "Studio Grid",
+      mood_vibrant: "Music Pills",
+      mood_light: "Daylight",
+      sc_eyebrow: "Real Desktop Captures",
+      showcase_heading: "Native OpenGL Wolf Music Interface",
       tab_dark: "Dark · Liquid Glass",
       tab_light: "Light · Crystal Glass",
       tab_compact: "Compact Rail",
-      caption_dark: "Dark Liquid Glass — 3D Convex-Squircle Snell refraction with artwork-tinted Fresnel rim bounce.",
-      caption_light: "Light Crystal Glass — adaptive backdrop luminance keeps icons crisp while covers curve cleanly through the rim.",
+      caption_dark: "Dark Liquid Glass — circular-bezel optical refraction with artwork-tinted specular rims.",
+      caption_light: "Light Crystal Glass — adaptive backdrop luminance keeps icons sharp while covers bend cleanly through the rim.",
       caption_compact: "Centered compact sidebar rail maximizing room for albums and playlists.",
-      pg_eyebrow: "Real Optics · Per-Element SVG Convex-Squircle Snell",
-      pg_title: "Drag the Liquid Glass bar across the art",
-      pg_desc:
-        "Grab and slide the floating player across the album covers and typography to watch real-time lens bending, Fresnel specular arcs, and subtle prism dispersion.",
-      pg_drag_hint: "Drag this glass pill around the stage (or use arrow keys)",
-      mood_wine: "Midnight Wine",
-      mood_prism: "Ocean Prism",
-      mood_daylight: "Daylight Pearl",
       dl_eyebrow: "Official builds",
       dl_title: "Choose the package for your system",
       dl_recommended: "Recommended",
@@ -157,9 +157,9 @@
       copied: "Copied",
       feat_eyebrow: "Native architecture",
       feat_title: "Built for speed, clarity, and daily listening",
-      f1_title: "Native Rust & GPU Convex-Squircle Shaders",
+      f1_title: "Native Rust & GPU Liquid Glass Shaders",
       f1_desc:
-        "Zero Electron overhead. Wolf Music renders optical Snell refraction directly on the GPU with artwork-tinted specular rims and adaptive luminance.",
+        "Zero Electron overhead. Wolf Music renders optical circular-bezel refraction, 7-tap spectral dispersion, and adaptive luminance directly on OpenGL.",
       f2_title: "Native rodio Audio & 10-Band EQ",
       f2_desc:
         "Direct decoding with a 10-band equalizer, smooth crossfade, pitch-preserving playback speed, and real-time synced lyrics.",
@@ -218,7 +218,7 @@
       src: "assets/preview-dark.jpg",
       captionKey: "caption_dark",
       altVi: "Giao diện Wolf Music chế độ tối với quang học kính lỏng Liquid Glass",
-      altEn: "Wolf Music dark Apple-grade Liquid Glass interface",
+      altEn: "Wolf Music dark Liquid Glass interface",
     },
     light: {
       src: "assets/preview-light.jpg",
@@ -235,9 +235,9 @@
   };
 
   const DEMO_TRACKS = [
-    { title: "Midnight Echoes", artist: "Wolf Music · 24-bit Lossless" },
-    { title: "Velvet Horizon", artist: "Spatial Synth · Liquid Mix" },
-    { title: "Crystal Rain", artist: "Acoustic Sessions · Live" },
+    { title: "Midnight Echoes", artist: "Wolf Music · WebGL2 Optics" },
+    { title: "Velvet Horizon", artist: "Spatial Synth · 24-bit Lossless" },
+    { title: "Crystal Rain", artist: "Acoustic Sessions · Live Mix" },
   ];
 
   const state = {
@@ -245,6 +245,7 @@
     theme: localStorage.getItem("wolf_theme") || (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"),
     os: detectOS(),
     preview: "dark",
+    mood: "studio",
     trackIdx: 0,
     releases: [],
     loadError: false,
@@ -311,261 +312,206 @@
       .replace(/'/g, "&#39;");
   }
 
-  /**
-   * True Apple Convex-Squircle 3D Snell displacement + anisotropic Fresnel specular map
-   * computed at the EXACT aspect ratio of each element so all 4 edges have equal bezel physics.
-   */
-  function buildConvexSquircleMaps(widthPx, heightPx, radiusPx, bezelPx) {
-    // Keep canvas fast (max 360px on long edge) while strictly preserving exact element aspect ratio!
-    const maxEdge = 360;
-    const scale = Math.min(1, maxEdge / Math.max(widthPx, heightPx, 1));
-    const w = Math.max(32, Math.round(widthPx * scale));
-    const h = Math.max(24, Math.round(heightPx * scale));
-    const r = Math.min(radiusPx * scale, w * 0.5, h * 0.5);
-    const bezel = Math.max(4, Math.min(bezelPx * scale, Math.min(w, h) * 0.46));
+  /* =========================================================================
+   * REAL-TIME WEBGL2 LIQUID GLASS ENGINE (Glisse / onemorethink MIT optics)
+   * Circular-bezel refraction + 7-tap spectral dispersion + inner shading ring
+   * + knife-edge 1.1px studio rim + cursor-leaning Fresnel + warm bottom caustic.
+   * Zero SVG feImage hacks => zero HiDPI seams on any browser or OS scaling.
+   * ========================================================================= */
+  const VERT_SRC = `#version 300 es
+precision highp float;
+out vec2 vUv;
+void main() {
+  vec2 p = vec2((gl_VertexID & 1) * 2, (gl_VertexID >> 1) * 2);
+  vUv = p;
+  gl_Position = vec4(p * 2.0 - 1.0, 0.0, 1.0);
+}`;
 
-    const disp = document.createElement("canvas");
-    disp.width = w;
-    disp.height = h;
-    const dctx = disp.getContext("2d");
+  const FRAG_SRC = `#version 300 es
+precision highp float;
 
-    const spec = document.createElement("canvas");
-    spec.width = w;
-    spec.height = h;
-    const sctx = spec.getContext("2d");
-    if (!dctx || !sctx) return null;
+in vec2 vUv;
+out vec4 outColor;
 
-    const dImg = dctx.createImageData(w, h);
-    const sImg = sctx.createImageData(w, h);
-    const dd = dImg.data;
-    const sd = sImg.data;
+uniform sampler2D uBg;
+uniform vec2 uRes;         // canvas size in CSS px
+uniform vec2 uCenter;      // glass pill center in CSS px (y-down)
+uniform vec2 uHalf;        // glass pill half-width, half-height in CSS px
+uniform float uRadius;     // pill corner radius in CSS px
+uniform float uDpr;        // device pixel ratio
+uniform vec2 uPointer;     // cursor pos in CSS px
+uniform float uHasPtr;     // 1 when pointer inside stage
+uniform float uLightMode;  // 1 for daylight mood, 0 for dark studio/vibrant
+uniform float uStretch;    // gel drag stretch factor (0..1)
+uniform vec2 uDragDir;     // normalized drag direction
 
-    const hw = w * 0.5;
-    const hh = h * 0.5;
-    const bx = hw - r;
-    const by = hh - r;
-    const invEta = 1.0 / 1.48;
+float sdRoundBox(vec2 p, vec2 b, float r) {
+  vec2 q = abs(p) - b + r;
+  return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r;
+}
 
-    for (let y = 0; y < h; y++) {
-      const py = y + 0.5 - hh;
-      for (let x = 0; x < w; x++) {
-        const px = x + 0.5 - hw;
-        const qx = Math.abs(px) - bx;
-        const qy = Math.abs(py) - by;
-        const ox = Math.max(qx, 0);
-        const oy = Math.max(qy, 0);
-        const d = Math.hypot(ox, oy) + Math.min(Math.max(qx, qy), 0) - r;
+float bevelHeight(vec2 local, vec2 halfSz, float radius, float bevel) {
+  float d = sdRoundBox(local, halfSz, radius);
+  float x = clamp(-d / max(bevel, 1.0), 0.0, 1.0);
+  // Smooth circular bevel height: h(x) = sqrt(2x - x^2)
+  return sqrt(max(0.0, (2.0 - x) * x));
+}
 
-        let nx = 0;
-        let ny = 0;
-        const sx = px >= 0 ? 1 : -1;
-        const sy = py >= 0 ? 1 : -1;
-        if (qx > 0 && qy > 0) {
-          const len = Math.max(Math.hypot(qx, qy), 1e-4);
-          nx = (sx * qx) / len;
-          ny = (sy * qy) / len;
-        } else if (qx > qy) {
-          nx = sx;
-        } else {
-          ny = sy;
-        }
+vec3 sampleBg(vec2 posCss, float lod) {
+  vec2 uv = clamp(posCss / uRes, vec2(0.001), vec2(0.999));
+  return textureLod(uBg, uv, lod).rgb;
+}
 
-        const xIn = Math.max(0, Math.min(1, -d / bezel));
-        const u = 1 - xIn;
-        const u2 = u * u;
-        const u4 = u2 * u2;
-        const rawSlope = (u2 * u) / Math.max(Math.pow(Math.max(1 - u4, 1e-4), 0.75), 0.16);
-        const slope = rawSlope / (1 + 0.5 * rawSlope);
+void main() {
+  // CSS-pixel coordinates (origin top-left, matching 2D canvas & DOM)
+  vec2 pos = vec2(vUv.x * uRes.x, (1.0 - vUv.y) * uRes.y);
+  vec3 bg = sampleBg(pos, 0.0);
 
-        // 3D Snell refraction vector: N = normalize(nx*slope, ny*slope, 1)
-        const nLen = Math.hypot(nx * slope, ny * slope, 1);
-        const Nx = (nx * slope) / nLen;
-        const Ny = (ny * slope) / nLen;
-        const Nz = 1 / nLen;
-        const k = Math.max(0, 1 - invEta * invEta * (1 - Nz * Nz));
-        const factor = Math.sqrt(k) - invEta * Nz;
-        const Rx = -factor * Nx;
-        const Ry = -factor * Ny;
-        const Rz = Math.max(0.35, invEta + factor * Nz);
+  vec2 local = pos - uCenter;
+  // Subtle gel deformation while dragging
+  vec2 halfSz = uHalf + vec2(uStretch * 9.0, -uStretch * 2.2);
+  float r = min(uRadius, min(halfSz.x, halfSz.y));
+  float dist = sdRoundBox(local, halfSz, r);
 
-        // Subtle interior dome magnification + Snell bezel displacement
-        const domeX = (-px / hw) * 0.045 * xIn;
-        const domeY = (-py / hh) * 0.045 * xIn;
-        const vx = Math.max(-1, Math.min(1, (Rx / Rz) * 1.45 + domeX));
-        const vy = Math.max(-1, Math.min(1, (Ry / Rz) * 1.45 + domeY));
+  // Soft two-layer shadow outside the glass pill
+  float shadowA = 0.0;
+  if (dist > -1.0) {
+    float sd1 = sdRoundBox(local - vec2(0.0, 12.0), halfSz, r);
+    float sd2 = sdRoundBox(local - vec2(0.0, 22.0), halfSz, r);
+    float s1 = exp(-max(sd1, 0.0) * 0.085) * (uLightMode > 0.5 ? 0.14 : 0.38);
+    float s2 = exp(-max(sd2, 0.0) * 0.038) * (uLightMode > 0.5 ? 0.08 : 0.24);
+    shadowA = clamp(s1 + s2, 0.0, 0.55);
+  }
+  vec3 under = bg * (1.0 - shadowA);
 
-        const idx = (y * w + x) * 4;
-        dd[idx] = Math.round(128 + vx * 127);
-        dd[idx + 1] = Math.round(128 + vy * 127);
-        dd[idx + 2] = 128;
-        dd[idx + 3] = 255;
-
-        // Anisotropic dual-arc Fresnel rim + internal caustic glow (exact 1:1 corner radius)
-        const outerEdge = d <= 0.4 ? Math.max(0, Math.min(1, (d + 2.4 * scale) / (2.2 * scale))) : 0;
-        const caustic = d <= -1.2 * scale ? Math.max(0, Math.min(1, (d + bezel * 0.65) / (bezel * 0.5))) * (1 - outerEdge) : 0;
-        const topArc = Math.pow(Math.max(0, -(nx * 0.58 + ny * 0.81)), 1.9);
-        const botArc = Math.pow(Math.max(0, nx * 0.58 + ny * 0.81), 2.1);
-        const rimVal = outerEdge * (0.06 + 0.78 * topArc + 0.36 * botArc) + caustic * (0.04 + 0.16 * topArc + 0.10 * botArc);
-        const lum = Math.min(1, rimVal);
-        const sv = Math.round(lum * 255);
-        sd[idx] = sv;
-        sd[idx + 1] = Math.min(255, Math.round(sv * 1.01));
-        sd[idx + 2] = Math.min(255, Math.round(sv * 1.04));
-        sd[idx + 3] = Math.round(lum * 155);
-      }
-    }
-
-    dctx.putImageData(dImg, 0, 0);
-    sctx.putImageData(sImg, 0, 0);
-    return { dispUrl: disp.toDataURL("image/png"), specUrl: spec.toDataURL("image/png") };
+  float aa = max(0.75 / max(uDpr, 1.0), 0.65);
+  float mask = 1.0 - smoothstep(-aa, aa, dist);
+  if (mask <= 0.001) {
+    outColor = vec4(under, 1.0);
+    return;
   }
 
-  function createSvgFilter(id, baseScale, blurStd) {
-    const filter = document.createElementNS(SVG_NS, "filter");
-    filter.setAttribute("id", id);
-    filter.setAttribute("x", "0%");
-    filter.setAttribute("y", "0%");
-    filter.setAttribute("width", "100%");
-    filter.setAttribute("height", "100%");
-    filter.setAttribute("color-interpolation-filters", "sRGB");
+  float bevel = min(26.0, min(halfSz.x, halfSz.y) * 0.78);
+  float e = 1.1;
+  float h = bevelHeight(local, halfSz, r, bevel);
+  vec2 gradH = vec2(
+    bevelHeight(local + vec2(e, 0.0), halfSz, r, bevel) - h,
+    bevelHeight(local + vec2(0.0, e), halfSz, r, bevel) - h
+  ) / e;
+  vec3 normal = normalize(vec3(-gradH * 36.0, 1.0));
+  vec2 dir = normalize(vec2(
+    sdRoundBox(local + vec2(e, 0.0), halfSz, r) - dist,
+    sdRoundBox(local + vec2(0.0, e), halfSz, r) - dist
+  ) + 1e-6);
 
-    const add = (tag, attrs) => {
-      const node = document.createElementNS(SVG_NS, tag);
-      for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, String(v));
-      filter.appendChild(node);
-      return node;
-    };
+  // Glisse / onemorethink circular-bezel refraction + crisp optical center magnification
+  float x = clamp(-dist / bevel, 0.0, 1.0);
+  float pull = 26.0 * (1.0 - sqrt(max(0.0, (2.0 - x) * x)));
+  float zoom = 1.075;
+  vec2 base = uCenter + local / zoom - dir * pull;
+  vec2 spread = dir * pull * 0.28;
 
-    add("feGaussianBlur", { in: "SourceGraphic", stdDeviation: blurStd, result: "soft" });
-    const feDisp = add("feImage", { x: 0, y: 0, width: "100%", height: "100%", preserveAspectRatio: "none", result: "dispMap" });
-    add("feDisplacementMap", { in: "soft", in2: "dispMap", scale: (baseScale * 1.12).toFixed(1), xChannelSelector: "R", yChannelSelector: "G", result: "dR" });
-    add("feDisplacementMap", { in: "soft", in2: "dispMap", scale: baseScale.toFixed(1), xChannelSelector: "R", yChannelSelector: "G", result: "dG" });
-    add("feDisplacementMap", { in: "soft", in2: "dispMap", scale: (baseScale * 0.88).toFixed(1), xChannelSelector: "R", yChannelSelector: "G", result: "dB" });
-    add("feColorMatrix", { in: "dR", type: "matrix", values: "1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0", result: "oR" });
-    add("feColorMatrix", { in: "dG", type: "matrix", values: "0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0", result: "oG" });
-    add("feColorMatrix", { in: "dB", type: "matrix", values: "0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0", result: "oB" });
-    add("feBlend", { in: "oR", in2: "oG", mode: "screen", result: "rg" });
-    add("feBlend", { in: "rg", in2: "oB", mode: "screen", result: "rgb" });
-    const feSpec = add("feImage", { x: 0, y: 0, width: "100%", height: "100%", preserveAspectRatio: "none", result: "specMap" });
-    add("feBlend", { in: "rgb", in2: "specMap", mode: "screen" });
-
-    return { filter, feDisp, feSpec };
-  }
-
-  function initPerElementLiquidGlass() {
-    const defs = document.getElementById("liquid-svg-defs");
-    const isChromium = Boolean(window.chrome) || /edg\/|chrome\/|chromium\//i.test(navigator.userAgent);
-    const supportsUrlBackdrop =
-      typeof CSS !== "undefined" &&
-      CSS.supports &&
-      (CSS.supports("backdrop-filter", "url(#x)") || CSS.supports("-webkit-backdrop-filter", "url(#x)"));
-
-    if (defs && isChromium && supportsUrlBackdrop && typeof ResizeObserver !== "undefined") {
-      const registry = new Map();
-      let seq = 0;
-
-      const rebuild = (el) => {
-        const rect = el.getBoundingClientRect();
-        const w = Math.round(rect.width);
-        const h = Math.round(rect.height);
-        if (w < 20 || h < 16) return;
-
-        let entry = registry.get(el);
-        if (entry && Math.abs(entry.w - w) < 4 && Math.abs(entry.h - h) < 4) return;
-
-        const kind = el.getAttribute("data-liquid") || "pill";
-        const bezel = Number(el.getAttribute("data-bezel")) || 18;
-        const scale = Number(el.getAttribute("data-scale")) || 20;
-        const blurStd = kind === "lens" ? 0.85 : el.classList.contains("navbar") ? 2.6 : 1.5;
-
-        if (!entry) {
-          const id = `lg-el-${++seq}`;
-          const built = createSvgFilter(id, scale, blurStd);
-          defs.appendChild(built.filter);
-          entry = { id, feDisp: built.feDisp, feSpec: built.feSpec, w: 0, h: 0 };
-          registry.set(el, entry);
-        }
-
-        const cs = getComputedStyle(el);
-        const rawRadius = parseFloat(cs.borderTopLeftRadius) || Math.min(w, h) * 0.5;
-        const maps = buildConvexSquircleMaps(w, h, rawRadius, bezel);
-        if (!maps) return;
-
-        entry.w = w;
-        entry.h = h;
-        entry.feDisp.setAttribute("href", maps.dispUrl);
-        entry.feDisp.setAttributeNS(XLINK_NS, "href", maps.dispUrl);
-        entry.feSpec.setAttribute("href", maps.specUrl);
-        entry.feSpec.setAttributeNS(XLINK_NS, "href", maps.specUrl);
-
-        const filterVal = `url(#${entry.id}) saturate(1.55) contrast(1.05) brightness(1.04)`;
-        el.style.backdropFilter = filterVal;
-        el.style.webkitBackdropFilter = filterVal;
-        el.classList.add("has-svg-lens");
-      };
-
-      const ro = new ResizeObserver((entries) => {
-        for (const item of entries) rebuild(item.target);
-      });
-
-      document.querySelectorAll("[data-liquid]").forEach((el) => {
-        ro.observe(el);
-        rebuild(el);
-      });
-    }
-
-    // Pointer-reactive caustic glow on glass chrome
-    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    let activeEl = null;
-    let rafId = 0;
-    let px = 0;
-    let py = 0;
-
-    document.addEventListener(
-      "pointermove",
-      (e) => {
-        const el = e.target instanceof Element ? e.target.closest(".glass-chrome") : null;
-        if (activeEl && activeEl !== el) activeEl.style.setProperty("--glow-op", "0");
-        activeEl = el;
-        if (!activeEl) return;
-        px = e.clientX;
-        py = e.clientY;
-        if (!rafId) {
-          rafId = window.requestAnimationFrame(() => {
-            rafId = 0;
-            if (!activeEl) return;
-            const r = activeEl.getBoundingClientRect();
-            activeEl.style.setProperty("--mx", `${(px - r.left).toFixed(1)}px`);
-            activeEl.style.setProperty("--my", `${(py - r.top).toFixed(1)}px`);
-            activeEl.style.setProperty("--glow-op", "1");
-          });
-        }
-      },
-      { passive: true }
+  // 7-tap overlapping spectral chromatic dispersion along the curved bezel (MIT Glisse optics)
+  vec3 glass;
+  float spreadLen = length(spread) * uDpr;
+  if (spreadLen >= 0.30) {
+    float wide = max(log2(max(spreadLen / 3.4, 1.0)), 0.0);
+    vec3 a = sampleBg(base + spread, wide);
+    vec3 b = sampleBg(base + spread * 0.6667, wide);
+    vec3 c = sampleBg(base + spread * 0.3333, wide);
+    vec3 d = sampleBg(base, wide);
+    vec3 f = sampleBg(base - spread * 0.3333, wide);
+    vec3 g = sampleBg(base - spread * 0.6667, wide);
+    vec3 k = sampleBg(base - spread, wide);
+    glass = vec3(
+      (a.r + b.r * 0.6667 + c.r * 0.3333) * 0.5,
+      (b.g * 0.3333 + c.g * 0.6667 + d.g + f.g * 0.6667 + g.g * 0.3333) / 3.0,
+      (f.b * 0.3333 + g.b * 0.6667 + k.b) * 0.5
     );
+  } else {
+    // Crystal-clear sharp interior like liquidglass.onemorethink.dev (grid lines stay razor-sharp)
+    glass = sampleBg(base, 0.0);
   }
 
-  function initPlayground() {
-    const stage = document.getElementById("liquid-stage");
-    const lens = document.getElementById("liquid-lens");
-    if (!stage || !lens) return;
+  // Slight vibrancy boost inside clear crystal glass
+  float luma = dot(glass, vec3(0.2126, 0.7152, 0.0722));
+  glass = max(mix(vec3(luma), glass, 1.38), 0.0);
 
-    // Mood switchers
-    document.querySelectorAll("[data-mood]").forEach((btn) => {
-      if (btn.id === "liquid-stage") return;
-      btn.addEventListener("click", () => {
-        const mood = btn.getAttribute("data-mood") || "wine";
-        stage.setAttribute("data-mood", mood);
-        document.querySelectorAll("button[data-mood]").forEach((b) => {
-          const on = b === btn;
-          b.classList.toggle("is-active", on);
-          b.setAttribute("aria-selected", String(on));
-          b.tabIndex = on ? 0 : -1;
-        });
-      });
-    });
+  // Subtle adaptive glass body veil so track title & controls remain effortless to read
+  float interior = smoothstep(0.08, 0.88, x);
+  if (uLightMode > 0.5) {
+    glass = mix(glass, vec3(0.985, 0.99, 1.0), 0.16 * interior);
+  } else {
+    glass = mix(glass, glass * 0.76 + vec3(0.025), 0.22 * interior);
+  }
 
-    // Demo track controls
+  // Inner 3D shading: rim lip + deep bevel ring (exact onemorethink depth structure)
+  float up = clamp(-dir.y, 0.0, 1.0);
+  float down = clamp(dir.y, 0.0, 1.0);
+  float right = clamp(dir.x, 0.0, 1.0);
+  float left = clamp(-dir.x, 0.0, 1.0);
+  float innerStr = uLightMode > 0.5 ? 0.07 : 0.14;
+
+  float innerBand = smoothstep(bevel * -0.22, bevel * -0.025, dist);
+  glass *= 1.0 - innerBand * (up * 0.9 + left * 0.55 + right * 0.3 + down * 0.15) * innerStr * 1.8;
+
+  float hx = (dist + bevel * 0.44) / (bevel * 0.25);
+  float ring = exp(-hx * hx);
+  glass *= 1.0 - ring * (right * 0.75 + up * 0.5 + left * 0.4 + down * 0.25) * innerStr * 1.2;
+
+  // Knife-edge 1.1px studio rim line + power-6 grazing Fresnel leaning toward pointer
+  float fresnel = pow(clamp(1.0 - normal.z, 0.0, 1.0), 6.0);
+  float rimW = max(1.05, 1.1 / max(uDpr, 1.0));
+  float rimLine = 1.0 - smoothstep(0.0, rimW * 1.55, abs(dist + rimW * 1.5));
+
+  vec2 studioDir = normalize(vec2(-0.55, -0.83));
+  vec2 ptrDir = uHasPtr > 0.5 ? normalize((uPointer - uCenter) + 1e-4) : studioDir;
+  vec2 lightDir = normalize(mix(studioDir, ptrDir, uHasPtr * 0.45));
+
+  float lightCos = dot(dir, lightDir);
+  float facing = clamp(lightCos, 0.0, 1.0);
+  float away = clamp(-lightCos, 0.0, 1.0);
+  float rimDir = facing * facing * 0.92 + away * away * 0.52 + 0.12;
+
+  // Sample surrounding color outside rim for organic colored specular bounce
+  vec3 envSeen = sampleBg(pos + dir * 18.0, 2.2);
+  float envMax = max(envSeen.r, max(envSeen.g, envSeen.b));
+  vec3 bounce = mix(vec3(1.0), envSeen / max(envMax, 1e-3), smoothstep(0.08, 0.55, envMax) * 0.55);
+  vec3 rimCol = mix(vec3(1.0), bounce, down * 0.5 + away * 0.65);
+
+  // Subtle pointer caustic highlight pool when hovering directly on the pill
+  float ptrGlow = 0.0;
+  if (uHasPtr > 0.5) {
+    float pd = length(pos - uPointer);
+    ptrGlow = exp(-(pd * pd) / (135.0 * 135.0)) * 0.14;
+  }
+
+  // Warm bottom internal caustic light
+  float depth = clamp(1.0 - h, 0.0, 1.0);
+  vec3 caustic = vec3(1.0, 0.93, 0.86) * smoothstep(0.68, 0.98, depth) * down * (uLightMode > 0.5 ? 0.18 : 0.24);
+
+  if (uLightMode > 0.5) {
+    glass = mix(glass, vec3(1.0), clamp(rimLine * rimDir * 0.85 + fresnel * facing * 0.45 + ptrGlow, 0.0, 0.92));
+    glass += caustic * 0.45;
+  } else {
+    glass += rimCol * (rimLine * rimDir * 0.68 + fresnel * facing * 0.36) + vec3(ptrGlow) + caustic;
+  }
+
+  // Faint outer dark contact hairline to separate glass cleanly on bright backgrounds
+  float outerHair = 1.0 - smoothstep(0.0, 0.9, abs(dist + 0.3));
+  glass *= 1.0 - outerHair * (uLightMode > 0.5 ? 0.14 : 0.28);
+
+  vec3 finalCol = mix(under, clamp(glass, 0.0, 1.0), mask);
+  outColor = vec4(finalCol, 1.0);
+}`;
+
+  function initWebGL2Playground() {
+    const stage = document.getElementById("webgl-stage");
+    const canvas = document.getElementById("liquid-canvas");
+    const overlay = document.getElementById("lens-overlay");
+    if (!stage || !canvas || !overlay) return;
+
+    // Demo track buttons
     const titleEl = document.getElementById("lens-title");
     const artistEl = document.getElementById("lens-artist");
     const playBtn = document.getElementById("lens-play");
@@ -597,62 +543,384 @@
       });
     }
 
-    // Smooth dragging across the stage (mouse + touch + keyboard arrows)
-    let dragging = false;
-    let pointerId = null;
-    let startX = 0;
-    let startY = 0;
-    let curX = 0;
-    let curY = 0;
-
-    const place = (x, y) => {
-      const sr = stage.getBoundingClientRect();
-      const lr = lens.getBoundingClientRect();
-      const pad = 16;
-      const maxX = Math.max(0, (sr.width - lr.width) * 0.5 - pad);
-      const maxY = Math.max(0, (sr.height - lr.height) * 0.5 - pad - 14);
-      curX = Math.max(-maxX, Math.min(maxX, x));
-      curY = Math.max(-maxY, Math.min(maxY, y));
-      lens.style.transform = `translate(calc(-50% + ${curX.toFixed(1)}px), calc(-50% + ${curY.toFixed(1)}px))`;
-    };
-
-    lens.addEventListener("pointerdown", (e) => {
-      if (e.target instanceof Element && e.target.closest("button")) return;
-      dragging = true;
-      pointerId = e.pointerId;
-      startX = e.clientX - curX;
-      startY = e.clientY - curY;
-      lens.classList.add("is-dragging");
-      lens.setPointerCapture(e.pointerId);
+    // Mood switcher
+    document.querySelectorAll("button[data-mood]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.mood = btn.getAttribute("data-mood") || "studio";
+        stage.setAttribute("data-mood", state.mood);
+        document.querySelectorAll("button[data-mood]").forEach((b) => {
+          const on = b === btn;
+          b.classList.toggle("is-active", on);
+          b.setAttribute("aria-selected", String(on));
+          b.tabIndex = on ? 0 : -1;
+        });
+      });
     });
 
-    lens.addEventListener("pointermove", (e) => {
-      if (!dragging || e.pointerId !== pointerId) return;
-      place(e.clientX - startX, e.clientY - startY);
+    // Interactive pill physics state
+    const pill = {
+      x: 0,
+      y: 0,
+      targetX: 0,
+      targetY: 0,
+      vx: 0,
+      vy: 0,
+      stretch: 0,
+      dragging: false,
+      pointerId: null,
+      grabOffsetX: 0,
+      grabOffsetY: 0,
+      ptrX: 0,
+      ptrY: 0,
+      hasPtr: false,
+      initialized: false,
+    };
+
+    const pillSize = () => {
+      const w = stage.clientWidth < 640 ? 310 : 390;
+      const h = stage.clientWidth < 640 ? 62 : 68;
+      return { w, h };
+    };
+
+    const clampPill = (x, y) => {
+      const { w, h } = pillSize();
+      const padX = w * 0.5 + 16;
+      const padY = h * 0.5 + 16;
+      const maxW = Math.max(padX, stage.clientWidth - padX);
+      const maxH = Math.max(padY, stage.clientHeight - padY - 26);
+      return {
+        x: Math.max(padX, Math.min(maxW, x)),
+        y: Math.max(padY, Math.min(maxH, y)),
+      };
+    };
+
+    const syncOverlay = () => {
+      const { w, h } = pillSize();
+      overlay.style.width = `${w}px`;
+      overlay.style.height = `${h}px`;
+      const scaleX = 1 + pill.stretch * 0.024;
+      const scaleY = 1 - pill.stretch * 0.016;
+      overlay.style.transform = `translate(${(pill.x - w * 0.5).toFixed(2)}px, ${(pill.y - h * 0.5).toFixed(2)}px) scale(${scaleX.toFixed(4)}, ${scaleY.toFixed(4)})`;
+    };
+
+    const resetCenter = () => {
+      pill.x = stage.clientWidth * 0.5;
+      pill.y = stage.clientHeight * 0.5;
+      pill.targetX = pill.x;
+      pill.targetY = pill.y;
+      pill.initialized = true;
+      syncOverlay();
+    };
+
+    // Drag events on overlay AND stage
+    overlay.addEventListener("pointerdown", (e) => {
+      if (e.target instanceof Element && e.target.closest("button")) return;
+      const sr = stage.getBoundingClientRect();
+      pill.dragging = true;
+      pill.pointerId = e.pointerId;
+      pill.grabOffsetX = e.clientX - sr.left - pill.x;
+      pill.grabOffsetY = e.clientY - sr.top - pill.y;
+      overlay.classList.add("is-dragging");
+      overlay.setPointerCapture(e.pointerId);
+    });
+
+    stage.addEventListener("pointermove", (e) => {
+      const sr = stage.getBoundingClientRect();
+      pill.ptrX = e.clientX - sr.left;
+      pill.ptrY = e.clientY - sr.top;
+      pill.hasPtr = true;
+      if (!pill.dragging) return;
+      const next = clampPill(pill.ptrX - pill.grabOffsetX, pill.ptrY - pill.grabOffsetY);
+      pill.targetX = next.x;
+      pill.targetY = next.y;
+    });
+
+    stage.addEventListener("pointerleave", () => {
+      pill.hasPtr = false;
     });
 
     const endDrag = (e) => {
-      if (!dragging || e.pointerId !== pointerId) return;
-      dragging = false;
-      pointerId = null;
-      lens.classList.remove("is-dragging");
+      if (!pill.dragging || e.pointerId !== pill.pointerId) return;
+      pill.dragging = false;
+      pill.pointerId = null;
+      overlay.classList.remove("is-dragging");
     };
-    lens.addEventListener("pointerup", endDrag);
-    lens.addEventListener("pointercancel", endDrag);
+    overlay.addEventListener("pointerup", endDrag);
+    overlay.addEventListener("pointercancel", endDrag);
 
-    lens.addEventListener("keydown", (e) => {
-      const step = 22;
-      if (e.key === "ArrowLeft") { e.preventDefault(); place(curX - step, curY); }
-      else if (e.key === "ArrowRight") { e.preventDefault(); place(curX + step, curY); }
-      else if (e.key === "ArrowUp") { e.preventDefault(); place(curX, curY - step); }
-      else if (e.key === "ArrowDown") { e.preventDefault(); place(curX, curY + step); }
+    overlay.addEventListener("keydown", (e) => {
+      const step = 24;
+      let nx = pill.targetX;
+      let ny = pill.targetY;
+      if (e.key === "ArrowLeft") nx -= step;
+      else if (e.key === "ArrowRight") nx += step;
+      else if (e.key === "ArrowUp") ny -= step;
+      else if (e.key === "ArrowDown") ny += step;
+      else return;
+      e.preventDefault();
+      const c = clampPill(nx, ny);
+      pill.targetX = c.x;
+      pill.targetY = c.y;
     });
+
+    // Initialize WebGL2
+    const gl = canvas.getContext("webgl2", { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: "high-performance" });
+    if (!gl) {
+      overlay.classList.add("is-fallback");
+      resetCenter();
+      return;
+    }
+
+    const compile = (type, src) => {
+      const sh = gl.createShader(type);
+      gl.shaderSource(sh, src);
+      gl.compileShader(sh);
+      if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
+        gl.deleteShader(sh);
+        return null;
+      }
+      return sh;
+    };
+
+    const vs = compile(gl.VERTEX_SHADER, VERT_SRC);
+    const fs = compile(gl.FRAGMENT_SHADER, FRAG_SRC);
+    if (!vs || !fs) {
+      overlay.classList.add("is-fallback");
+      resetCenter();
+      return;
+    }
+
+    const prog = gl.createProgram();
+    gl.attachShader(prog, vs);
+    gl.attachShader(prog, fs);
+    gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+      overlay.classList.add("is-fallback");
+      resetCenter();
+      return;
+    }
+
+    const loc = {
+      bg: gl.getUniformLocation(prog, "uBg"),
+      res: gl.getUniformLocation(prog, "uRes"),
+      center: gl.getUniformLocation(prog, "uCenter"),
+      half: gl.getUniformLocation(prog, "uHalf"),
+      radius: gl.getUniformLocation(prog, "uRadius"),
+      dpr: gl.getUniformLocation(prog, "uDpr"),
+      ptr: gl.getUniformLocation(prog, "uPointer"),
+      hasPtr: gl.getUniformLocation(prog, "uHasPtr"),
+      lightMode: gl.getUniformLocation(prog, "uLightMode"),
+      stretch: gl.getUniformLocation(prog, "uStretch"),
+      dragDir: gl.getUniformLocation(prog, "uDragDir"),
+    };
+
+    const vao = gl.createVertexArray();
+    const tex = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+
+    // Offscreen 2D canvas draws crisp grid + vibrant scrolling music capsules + typography
+    const bgCanvas = document.createElement("canvas");
+    const bctx = bgCanvas.getContext("2d");
+
+    const PILLS = [
+      { label: "After Hours", color: "#e11d48", x: 0.14, y: 0.21, w: 182, speed: 22, studio: true },
+      { label: "Deep Focus", color: "#2563eb", x: 0.44, y: 0.21, w: 168, speed: 22, studio: false },
+      { label: "Golden Hour", color: "#ea580c", x: 0.74, y: 0.21, w: 184, speed: 22, studio: true },
+      { label: "Spatial 24-bit", color: "#7c3aed", x: 0.96, y: 0.21, w: 190, speed: 22, studio: false },
+      { label: "Midnight Synth", color: "#0284c7", x: 0.28, y: 0.50, w: 192, speed: -18, studio: true },
+      { label: "Acoustic Live", color: "#059669", x: 0.56, y: 0.50, w: 186, speed: -18, studio: true },
+      { label: "Liquid Glass", color: "#d97706", x: 0.84, y: 0.50, w: 174, speed: -18, studio: false },
+      { label: "Chill Lo-Fi", color: "#db2777", x: 0.18, y: 0.79, w: 164, speed: 16, studio: false },
+      { label: "Wolf Music", color: "#4f46e5", x: 0.46, y: 0.79, w: 172, speed: 16, studio: true },
+      { label: "Hi-Res Audio", color: "#0d9488", x: 0.76, y: 0.79, w: 178, speed: 16, studio: false },
+    ];
+
+    function roundRectPath(ctx, x, y, w, h, r) {
+      const rr = Math.min(r, w * 0.5, h * 0.5);
+      ctx.beginPath();
+      ctx.moveTo(x + rr, y);
+      ctx.arcTo(x + w, y, x + w, y + h, rr);
+      ctx.arcTo(x + w, y + h, x, y + h, rr);
+      ctx.arcTo(x, y + h, x, y, rr);
+      ctx.arcTo(x, y, x + w, y, rr);
+      ctx.closePath();
+    }
+
+    function drawBackdrop(wCss, hCss, dpr, timeSec) {
+      if (!bctx) return;
+      const bw = Math.max(1, Math.round(wCss * dpr));
+      const bh = Math.max(1, Math.round(hCss * dpr));
+      if (bgCanvas.width !== bw || bgCanvas.height !== bh) {
+        bgCanvas.width = bw;
+        bgCanvas.height = bh;
+      }
+
+      bctx.save();
+      bctx.scale(dpr, dpr);
+
+      const isLight = state.mood === "light";
+      const isVibrant = state.mood === "vibrant";
+
+      // Base surface
+      bctx.fillStyle = isLight ? "#f4f4f7" : "#0e0e10";
+      bctx.fillRect(0, 0, wCss, hCss);
+
+      // Architectural hairline square grid (crisp like liquidglass.onemorethink.dev so bevel bending pops!)
+      const step = 32;
+      bctx.strokeStyle = isLight ? "rgba(0, 0, 0, 0.115)" : "rgba(255, 255, 255, 0.135)";
+      bctx.lineWidth = 1;
+      bctx.beginPath();
+      for (let gx = (wCss % step) * 0.5; gx < wCss; gx += step) {
+        const px = Math.round(gx) + 0.5;
+        bctx.moveTo(px, 0);
+        bctx.lineTo(px, hCss);
+      }
+      for (let gy = (hCss % step) * 0.5; gy < hCss; gy += step) {
+        const py = Math.round(gy) + 0.5;
+        bctx.moveTo(0, py);
+        bctx.lineTo(wCss, py);
+      }
+      bctx.stroke();
+
+      // Bold editorial typography behind glass so users immediately see sharp letters bend & magnify
+      bctx.textAlign = "center";
+      bctx.textBaseline = "middle";
+      bctx.font = `700 ${Math.round(Math.min(wCss * 0.085, 76))}px "Be Vietnam Pro", system-ui, sans-serif`;
+      bctx.fillStyle = isLight ? "rgba(18, 18, 24, 0.14)" : "rgba(255, 255, 255, 0.13)";
+      bctx.fillText("WOLF MUSIC · LIQUID", wCss * 0.5, hCss * 0.34);
+      bctx.fillText("DRAG TO BEND LIGHT", wCss * 0.5, hCss * 0.66);
+
+      // Vibrant scrolling capsule pills straddling the centered glass bezel right on load
+      const pillH = 46;
+      const span = wCss + 240;
+      const pillsToDraw = isVibrant || isLight ? PILLS : PILLS.filter((p) => p.studio);
+
+      for (let i = 0; i < pillsToDraw.length; i++) {
+        const item = pillsToDraw[i];
+        const rawX = ((item.x * span + timeSec * item.speed) % span + span) % span - 120;
+        const py = item.y * hCss - pillH * 0.5;
+
+        bctx.save();
+        bctx.globalAlpha = isVibrant ? 0.96 : isLight ? 0.92 : 0.85;
+        roundRectPath(bctx, rawX, py, item.w, pillH, pillH * 0.5);
+        bctx.fillStyle = item.color;
+        bctx.fill();
+
+        // Crisp white pill label
+        bctx.fillStyle = "#ffffff";
+        bctx.font = '600 14px "Be Vietnam Pro", system-ui, sans-serif';
+        bctx.textAlign = "center";
+        bctx.textBaseline = "middle";
+        bctx.fillText(item.label, rawX + item.w * 0.5, py + pillH * 0.5 + 0.5);
+        bctx.restore();
+      }
+
+      // Soft radial vignette so the grid dissolves gracefully into the card edges
+      const vig = bctx.createRadialGradient(wCss * 0.5, hCss * 0.5, Math.min(wCss, hCss) * 0.26, wCss * 0.5, hCss * 0.5, Math.max(wCss, hCss) * 0.64);
+      if (isLight) {
+        vig.addColorStop(0, "rgba(244, 244, 247, 0)");
+        vig.addColorStop(1, "rgba(244, 244, 247, 0.88)");
+      } else {
+        vig.addColorStop(0, "rgba(14, 14, 16, 0)");
+        vig.addColorStop(1, "rgba(14, 14, 16, 0.90)");
+      }
+      bctx.fillStyle = vig;
+      bctx.fillRect(0, 0, wCss, hCss);
+
+      bctx.restore();
+    }
+
+    const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let lastTs = performance.now();
+    let clock = 0;
+
+    function render(ts) {
+      const dt = Math.min(0.05, Math.max(0.001, (ts - lastTs) / 1000));
+      lastTs = ts;
+      if (!reducedMotion) clock += dt;
+
+      const wCss = stage.clientWidth;
+      const hCss = stage.clientHeight;
+      if (wCss > 0 && hCss > 0) {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const cw = Math.round(wCss * dpr);
+        const ch = Math.round(hCss * dpr);
+        if (canvas.width !== cw || canvas.height !== ch) {
+          canvas.width = cw;
+          canvas.height = ch;
+        }
+
+        if (!pill.initialized) {
+          resetCenter();
+        } else {
+          const clamped = clampPill(pill.targetX, pill.targetY);
+          pill.targetX = clamped.x;
+          pill.targetY = clamped.y;
+          // Spring-damper follow for liquid tactile feel
+          const k = pill.dragging ? 26 : 16;
+          const dx = pill.targetX - pill.x;
+          const dy = pill.targetY - pill.y;
+          pill.vx = dx * k;
+          pill.vy = dy * k;
+          pill.x += pill.vx * dt;
+          pill.y += pill.vy * dt;
+          const speed = Math.hypot(pill.vx, pill.vy);
+          const wantStretch = pill.dragging ? Math.min(1, 0.25 + speed / 900) : Math.min(0.6, speed / 900);
+          pill.stretch += (wantStretch - pill.stretch) * Math.min(1, dt * 14);
+          syncOverlay();
+        }
+
+        drawBackdrop(wCss, hCss, dpr, clock);
+
+        gl.viewport(0, 0, cw, ch);
+        gl.useProgram(prog);
+        gl.bindVertexArray(vao);
+        gl.activeTexture(gl.TEXTURE0);
+        gl.bindTexture(gl.TEXTURE_2D, tex);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, bgCanvas);
+        gl.generateMipmap(gl.TEXTURE_2D);
+
+        const { w: pw, h: ph } = pillSize();
+        const spd = Math.hypot(pill.vx, pill.vy);
+        gl.uniform1i(loc.bg, 0);
+        gl.uniform2f(loc.res, wCss, hCss);
+        gl.uniform2f(loc.center, pill.x, pill.y);
+        gl.uniform2f(loc.half, pw * 0.5, ph * 0.5);
+        gl.uniform1f(loc.radius, ph * 0.5);
+        gl.uniform1f(loc.dpr, dpr);
+        gl.uniform2f(loc.ptr, pill.ptrX, pill.ptrY);
+        gl.uniform1f(loc.hasPtr, pill.hasPtr ? 1.0 : 0.0);
+        gl.uniform1f(loc.lightMode, state.mood === "light" ? 1.0 : 0.0);
+        gl.uniform1f(loc.stretch, pill.stretch);
+        gl.uniform2f(loc.dragDir, spd > 1 ? pill.vx / spd : 1, spd > 1 ? pill.vy / spd : 0);
+
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+      }
+
+      window.requestAnimationFrame(render);
+    }
+
+    resetCenter();
+    window.addEventListener("resize", () => {
+      const c = clampPill(pill.targetX, pill.targetY);
+      pill.targetX = c.x;
+      pill.targetY = c.y;
+      syncOverlay();
+    });
+    window.requestAnimationFrame(render);
   }
 
+  /* =========================================================================
+   * Theme, i18n, Showcase, GitHub Releases Downloader & Changelog
+   * ========================================================================= */
   function applyTheme() {
     document.documentElement.setAttribute("data-theme", state.theme);
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", state.theme === "light" ? "#F2F1F7" : "#07060A");
+    if (meta) meta.setAttribute("content", state.theme === "light" ? "#F5F5F7" : "#0B0B0B");
     localStorage.setItem("wolf_theme", state.theme);
   }
 
@@ -975,8 +1243,7 @@
   function init() {
     applyTheme();
     applyStaticCopy();
-    initPerElementLiquidGlass();
-    initPlayground();
+    initWebGL2Playground();
 
     const themeBtn = document.getElementById("theme-toggle");
     if (themeBtn) {

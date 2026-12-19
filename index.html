@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Wolf Music — YouTube Music Desktop thuần Rust &amp; Apple-Grade Liquid Glass</title>
-  <meta name="description" content="Wolf Music là ứng dụng YouTube Music gốc viết bằng Rust với shader GPU Liquid Glass khúc xạ quang học, Discord Rich Presence và tự động cập nhật cho Windows, macOS và Linux.">
+  <title>Wolf Music — YouTube Music Desktop thuần Rust &amp; Liquid Glass</title>
+  <meta name="description" content="Wolf Music là ứng dụng YouTube Music gốc viết bằng Rust với shader GPU Liquid Glass, Discord Rich Presence và tự động cập nhật cho Windows, macOS và Linux.">
   <meta property="og:title" content="Wolf Music — YouTube Music Desktop thuần Rust &amp; Liquid Glass">
   <meta property="og:description" content="Nhanh, nhẹ, mượt mà với quang học kính lỏng GPU OpenGL, Discord Rich Presence tích hợp sẵn và tự động cập nhật cho Windows, macOS, Linux.">
   <meta property="og:image" content="assets/preview-dark.jpg">
   <meta property="og:type" content="website">
-  <meta name="theme-color" content="#07060a">
+  <meta name="theme-color" content="#0b0b0b">
   <link rel="icon" type="image/png" href="assets/icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,32 +17,23 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <!-- Dynamic per-element exact-dimension SVG Liquid Glass optical filters (managed by ResizeObserver in app.js) -->
-  <svg id="liquid-svg-host" class="liquid-svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
-    <defs id="liquid-svg-defs"></defs>
-  </svg>
-
   <a class="skip-link" href="#main-content" data-i18n="skip">Bỏ qua đến nội dung chính</a>
 
-  <!-- Ambient luminous stage behind the page so scrolling glass chrome genuinely refracts color -->
-  <div class="ambient" aria-hidden="true">
-    <div class="ambient__ribbon ambient__ribbon--a"></div>
-    <div class="ambient__ribbon ambient__ribbon--b"></div>
-    <div class="ambient__ribbon ambient__ribbon--c"></div>
-  </div>
+  <!-- Subtle architectural grid backdrop (inspired by liquidglass.onemorethink.dev) -->
+  <div class="bg-grid" aria-hidden="true"></div>
 
-  <!-- Floating Apple Liquid Glass Navigation Pill -->
+  <!-- Floating Pill Navigation -->
   <header class="header">
     <div class="container header__inner">
-      <nav class="navbar glass-chrome" data-liquid="pill" data-bezel="20" data-scale="22" aria-label="Điều hướng chính">
+      <nav class="navbar glass-pill" aria-label="Điều hướng chính">
         <a class="brand" href="#top">
           <img class="brand__icon" src="assets/icon.png" width="28" height="28" alt="">
           <span class="brand__name">Wolf Music</span>
         </a>
 
         <div class="nav-links">
-          <a class="nav-link" href="#showcase" data-i18n="nav_preview">Giao diện</a>
           <a class="nav-link" href="#playground" data-i18n="nav_playground">Thử kính lỏng</a>
+          <a class="nav-link" href="#showcase" data-i18n="nav_preview">Giao diện</a>
           <a class="nav-link" href="#download" data-i18n="nav_download">Tải xuống</a>
           <a class="nav-link" href="#features" data-i18n="nav_features">Tính năng</a>
           <a class="nav-link" href="#changelog" data-i18n="nav_changelog">Phiên bản</a>
@@ -71,17 +62,17 @@
     <!-- Hero -->
     <section id="top" class="hero">
       <div class="container hero__inner">
-        <a id="version-badge" class="version-pill glass-chrome" data-liquid="pill" data-bezel="14" data-scale="14" href="#changelog" aria-live="polite">
+        <a id="version-badge" class="version-pill glass-pill" href="#changelog" aria-live="polite">
           <span class="version-pill__dot" aria-hidden="true"></span>
           <span id="version-badge-text" data-i18n="loading_version">Đang kiểm tra phiên bản mới nhất…</span>
         </a>
 
         <h1 class="hero__title" data-i18n="hero_title">
-          YouTube Music thuần Rust.<br>Khúc xạ thật trong lớp <span class="nowrap">Liquid Glass</span>.
+          YouTube Music thuần Rust.<br>Kính lỏng bẻ cong ánh sáng.
         </h1>
 
         <p class="hero__subtitle" data-i18n="hero_subtitle">
-          Không Electron. Biên dịch gốc bằng Rust &amp; OpenGL với quang học thấu kính lồi Snell, Discord Rich Presence tích hợp sẵn và tự động cập nhật cho Windows, macOS &amp; Linux.
+          Biên dịch gốc bằng Rust &amp; GPU OpenGL — không Electron, khởi động tức thì, đồng bộ tài khoản YouTube Music, Discord Rich Presence tích hợp sẵn và tự động cập nhật.
         </p>
 
         <div class="hero__actions">
@@ -94,8 +85,8 @@
             <span id="primary-download-label" data-i18n="hero_download_loading">Tải Wolf Music</span>
           </a>
 
-          <a class="btn btn--glass glass-chrome" data-liquid="pill" data-bezel="16" data-scale="18" href="#playground">
-            <span data-i18n="hero_try_glass">Thử kéo kính lỏng</span>
+          <a class="btn btn--ghost glass-pill" href="#playground">
+            <span data-i18n="hero_try_glass">Thử kính WebGL2 trực tiếp</span>
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M5 12h14"></path>
               <path d="m12 5 7 7-7 7"></path>
@@ -109,12 +100,79 @@
       </div>
     </section>
 
-    <!-- Full-Bleed Real App Showcase -->
-    <section id="showcase" class="showcase" aria-labelledby="showcase-heading">
+    <!-- Live Real-Time WebGL2 Liquid Glass Interactive Playground (Zero SVG bugs, true 7-tap spectral bezel optics) -->
+    <section id="playground" class="section section--tight" aria-labelledby="playground-heading">
       <div class="container">
-        <div class="showcase__head">
-          <h2 id="showcase-heading" class="sr-only" data-i18n="showcase_heading">Ảnh chụp giao diện thực tế</h2>
-          <div class="segmented glass-chrome" data-liquid="pill" data-bezel="16" data-scale="16" role="tablist" aria-label="Chế độ xem giao diện Wolf Music">
+        <div class="frame-box">
+          <span class="corner-mark corner-mark--tl" aria-hidden="true"></span>
+          <span class="corner-mark corner-mark--tr" aria-hidden="true"></span>
+          <span class="corner-mark corner-mark--bl" aria-hidden="true"></span>
+          <span class="corner-mark corner-mark--br" aria-hidden="true"></span>
+
+          <div class="section__head section__head--inside">
+            <div>
+              <p class="eyebrow" data-i18n="pg_eyebrow">WebGL2 Real-Time Optics · 7-Tap Spectral Dispersion</p>
+              <h2 id="playground-heading" class="section__title" data-i18n="pg_title">Cầm kéo viên kính lỏng trực tiếp</h2>
+              <p class="section__desc" data-i18n="pg_desc">
+                Vẽ trực tiếp bằng WebGL2 (không dùng bộ lọc SVG) — kéo thanh trình phát Wolf Music lướt qua lưới ô vuông và các thẻ nhạc màu để thấy đường thẳng uốn cong, tán sắc pha lê và độ co giãn đàn hồi như giọt lỏng.
+              </p>
+            </div>
+
+            <div class="segmented glass-pill" role="tablist" aria-label="Bối cảnh thử kính lỏng">
+              <button type="button" role="tab" class="segmented__btn is-active" aria-selected="true" data-mood="studio" data-i18n="mood_studio">Studio Grid</button>
+              <button type="button" role="tab" class="segmented__btn" aria-selected="false" tabindex="-1" data-mood="vibrant" data-i18n="mood_vibrant">Music Pills</button>
+              <button type="button" role="tab" class="segmented__btn" aria-selected="false" tabindex="-1" data-mood="light" data-i18n="mood_light">Daylight</button>
+            </div>
+          </div>
+
+          <div id="webgl-stage" class="webgl-stage" data-mood="studio">
+            <canvas id="liquid-canvas" class="webgl-canvas" aria-hidden="true"></canvas>
+
+            <!-- Accessible interactive foreground controls positioned 1:1 over the WebGL2 glass pill -->
+            <div
+              id="lens-overlay"
+              class="lens-overlay"
+              role="application"
+              tabindex="0"
+              aria-label="Thanh trình phát kính lỏng WebGL2 — kéo bằng chuột, chạm hoặc phím mũi tên"
+            >
+              <div class="lens-overlay__art" aria-hidden="true">
+                <img src="assets/icon.png" width="42" height="42" alt="">
+              </div>
+              <div class="lens-overlay__info">
+                <div id="lens-title" class="lens-overlay__title">Midnight Echoes</div>
+                <div id="lens-artist" class="lens-overlay__artist">Wolf Music · WebGL2 Optics</div>
+              </div>
+              <div class="lens-overlay__controls">
+                <button type="button" id="lens-prev" class="lens-btn" aria-label="Bài trước">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg>
+                </button>
+                <button type="button" id="lens-play" class="lens-btn lens-btn--play" aria-label="Phát / Tạm dừng" aria-pressed="true">
+                  <svg class="lens-icon-pause" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
+                  <svg class="lens-icon-play" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                </button>
+                <button type="button" id="lens-next" class="lens-btn" aria-label="Bài tiếp">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 6h2v12h-2zM6 18l8.5-6L6 6z"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <span class="stage__hint" data-i18n="pg_drag_hint">Kéo thanh kính này đi quanh khung (hoặc dùng phím mũi tên)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Real App Interface Showcase -->
+    <section id="showcase" class="section" aria-labelledby="showcase-heading">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <p class="eyebrow" data-i18n="sc_eyebrow">Ảnh chụp thực tế trên Desktop</p>
+            <h2 id="showcase-heading" class="section__title" data-i18n="showcase_heading">Giao diện Wolf Music gốc bằng OpenGL</h2>
+          </div>
+
+          <div class="segmented glass-pill" role="tablist" aria-label="Chế độ xem giao diện Wolf Music">
             <button type="button" role="tab" id="tab-dark" class="segmented__btn is-active" aria-selected="true" aria-controls="panel-showcase" data-preview="dark" data-i18n="tab_dark">Tối · Liquid Glass</button>
             <button type="button" role="tab" id="tab-light" class="segmented__btn" aria-selected="false" aria-controls="panel-showcase" tabindex="-1" data-preview="light" data-i18n="tab_light">Sáng · Crystal Glass</button>
             <button type="button" role="tab" id="tab-compact" class="segmented__btn" aria-selected="false" aria-controls="panel-showcase" tabindex="-1" data-preview="compact" data-i18n="tab_compact">Menu thu gọn</button>
@@ -122,7 +180,6 @@
         </div>
 
         <div id="panel-showcase" class="showcase__stage" role="tabpanel" aria-labelledby="tab-dark">
-          <div class="showcase__glow" aria-hidden="true"></div>
           <figure class="showcase__window">
             <img
               id="showcase-img"
@@ -134,93 +191,8 @@
             >
           </figure>
           <p id="showcase-caption" class="showcase__caption" data-i18n="caption_dark">
-            Chế độ Tối Liquid Glass — khúc xạ Snell 3D theo đường cong squircle, phản xạ màu ảnh bìa ngay trên viền kính.
+            Chế độ Tối Liquid Glass — khúc xạ thấu kính theo đường cong vành kính, phản xạ màu ảnh bìa tự nhiên.
           </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Interactive Optical Liquid Glass Playground -->
-    <section id="playground" class="section" aria-labelledby="playground-heading">
-      <div class="container">
-        <div class="section__head">
-          <div>
-            <p class="eyebrow" data-i18n="pg_eyebrow">Quang học thực tế · SVG Convex-Squircle Snell</p>
-            <h2 id="playground-heading" class="section__title" data-i18n="pg_title">Kéo thanh kính lỏng qua ảnh bìa</h2>
-            <p class="section__desc" data-i18n="pg_desc">
-              Cầm kéo thanh trình phát bên dưới trượt qua ảnh bìa và chữ để xem độ bẻ cong thấu kính, ánh phản xạ Fresnel và tán sắc pha lê thời gian thực.
-            </p>
-          </div>
-
-          <div class="segmented glass-chrome" data-liquid="pill" data-bezel="14" data-scale="14" role="tablist" aria-label="Bối cảnh thử kính lỏng">
-            <button type="button" role="tab" class="segmented__btn is-active" aria-selected="true" data-mood="wine" data-i18n="mood_wine">Midnight Wine</button>
-            <button type="button" role="tab" class="segmented__btn" aria-selected="false" tabindex="-1" data-mood="prism" data-i18n="mood_prism">Ocean Prism</button>
-            <button type="button" role="tab" class="segmented__btn" aria-selected="false" tabindex="-1" data-mood="daylight" data-i18n="mood_daylight">Daylight Pearl</button>
-          </div>
-        </div>
-
-        <div id="liquid-stage" class="stage" data-mood="wine">
-          <!-- Vivid high-detail artwork backdrop so the floating glass pill visibly bends geometry & colors -->
-          <div class="stage__canvas" aria-hidden="true">
-            <div class="stage__backdrop-text">LIQUID GLASS · SNELL IOR 1.48</div>
-            <div class="stage__cards">
-              <div class="art-tile art-tile--1">
-                <div class="art-tile__vinyl"></div>
-                <span class="art-tile__label">AFTER HOURS</span>
-                <span class="art-tile__sub">Crimson Vinyl · 24-bit</span>
-              </div>
-              <div class="art-tile art-tile--2">
-                <div class="art-tile__ring"></div>
-                <span class="art-tile__label">MIDNIGHT</span>
-                <span class="art-tile__sub">Neon Aurora · Synth</span>
-              </div>
-              <div class="art-tile art-tile--3">
-                <div class="art-tile__bars"><span></span><span></span><span></span><span></span></div>
-                <span class="art-tile__label">GOLDEN HOUR</span>
-                <span class="art-tile__sub">Acoustic · Live Mix</span>
-              </div>
-              <div class="art-tile art-tile--4">
-                <div class="art-tile__prism"></div>
-                <span class="art-tile__label">PRISM PULSE</span>
-                <span class="art-tile__sub">Deep Wave · Spatial</span>
-              </div>
-            </div>
-            <div class="stage__grid-lines"></div>
-          </div>
-
-          <!-- Draggable Real Optical Liquid Glass Mini Player -->
-          <div
-            id="liquid-lens"
-            class="lens-player glass-chrome"
-            data-liquid="lens"
-            data-bezel="24"
-            data-scale="30"
-            role="application"
-            tabindex="0"
-            aria-label="Thanh trình phát kính lỏng có thể kéo thả — dùng chuột, chạm hoặc phím mũi tên để di chuyển"
-          >
-            <div class="lens-player__art" id="lens-art" aria-hidden="true">
-              <img src="assets/icon.png" width="44" height="44" alt="">
-            </div>
-            <div class="lens-player__info">
-              <div id="lens-title" class="lens-player__title">Midnight Echoes</div>
-              <div id="lens-artist" class="lens-player__artist">Wolf Music · Spatial Audio</div>
-            </div>
-            <div class="lens-player__controls">
-              <button type="button" id="lens-prev" class="lens-btn" aria-label="Bài trước">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg>
-              </button>
-              <button type="button" id="lens-play" class="lens-btn lens-btn--play" aria-label="Phát / Tạm dừng" aria-pressed="true">
-                <svg class="lens-icon-pause" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
-                <svg class="lens-icon-play" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-              </button>
-              <button type="button" id="lens-next" class="lens-btn" aria-label="Bài tiếp">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 6h2v12h-2zM6 18l8.5-6L6 6z"/></svg>
-              </button>
-            </div>
-          </div>
-
-          <span class="stage__badge" data-i18n="pg_drag_hint">Kéo thanh kính này đi quanh khung</span>
         </div>
       </div>
     </section>
@@ -233,7 +205,7 @@
             <p class="eyebrow" data-i18n="dl_eyebrow">Tải xuống chính thức</p>
             <h2 id="download-heading" class="section__title" data-i18n="dl_title">Chọn phiên bản cho máy của bạn</h2>
           </div>
-          <div class="os-tabs glass-chrome" data-liquid="pill" data-bezel="16" data-scale="16" role="tablist" aria-label="Hệ điều hành">
+          <div class="os-tabs glass-pill" role="tablist" aria-label="Hệ điều hành">
             <button type="button" role="tab" id="os-tab-windows" class="os-tabs__btn is-active" aria-selected="true" aria-controls="os-panel" data-os="windows">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.548 10.354 4.5v7.058H3V5.548Zm8.423-1.2L21 3v8.558h-9.577V4.348ZM3 12.633h7.354v7.057L3 18.642v-6.009Zm8.423 0H21V21l-9.577-1.348v-7.019Z"/></svg>
               <span>Windows</span>
@@ -270,20 +242,20 @@
       </div>
     </section>
 
-    <!-- Editorial Feature Spec Grid (Clean Apple Typography, Zero Box Clutter) -->
+    <!-- Editorial Feature Spec Grid -->
     <section id="features" class="section" aria-labelledby="features-heading">
       <div class="container">
         <div class="section__head section__head--stack">
           <p class="eyebrow" data-i18n="feat_eyebrow">Kiến trúc thuần gốc</p>
-          <h2 id="features-heading" class="section__title" data-i18n="feat_title">Thiết kế tối giản cho trải nghiệm nghe nhạc hằng ngày</h2>
+          <h2 id="features-heading" class="section__title" data-i18n="feat_title">Thiết kế tinh gọn cho trải nghiệm nghe nhạc hằng ngày</h2>
         </div>
 
         <div class="specs">
           <article class="spec">
             <span class="spec__num" aria-hidden="true">01</span>
-            <h3 class="spec__title" data-i18n="f1_title">Rust thuần &amp; Shader GPU Convex-Squircle</h3>
+            <h3 class="spec__title" data-i18n="f1_title">Rust thuần &amp; Shader GPU Liquid Glass</h3>
             <p class="spec__desc" data-i18n="f1_desc">
-              Không dùng trình duyệt Electron cồng kềnh. Wolf Music vẽ trực tiếp trên GPU OpenGL theo quang học Snell 3D, phản xạ màu ảnh bìa và tự cân bằng độ sáng nền.
+              Không dùng Electron cồng kềnh. Wolf Music vẽ trực tiếp trên GPU OpenGL với quang học vành cung tròn, tán sắc phổ 7 điểm và tự cân bằng độ sáng nền.
             </p>
           </article>
 
@@ -291,7 +263,7 @@
             <span class="spec__num" aria-hidden="true">02</span>
             <h3 class="spec__title" data-i18n="f2_title">Âm thanh gốc rodio &amp; EQ 10 băng tần</h3>
             <p class="spec__desc" data-i18n="f2_desc">
-              Giải mã âm thanh chất lượng gốc, hỗ trợ bộ cân bằng EQ 10 băng tần, chuyển tiếp mượt (crossfade), giữ cao độ khi đổi tốc độ và lời bài hát đồng bộ thời gian thực.
+              Giải mã âm thanh chất lượng gốc, hỗ trợ EQ 10 băng tần, chuyển tiếp mượt (crossfade), giữ cao độ khi đổi tốc độ và lời bài hát đồng bộ thời gian thực.
             </p>
           </article>
 
@@ -299,7 +271,7 @@
             <span class="spec__num" aria-hidden="true">03</span>
             <h3 class="spec__title" data-i18n="f3_title">Discord Rich Presence tích hợp sẵn</h3>
             <p class="spec__desc" data-i18n="f3_desc">
-              Hiển thị bài hát đang phát, ảnh bìa, huy hiệu Wolf Music, thanh tiến trình và nút nghe trên YouTube Music tự động ngay khi mở app — có bản xem trước trực tiếp trong Cài đặt.
+              Tự động hiển thị bài hát đang phát, ảnh bìa, huy hiệu Wolf Music, thanh tiến trình và nút nghe trên YouTube Music — có xem trước trực tiếp trong Cài đặt.
             </p>
           </article>
 
@@ -307,7 +279,7 @@
             <span class="spec__num" aria-hidden="true">04</span>
             <h3 class="spec__title" data-i18n="f4_title">Tự động cập nhật &amp; xác thực SHA-256</h3>
             <p class="spec__desc" data-i18n="f4_desc">
-              Tự kiểm tra phiên bản mới khi mở app hoặc theo nút trong Cài đặt, tải nền tự động, kiểm tra mã băm SHA-256 và cài đè liền mạch không mất danh sách phát.
+              Tự kiểm tra phiên bản mới khi mở app hoặc bấm nút trong Cài đặt, tải nền tự động, xác thực mã băm SHA-256 và cài đè liền mạch không mất danh sách phát.
             </p>
           </article>
 
@@ -338,7 +310,7 @@
             <p class="eyebrow" data-i18n="cl_eyebrow">Lịch sử phát hành</p>
             <h2 id="changelog-heading" class="section__title" data-i18n="cl_title">Các bản cập nhật gần nhất</h2>
           </div>
-          <a class="link-pill glass-chrome" data-liquid="pill" data-bezel="14" data-scale="14" href="https://github.com/kunichiro-art/wolf-music-releases/releases" target="_blank" rel="noopener noreferrer">
+          <a class="link-pill glass-pill" href="https://github.com/kunichiro-art/wolf-music-releases/releases" target="_blank" rel="noopener noreferrer">
             <span data-i18n="cl_view_all">Mở trang Releases</span>
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
           </a>
@@ -369,7 +341,7 @@
     </div>
   </footer>
 
-  <div id="toast" class="toast glass-chrome" role="status" aria-live="polite" hidden></div>
+  <div id="toast" class="toast glass-pill" role="status" aria-live="polite" hidden></div>
 
   <script src="app.js" defer></script>
 </body>
