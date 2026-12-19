@@ -303,6 +303,20 @@
     return state.releases.find((r) => !r.draft && Array.isArray(r.assets) && r.assets.length > 0) || state.releases[0] || null;
   }
 
+  function latestReleaseForOs(os) {
+    return (
+      state.releases.find(
+        (r) =>
+          !r.draft &&
+          Array.isArray(r.assets) &&
+          r.assets.some((a) => {
+            const info = classifyAsset(a);
+            return info && info.os === os;
+          })
+      ) || latestRelease()
+    );
+  }
+
   function escapeHtml(str) {
     return String(str)
       .replace(/&/g, "&amp;")
@@ -979,6 +993,7 @@ void main() {
     if (!badgeText || !primaryBtn || !primaryLabel || !hint) return;
 
     const rel = latestRelease();
+    const osRel = latestReleaseForOs(state.os);
     const osName = state.os === "macos" ? "macOS" : state.os === "linux" ? "Linux" : "Windows";
 
     if (state.loading) {
@@ -999,7 +1014,7 @@ void main() {
 
     badgeText.textContent = t("latest_badge", rel.tag_name, formatDate(rel.published_at));
 
-    const matching = (rel.assets || [])
+    const matching = ((osRel && osRel.assets) || [])
       .map((a) => ({ asset: a, info: classifyAsset(a) }))
       .filter((x) => x.info && x.info.os === state.os)
       .sort((a, b) => a.info.order - b.info.order);
@@ -1010,7 +1025,7 @@ void main() {
       primaryBtn.removeAttribute("target");
       primaryBtn.removeAttribute("rel");
       primaryLabel.textContent = t("hero_download_for", osName);
-      hint.textContent = t("hero_hint_ready", best.asset.name, formatBytes(best.asset.size), rel.tag_name);
+      hint.textContent = t("hero_hint_ready", best.asset.name, formatBytes(best.asset.size), osRel.tag_name);
     } else {
       primaryBtn.href = "#download";
       primaryBtn.removeAttribute("target");
@@ -1036,7 +1051,7 @@ void main() {
     renderInstallNote();
     if (state.loading) return;
 
-    const rel = latestRelease();
+    const rel = latestReleaseForOs(state.os);
     grid.innerHTML = "";
 
     if (!rel || state.loadError) {
