@@ -1,0 +1,434 @@
+[
+    {
+        "tag_name":  "v1.0.4.15",
+        "name":  "Wolf Music 1.0.4.15",
+        "body":  "## Wolf Music 1.0.4.15\n\n### What\u0027s changed\n- chore(release): retry ISCC into fresh staging dir on transient AV lock\n- fix(update): use rate-limit-free static releases.json CDN feed with GitHub API fallback\n- fix(login): auto-heal missing WebView2 Runtime (0x80070002) and add installer bootstrapper + fallback\n- chore(audit): comprehensive code, GPU, UI/Liquid Glass, i18n, updater \u0026 Discord RPC fixes (v1.0.4.13)\n- fix(update): detect Windows install via HKCU/HKLM registry when unins000.exe is missing \u0026 never show .deb copy on Windows\n\n### Downloads (Windows x64)\n- **Windows Installer**: `Wolf-Music-Setup-1.0.4.15.exe`\n- **Windows Portable**: `wolf-music-portable-1.0.4.15.zip`\n- *(macOS \u0026 Linux builds remain available from the previous multi-OS release on the download page.)*",
+        "draft":  false,
+        "prerelease":  false,
+        "published_at":  "2026-12-24T04:53:50Z",
+        "html_url":  "https://github.com/kunichiro-art/wolf-music-releases/releases/tag/v1.0.4.15",
+        "assets":  [
+                       {
+                           "name":  "wolf-music-portable-1.0.4.15.zip",
+                           "size":  21795004,
+                           "digest":  "sha256:a2e52d0bafcc406e640dff201ff64f9c3c541eeb4fada215fa6e12754652992f",
+                           "download_count":  0,
+                           "browser_download_url":  "https://github.com/kunichiro-art/wolf-music-releases/releases/download/v1.0.4.15/wolf-music-portable-1.0.4.15.zip"
+                       },
+                       {
+                           "name":  "Wolf-Music-Setup-1.0.4.15.exe",
+                           "size":  16819410,
+                           "digest":  "sha256:df70e70c0955aecd56a15983a6efc78d38f219821844010576c2eaf169c46063",
+                           "download_count":  0,
+                           "browser_download_url":  "https://github.com/kunichiro-art/wolf-music-releases/releases/download/v1.0.4.15/Wolf-Music-Setup-1.0.4.15.exe"
+                       }
+                   ]
+    },
+    {
+        "tag_name":  "v1.0.4.14",
+        "name":  "Wolf Music 1.0.4.14",
+        "body":  "## Wolf Music 1.0.4.14\n\n### What\u0027s changed\n- fix(login): auto-heal missing WebView2 Runtime (0x80070002) and add installer bootstrapper + fallback\n- chore(audit): comprehensive code, GPU, UI/Liquid Glass, i18n, updater \u0026 Discord RPC fixes (v1.0.4.13)\n- fix(update): detect Windows install via HKCU/HKLM registry when unins000.exe is missing \u0026 never show .deb copy on Windows\n- feat(ui): port onemorethink Liquid Glass buttons, draggable GlassLens, switches \u0026 sliders (100% Rust)\n- chore(ci): stop auto-burning Private Actions minutes \u0026 add local Windows release script\n\n### Downloads (Windows x64)\n- **Windows Installer**: `Wolf-Music-Setup-1.0.4.14.exe`\n- **Windows Portable**: `wolf-music-portable-1.0.4.14.zip`\n- *(macOS \u0026 Linux builds remain available from the previous multi-OS release on the download page.)*",
+        "draft":  false,
+        "prerelease":  false,
+        "published_at":  "2026-12-24T03:59:38Z",
+        "html_url":  "https://github.com/kunichiro-art/wolf-music-releases/releases/tag/v1.0.4.14",
+        "assets":  [
+                       {
+                           "name":  "wolf-music-portable-1.0.4.14.zip",
+                           "size":  21865117,
+                           "digest":  "sha256:d2907af8082a794e148a299417a4358c5c4d507aa2ece06fd0bb1c36230ec581",
+                           "download_count":  1,
+                           "browser_download_url":  "https://github.com/kunichiro-art/wolf-music-releases/releases/download/v1.0.4.14/wolf-music-portable-1.0.4.14.zip"
+                       },
+                       {
+                           "name":  "Wolf-Music-Setup-1.0.4.14.exe",
+                           "size":  16837893,
+                           "digest":  "sha256:b9662c7a12170c5787e1a73effc22f048cf89e9b0a8cfe0ec1f6730a3ede07fc",
+                           "download_count":  2,
+                           "browser_download_url":  "https://github.com/kunichiro-art/wolf-music-releases/releases/download/v1.0.4.14/Wolf-Music-Setup-1.0.4.14.exe"
+                       }
+                   ]
+    },
+    {
+        "tag_name":  "v1.0.4.13",
+        "name":  "Wolf Music 1.0.4.13",
+        "body":  "## Wolf Music 1.0.4.13\n\n### What\u0027s changed\n- chore(audit): comprehensive code, GPU, UI/Liquid Glass, i18n, updater \u0026 Discord RPC fixes (v1.0.4.13)\n- fix(update): detect Windows install via HKCU/HKLM registry when unins000.exe is missing \u0026 never show .deb copy on Windows\n- feat(ui): port onemorethink Liquid Glass buttons, draggable GlassLens, switches \u0026 sliders (100% Rust)\n- chore(ci): stop auto-burning Private Actions minutes \u0026 add local Windows release script\n- feat(glass): port 7-tap Glisse/onemorethink circular-bezel Liquid Glass optics\n\n### Downloads (Windows x64)\n- **Windows Installer**: `Wolf-Music-Setup-1.0.4.13.exe`\n- **Windows Portable**: `wolf-music-portable-1.0.4.13.zip`\n- *(macOS \u0026 Linux builds remain available from the previous multi-OS release on the download page.)*",
+        "draft":  false,
+        "prerelease":  false,
+        "published_at":  "2026-12-21T09:25:42Z",
+        "html_url":  "https://github.com/kunichiro-art/wolf-music-releases/releases/tag/v1.0.4.13",
+        "assets":  [
+                       {
+                           "name":  "wolf-music-portable-1.0.4.13.zip",
+                           "size":  21864217,
+                           "digest":  "sha256:e4a48dd2352a0655cd42d8bd3c3a7e05ea0bc6e9f7646a9c4e3bc7d4e9bff0c7",
+                           "download_count":  1,
+                           "browser_download_url":  "https://github.com/kunichiro-art/wolf-music-releases/releases/download/v1.0.4.13/wolf-music-portable-1.0.4.13.zip"
+                       },
+                       {
+                           "name":  "Wolf-Music-Setup-1.0.4.13.exe",
+                           "size":  16844278,
+                           "digest":  "sha256:8557a9cbf7bacef06373693a233161648bd9cb0d78f2c538d4ce3dabf19400c5",
+                           "download_count":  4,
+                           "browser_download_url":  "https://github.com/kunichiro-art/wolf-music-releases/releases/download/v1.0.4.13/Wolf-Music-Setup-1.0.4.13.exe"
+                       }
+                   ]
+    },
+    {
+        "tag_name":  "v1.0.4.9",
+        "name":  "Wolf Music 1.0.4.9",
+        "body":  "## Wolf Music 1.0.4.9\n\n### Thay đổi gần nhất / Recent changes\n- feat(glass): Apple-grade Convex Squircle Snell Liquid Glass, adaptive luminance, colored specular bounce, and glass mood chips\n- feat(glass): true optical Liquid Glass shader (dual sharp/blur Snell lensing, RGB prism, pointer caustics, elastic pill)\n- fix(discord): serve Wolf Music badge icons from public wolf-music-releases repo\n- feat(v1.0.4): auto-publish releases on every main push to public wolf-music-releases repo\n- fix(v1.0.3): fix macOS/Linux/Windows CI, center collapsed sidebar, enable Discord RPC\n- feat(v1.0.2): Windows/macOS/Linux release pipeline, always-on Check for Updates button \u0026 fast startup prompt\n- fix(v1.0.1): Song/Video switch symmetry \u0026 contrast, 100% Vietnamese i18n, vi/en language picker, ThinLTO\n- Update README to focus on YouTube Music only\n",
+        "draft":  false,
+        "prerelease":  false,
+        "published_at":  "2026-12-19T02:46:34Z",
+        "html_url":  "https://github.com/kunichiro-art/wolf-music-releases/releases/tag/v1.0.4.9",
+        "assets":  [
+                       {
+                           "name":  "wolf-music-1.0.4.9-linux-x86_64.AppImage",
+                           "size":  25360888,
+                           "digest":  "sha256:030391b32c914f719474269d9a3adcb7d54b5a875b10be45acbf93271406d0d2",
+                           "download_count":  1,
+                           "browser_download_url":  "https://github.com/kunichiro-art/wolf-music-releases/releases/download/v1.0.4.9/wolf-music-1.0.4.9-linux-x86_64.AppImage"
+                       },
+                       {
+                           "name":  "wolf-music-1.0.4.9-linux-x86_64.tar.gz",
+                           "size":  26831137,
+                           "digest":  "sha256:9edfd32ac1bf22811ccbe86dae8ac4a5d7971edfca1b1c0c6f9014fac095e25e",
+                           "download_count":  1,
+                           "browser_download_url":  "https://github.com/kunichiro-art/wolf-music-releases/releases/download/v1.0.4.9/wolf-music-1.0.4.9-linux-x86_64.tar.gz"
+                       },
+                       {
+                           "name":  "wolf-music-portable-1.0.4.9-linux-x86_64.tar.gz",
+                           "size":  26663609,
+                           "digest":  "sha256:90214296898deaaf171961c3a1e63ec55d7ab2add341cc67355d439dd874fd3d",
+                           "download_count":  1,
+                           "browser_download_url":  "https://github.com/kunichiro-art/wolf-music-releases/releases/download/v1.0.4.9/wolf-music-portable-1.0.4.9-linux-x86_64.tar.gz"
+                       },
+                       {
+                           "name":  "wolf-music-portable-1.0.4.9-macos-aarch64.zip",
+                           "size":  19654216,
+                           "digest":  "sha256:7793930bbeb79816644eb32f4a602482797844ffdde901cec96ebe5fe890d1b7",
+                           "download_count":  1,
+                           "browser_download_url":  "https://github.com/kunichiro-art/wolf-music-releases/releases/download/v1.0.4.9/wolf-music-portable-1.0.4.9-macos-aarch64.zip"
+                       },
+                       {
+                           "name":  "wolf-music-portable-1.0.4.9-macos-x86_64.zip",
+                           "size":  21518644,
+                           "digest":  "sha256:327e6c7ae8353fb4daa185dda84e6c6793eb70ed78e0dcf62e7351688cb45e80",
+                           "download_count":  1,
+                           "browser_download_url":  "https://github.com/kunichiro-art/wolf-music-releases/releases/download/v1.0.4.9/wolf-music-portable-1.0.4.9-macos-x86_64.zip"
+                       },
+                       {
+                           "name":  "wolf-music-portable-1.0.4.9.zip",
+                           "size":  21821646,
+                           "digest":  "sha256:784ee101d4e5a314af362b1b62a1c1678743f2ed0172fe3bf0d22a635e0364d1",
+                           "download_count":  1,
+                           "browser_download_url":  "https://github.com/kunichiro-art/wolf-music-releases/releases/download/v1.0.4.9/wolf-music-portable-1.0.4.9.zip"
+                       },
+                       {
+                           "name":  "wolf-music-setup-1.0.4.9-macos-aarch64.dmg",
+                           "size":  21309310,
+                           "digest":  "sha256:5dedfbabbb3140e99516517aed875a56d5c732241f2c91a52ed05c2ffd6cd8ad",
+                           "download_count":  1,
+                           "browser_download_url":  "https://github.com/kunichiro-art/wolf-music-releases/releases/download/v1.0.4.9/wolf-music-setup-1.0.4.9-macos-aarch64.dmg"
+                       },
+                       {
+                           "name":  "wolf-music-setup-1.0.4.9-macos-x86_64.dmg",
+                           "size":  23478847,
+                           "digest":  "sha256:ed1191e6281568b85cf3d92a7d1c245a04e5dff6c5fc18e985394151dd1f33bc",
+                           "download_count":  1,
+                           "browser_download_url":  "https://github.com/kunichiro-art/wolf-music-releases/releases/download/v1.0.4.9/wolf-music-setup-1.0.4.9-macos-x86_64.dmg"
+                       },
+                       {
+                           "name":  "Wolf-Music-Setup-1.0.4.9.exe",
+                           "size":  16795230,
+                           "digest":  "sha256:71dfc3692db27febb1ac8aac396e0e69597e6161dff86a76ef4c163b3f0806e6",
+                           "download_count":  3,
+                           "browser_download_url":  "https://github.com/kunichiro-art/wolf-music-releases/releases/download/v1.0.4.9/Wolf-Music-Setup-1.0.4.9.exe"
+                       },
+                       {
+                           "name":  "wolf-music_1.0.4.9_amd64.deb",
+                           "size":  20313220,
+                           "digest":  "sha256:955f301a53af6397528280f134e09f38c1859d23ff15c825bcbf866f07c00868",
+                           "download_count":  1,
+                           "browser_download_url":  "https://github.com/kunichiro-art/wolf-music-releases/releases/download/v1.0.4.9/wolf-music_1.0.4.9_amd64.deb"
+                       }
+                   ]
+    },
+    {
+        "tag_name":  "v1.0.4.12",
+        "name":  "Wolf Music 1.0.4.12",
+        "body":  "## Wolf Music 1.0.4.12\n\n### What\u0027s changed\n- fix(update): detect Windows install via HKCU/HKLM registry when unins000.exe is missing \u0026 never show .deb copy on Windows\n- feat(ui): port onemorethink Liquid Glass buttons, draggable GlassLens, switches \u0026 sliders (100% Rust)\n- chore(ci): stop auto-burning Private Actions minutes \u0026 add local Windows release script\n- feat(glass): port 7-tap Glisse/onemorethink circular-bezel Liquid Glass optics\n- feat(glass): Apple-grade Convex Squircle Snell Liquid Glass, adaptive luminance, colored specular bounce, and glass mood chips\n\n### Downloads (Windows x64)\n- **Windows Installer**: `Wolf-Music-Setup-1.0.4.12.exe`\n- **Windows Portable**: `wolf-music-portable-1.0.4.12.zip`\n- *(macOS \u0026 Linux builds remain available from the previous multi-OS release on the download page.)*",
+        "draft":  false,
+        "prerelease":  false,
+        "published_at":  "2026-12-19T08:54:47Z",
+        "html_url":  "https://github.com/kunichiro-art/wolf-music-releases/releases/tag/v1.0.4.12",
+        "assets":  [
+                       {
+                           "name":  "wolf-music-portable-1.0.4.12.zip",
+                           "size":  21845960,
+                           "digest":  "sha256:59747ffe0ef0e2827e4753cb90f6e165c2b1ff50161f6ede06153be109de726e",
+                           "download_count":  1,
+                           "browser_download_url":  "https://github.com/kunichiro-art/wolf-music-releases/releases/download/v1.0.4.12/wolf-music-portable-1.0.4.12.zip"
+                       },
+                       {
+                           "name":  "Wolf-Music-Setup-1.0.4.12.exe",
+                           "size":  16818157,
+                           "digest":  "sha256:6f1150c7602c7064b1c963225f51eaad30f23800c1c9748fff7850d057746de6",
+                           "download_count":  4,
+                           "browser_download_url":  "https://github.com/kunichiro-art/wolf-music-releases/releases/download/v1.0.4.12/Wolf-Music-Setup-1.0.4.12.exe"
+                       }
+                   ]
+    },
+    {
+        "tag_name":  "v1.0.4.11",
+        "name":  "Wolf Music 1.0.4.11",
+        "body":  "## Wolf Music 1.0.4.11\n\n### What\u0027s changed\n- feat(ui): port onemorethink Liquid Glass buttons, draggable GlassLens, switches \u0026 sliders (100% Rust)\n- chore(ci): stop auto-burning Private Actions minutes \u0026 add local Windows release script\n- feat(glass): port 7-tap Glisse/onemorethink circular-bezel Liquid Glass optics\n- feat(glass): Apple-grade Convex Squircle Snell Liquid Glass, adaptive luminance, colored specular bounce, and glass mood chips\n- feat(glass): true optical Liquid Glass shader (dual sharp/blur Snell lensing, RGB prism, pointer caustics, elastic pill)\n\n### Downloads (Windows x64)\n- **Windows Installer**: `Wolf-Music-Setup-1.0.4.11.exe`\n- **Windows Portable**: `wolf-music-portable-1.0.4.11.zip`\n- *(macOS \u0026 Linux builds remain available from the previous multi-OS release on the download page.)*",
+        "draft":  false,
+        "prerelease":  false,
+        "published_at":  "2026-12-19T08:24:06Z",
+        "html_url":  "https://github.com/kunichiro-art/wolf-music-releases/releases/tag/v1.0.4.11",
+        "assets":  [
+                       {
+                           "name":  "wolf-music-portable-1.0.4.11.zip",
+                           "size":  21818548,
+                           "digest":  "sha256:861f5d6706031128c33bc0d1784826440fa57fb4fbdb75426d6d2fac30bb448c",
+                           "download_count":  1,
+                           "browser_download_url":  "https://github.com/kunichiro-art/wolf-music-releases/releases/download/v1.0.4.11/wolf-music-portable-1.0.4.11.zip"
+                       },
+                       {
+                           "name":  "Wolf-Music-Setup-1.0.4.11.exe",
+                           "size":  16813939,
+                           "digest":  "sha256:aa9d4b9bb34ccce9cf04ed65a20864de73b6efc4ea880e0c25c95e0dece343a7",
+                           "download_count":  5,
+                           "browser_download_url":  "https://github.com/kunichiro-art/wolf-music-releases/releases/download/v1.0.4.11/Wolf-Music-Setup-1.0.4.11.exe"
+                       }
+                   ]
+    },
+    {
+        "tag_name":  "v1.0.4.10",
+        "name":  "Wolf Music 1.0.4.10",
+        "body":  "## Wolf Music 1.0.4.10\n\n### What\u0027s changed\n- feat(glass): port 7-tap Glisse/onemorethink circular-bezel Liquid Glass optics\n- feat(glass): Apple-grade Convex Squircle Snell Liquid Glass, adaptive luminance, colored specular bounce, and glass mood chips\n- feat(glass): true optical Liquid Glass shader (dual sharp/blur Snell lensing, RGB prism, pointer caustics, elastic pill)\n- fix(discord): serve Wolf Music badge icons from public wolf-music-releases repo\n- feat(v1.0.4): auto-publish releases on every main push to public wolf-music-releases repo\n\n### Downloads (Windows x64)\n- **Windows Installer**: `Wolf-Music-Setup-1.0.4.10.exe`\n- **Windows Portable**: `wolf-music-portable-1.0.4.10.zip`\n- *(macOS \u0026 Linux builds remain available from the previous multi-OS release on the download page.)*",
+        "draft":  false,
+        "prerelease":  false,
+        "published_at":  "2026-12-19T04:04:13Z",
+        "html_url":  "https://github.com/kunichiro-art/wolf-music-releases/releases/tag/v1.0.4.10",
+        "assets":  [
+                       {
+                           "name":  "wolf-music-portable-1.0.4.10.zip",
+                           "size":  21771939,
+                           "digest":  "sha256:7a9ee20c202c5d42392d0d635991646f5ddb01db8245764a75ca4c983a7654fd",
+                           "download_count":  1,
+                           "browser_download_url":  "https://github.com/kunichiro-art/wolf-music-releases/releases/download/v1.0.4.10/wolf-music-portable-1.0.4.10.zip"
+                       },
+                       {
+                           "name":  "Wolf-Music-Setup-1.0.4.10.exe",
+                           "size":  16766191,
+                           "digest":  "sha256:259376187340815000dbe59d5bd560727478786d8711c43661dc5310df1aa0b9",
+                           "download_count":  3,
+                           "browser_download_url":  "https://github.com/kunichiro-art/wolf-music-releases/releases/download/v1.0.4.10/Wolf-Music-Setup-1.0.4.10.exe"
+                       }
+                   ]
+    },
+    {
+        "tag_name":  "v1.0.4.8",
+        "name":  "Wolf Music 1.0.4.8",
+        "body":  "## Wolf Music 1.0.4.8\n\n### Thay đổi gần nhất / Recent changes\n- feat(glass): true optical Liquid Glass shader (dual sharp/blur Snell lensing, RGB prism, pointer caustics, elastic pill)\n- fix(discord): serve Wolf Music badge icons from public wolf-music-releases repo\n- feat(v1.0.4): auto-publish releases on every main push to public wolf-music-releases repo\n- fix(v1.0.3): fix macOS/Linux/Windows CI, center collapsed sidebar, enable Discord RPC\n- feat(v1.0.2): Windows/macOS/Linux release pipeline, always-on Check for Updates button \u0026 fast startup prompt\n- fix(v1.0.1): Song/Video switch symmetry \u0026 contrast, 100% Vietnamese i18n, vi/en language picker, ThinLTO\n- Update README to focus on YouTube Music only\n- feat: Wolf Music v1.0.0 (native Rust + GPU Liquid Glass, forked from grapedjuice/ytm-rs@f374f04)\n",
+        "draft":  false,
+        "prerelease":  false,
+        "published_at":  "2026-12-18T06:14:24Z",
+        "html_url":  "https://github.com/kunichiro-art/wolf-music-releases/releases/tag/v1.0.4.8",
+        "assets":  [
+                       {
+                           "name":  "wolf-music-1.0.4.8-linux-x86_64.AppImage",
+                           "size":  25397752,
+                           "digest":  "sha256:7285423eb8308f63887164f1fbceacf68ba18878858aec47681f0655d0a2d932",
+                           "download_count":  1,
+                           "browser_download_url":  "https://github.com/kunichiro-art/wolf-music-releases/releases/download/v1.0.4.8/wolf-music-1.0.4.8-linux-x86_64.AppImage"
+                       },
+                       {
+                           "name":  "wolf-music-1.0.4.8-linux-x86_64.tar.gz",
+                           "size":  26828752,
+                           "digest":  "sha256:100f0ae0cb4394664b5a5222a343739b94767342ad2fc6af0953f465ea1b9c05",
+                           "download_count":  1,
+                           "browser_download_url":  "https://github.com/kunichiro-art/wolf-music-releases/releases/download/v1.0.4.8/wolf-music-1.0.4.8-linux-x86_64.tar.gz"
+                       },
+                       {
+                           "name":  "wolf-music-portable-1.0.4.8-linux-x86_64.tar.gz",
+                           "size":  26661686,
+                           "digest":  "sha256:1cc9b3f55be29f2c4517f18a60a5ee61e2c5a90e3c50e770cf4d4c1f2805f781",
+                           "download_count":  1,
+                           "browser_download_url":  "https://github.com/kunichiro-art/wolf-music-releases/releases/download/v1.0.4.8/wolf-music-portable-1.0.4.8-linux-x86_64.tar.gz"
+                       },
+                       {
+                           "name":  "wolf-music-portable-1.0.4.8-macos-aarch64.zip",
+                           "size":  19631885,
+                           "digest":  "sha256:4df5e3d273441911f77ff79fc2e55649a974ceee7b29992e6caa97aeb97cb7bb",
+                           "download_count":  1,
+                           "browser_download_url":  "https://github.com/kunichiro-art/wolf-music-releases/releases/download/v1.0.4.8/wolf-music-portable-1.0.4.8-macos-aarch64.zip"
+                       },
+                       {
+                           "name":  "wolf-music-portable-1.0.4.8-macos-x86_64.zip",
+                           "size":  21532369,
+                           "digest":  "sha256:079521ac0e704ff959f1482618de03cdd700eebc321cbf9687eae1c9e82eec9b",
+                           "download_count":  1,
+                           "browser_download_url":  "https://github.com/kunichiro-art/wolf-music-releases/releases/download/v1.0.4.8/wolf-music-portable-1.0.4.8-macos-x86_64.zip"
+                       },
+                       {
+                           "name":  "wolf-music-portable-1.0.4.8.zip",
+                           "size":  21861278,
+                           "digest":  "sha256:a80077763bf9fc973981af198895b950656e168c3e5d7a97a6946246d1ea0822",
+                           "download_count":  1,
+                           "browser_download_url":  "https://github.com/kunichiro-art/wolf-music-releases/releases/download/v1.0.4.8/wolf-music-portable-1.0.4.8.zip"
+                       },
+                       {
+                           "name":  "wolf-music-setup-1.0.4.8-macos-aarch64.dmg",
+                           "size":  21281734,
+                           "digest":  "sha256:32e2031d3663958e11f70adeedd4ac973ecff6f81992d47b9be33ac2a3ad862f",
+                           "download_count":  1,
+                           "browser_download_url":  "https://github.com/kunichiro-art/wolf-music-releases/releases/download/v1.0.4.8/wolf-music-setup-1.0.4.8-macos-aarch64.dmg"
+                       },
+                       {
+                           "name":  "wolf-music-setup-1.0.4.8-macos-x86_64.dmg",
+                           "size":  23496056,
+                           "digest":  "sha256:a3dcc8bcbb634c81d0b0d73bde258aa85e68f06f70811dc32b6c463554a53203",
+                           "download_count":  1,
+                           "browser_download_url":  "https://github.com/kunichiro-art/wolf-music-releases/releases/download/v1.0.4.8/wolf-music-setup-1.0.4.8-macos-x86_64.dmg"
+                       },
+                       {
+                           "name":  "Wolf-Music-Setup-1.0.4.8.exe",
+                           "size":  16835395,
+                           "digest":  "sha256:46b837c6b62f4e41ca7c5f89d55860087a09688a0a0e33a84f3972d1fc0d9dab",
+                           "download_count":  3,
+                           "browser_download_url":  "https://github.com/kunichiro-art/wolf-music-releases/releases/download/v1.0.4.8/Wolf-Music-Setup-1.0.4.8.exe"
+                       },
+                       {
+                           "name":  "wolf-music_1.0.4.8_amd64.deb",
+                           "size":  20313230,
+                           "digest":  "sha256:78a00f3ffb90015b1260d37ee46a152247edc3312c8e860aed60dfb11f203bca",
+                           "download_count":  1,
+                           "browser_download_url":  "https://github.com/kunichiro-art/wolf-music-releases/releases/download/v1.0.4.8/wolf-music_1.0.4.8_amd64.deb"
+                       }
+                   ]
+    },
+    {
+        "tag_name":  "v1.0.4.7",
+        "name":  "Wolf Music 1.0.4.7",
+        "body":  "## Wolf Music 1.0.4.7\n\n### Thay đổi gần nhất / Recent changes\n- fix(discord): serve Wolf Music badge icons from public wolf-music-releases repo\n- feat(v1.0.4): auto-publish releases on every main push to public wolf-music-releases repo\n- fix(v1.0.3): fix macOS/Linux/Windows CI, center collapsed sidebar, enable Discord RPC\n- feat(v1.0.2): Windows/macOS/Linux release pipeline, always-on Check for Updates button \u0026 fast startup prompt\n- fix(v1.0.1): Song/Video switch symmetry \u0026 contrast, 100% Vietnamese i18n, vi/en language picker, ThinLTO\n- Update README to focus on YouTube Music only\n- feat: Wolf Music v1.0.0 (native Rust + GPU Liquid Glass, forked from grapedjuice/ytm-rs@f374f04)\n",
+        "draft":  false,
+        "prerelease":  false,
+        "published_at":  "2026-12-18T04:06:56Z",
+        "html_url":  "https://github.com/kunichiro-art/wolf-music-releases/releases/tag/v1.0.4.7",
+        "assets":  [
+                       {
+                           "name":  "wolf-music-1.0.4.7-linux-x86_64.AppImage",
+                           "size":  25348600,
+                           "digest":  "sha256:88ab6e3740ad0336bd4224dbdf60c2088a10d1c29f938bffd8091e57f0d705ac",
+                           "download_count":  1,
+                           "browser_download_url":  "https://github.com/kunichiro-art/wolf-music-releases/releases/download/v1.0.4.7/wolf-music-1.0.4.7-linux-x86_64.AppImage"
+                       },
+                       {
+                           "name":  "wolf-music-1.0.4.7-linux-x86_64.tar.gz",
+                           "size":  26810052,
+                           "digest":  "sha256:5aa85ebd96bce2703c228ac2e12ab6bf202e6109d4a1774badee073cb421d50c",
+                           "download_count":  1,
+                           "browser_download_url":  "https://github.com/kunichiro-art/wolf-music-releases/releases/download/v1.0.4.7/wolf-music-1.0.4.7-linux-x86_64.tar.gz"
+                       },
+                       {
+                           "name":  "wolf-music-portable-1.0.4.7-linux-x86_64.tar.gz",
+                           "size":  26642590,
+                           "digest":  "sha256:f8863486a5a537ad2a7445cbeae5dacefb025a4644e215cdd6b340cb1637c9b7",
+                           "download_count":  1,
+                           "browser_download_url":  "https://github.com/kunichiro-art/wolf-music-releases/releases/download/v1.0.4.7/wolf-music-portable-1.0.4.7-linux-x86_64.tar.gz"
+                       },
+                       {
+                           "name":  "wolf-music-portable-1.0.4.7-macos-aarch64.zip",
+                           "size":  19613092,
+                           "digest":  "sha256:d13147b8b18cdc1528de94b4a9ded15e6b3ebc7ea8580c439fe4860d77d545ce",
+                           "download_count":  1,
+                           "browser_download_url":  "https://github.com/kunichiro-art/wolf-music-releases/releases/download/v1.0.4.7/wolf-music-portable-1.0.4.7-macos-aarch64.zip"
+                       },
+                       {
+                           "name":  "wolf-music-portable-1.0.4.7-macos-x86_64.zip",
+                           "size":  21527229,
+                           "digest":  "sha256:bcefd62a5c72b52721c5880f65933c13428e955907dc73554cd3f74290acd285",
+                           "download_count":  1,
+                           "browser_download_url":  "https://github.com/kunichiro-art/wolf-music-releases/releases/download/v1.0.4.7/wolf-music-portable-1.0.4.7-macos-x86_64.zip"
+                       },
+                       {
+                           "name":  "wolf-music-portable-1.0.4.7.zip",
+                           "size":  21903159,
+                           "digest":  "sha256:568d525b1efb8b861430abe1905aa6e61576863baa45137c60791d92765ec13b",
+                           "download_count":  1,
+                           "browser_download_url":  "https://github.com/kunichiro-art/wolf-music-releases/releases/download/v1.0.4.7/wolf-music-portable-1.0.4.7.zip"
+                       },
+                       {
+                           "name":  "wolf-music-setup-1.0.4.7-macos-aarch64.dmg",
+                           "size":  21266162,
+                           "digest":  "sha256:4463f86d2b8f89b40b50667bf6832b894db6c8fe6175961911f136a637ecce85",
+                           "download_count":  1,
+                           "browser_download_url":  "https://github.com/kunichiro-art/wolf-music-releases/releases/download/v1.0.4.7/wolf-music-setup-1.0.4.7-macos-aarch64.dmg"
+                       },
+                       {
+                           "name":  "wolf-music-setup-1.0.4.7-macos-x86_64.dmg",
+                           "size":  23485750,
+                           "digest":  "sha256:43d86c01849c8e78c3f16935e940a13b75b850e10e54a6043bb4b0aaa03c4b33",
+                           "download_count":  1,
+                           "browser_download_url":  "https://github.com/kunichiro-art/wolf-music-releases/releases/download/v1.0.4.7/wolf-music-setup-1.0.4.7-macos-x86_64.dmg"
+                       },
+                       {
+                           "name":  "Wolf-Music-Setup-1.0.4.7.exe",
+                           "size":  16852093,
+                           "digest":  "sha256:86ef9a76d66045a9c9541340fdf920b45ad5b2c2df9c7b635bd4a3911f102c34",
+                           "download_count":  4,
+                           "browser_download_url":  "https://github.com/kunichiro-art/wolf-music-releases/releases/download/v1.0.4.7/Wolf-Music-Setup-1.0.4.7.exe"
+                       },
+                       {
+                           "name":  "wolf-music_1.0.4.7_amd64.deb",
+                           "size":  20297500,
+                           "digest":  "sha256:8f0406632261e5b7a374acbcbc006eaba18ab2346d9eddafb89c13dc13199174",
+                           "download_count":  1,
+                           "browser_download_url":  "https://github.com/kunichiro-art/wolf-music-releases/releases/download/v1.0.4.7/wolf-music_1.0.4.7_amd64.deb"
+                       }
+                   ]
+    },
+    {
+        "tag_name":  "v1.0.4.6",
+        "name":  "Wolf Music 1.0.4.6",
+        "body":  "## Wolf Music 1.0.4.6\n\n### Thay đổi gần nhất / Recent changes\n- feat(v1.0.4): auto-publish releases on every main push to public wolf-music-releases repo\n- fix(v1.0.3): fix macOS/Linux/Windows CI, center collapsed sidebar, enable Discord RPC\n- feat(v1.0.2): Windows/macOS/Linux release pipeline, always-on Check for Updates button \u0026 fast startup prompt\n- fix(v1.0.1): Song/Video switch symmetry \u0026 contrast, 100% Vietnamese i18n, vi/en language picker, ThinLTO\n- Update README to focus on YouTube Music only\n- feat: Wolf Music v1.0.0 (native Rust + GPU Liquid Glass, forked from grapedjuice/ytm-rs@f374f04)\n",
+        "draft":  false,
+        "prerelease":  false,
+        "published_at":  "2026-12-18T03:43:20Z",
+        "html_url":  "https://github.com/kunichiro-art/wolf-music-releases/releases/tag/v1.0.4.6",
+        "assets":  [
+                       {
+                           "name":  "wolf-music-portable-1.0.4.6-macos-aarch64.zip",
+                           "size":  19613261,
+                           "digest":  "sha256:762c0f40e7a14f912abcde91eeb25922ba205c8290c9447b62d34e2a9d5efe90",
+                           "download_count":  3,
+                           "browser_download_url":  "https://github.com/kunichiro-art/wolf-music-releases/releases/download/v1.0.4.6/wolf-music-portable-1.0.4.6-macos-aarch64.zip"
+                       },
+                       {
+                           "name":  "wolf-music-portable-1.0.4.6-macos-x86_64.zip",
+                           "size":  21527227,
+                           "digest":  "sha256:9fdb30334c1907bc515e0e04322b9e4c3780f60929925fa880b641199a344015",
+                           "download_count":  3,
+                           "browser_download_url":  "https://github.com/kunichiro-art/wolf-music-releases/releases/download/v1.0.4.6/wolf-music-portable-1.0.4.6-macos-x86_64.zip"
+                       },
+                       {
+                           "name":  "wolf-music-setup-1.0.4.6-macos-aarch64.dmg",
+                           "size":  21263443,
+                           "digest":  "sha256:530b0493a42dbf08492dce7c838a132869d7a53df059fd85484336077c98e5d0",
+                           "download_count":  1,
+                           "browser_download_url":  "https://github.com/kunichiro-art/wolf-music-releases/releases/download/v1.0.4.6/wolf-music-setup-1.0.4.6-macos-aarch64.dmg"
+                       },
+                       {
+                           "name":  "wolf-music-setup-1.0.4.6-macos-x86_64.dmg",
+                           "size":  23485861,
+                           "digest":  "sha256:1c6c1be49867b14b4c3c4a1795c8b94661cb51f1600ba1b2c99ca0660ff9ef50",
+                           "download_count":  1,
+                           "browser_download_url":  "https://github.com/kunichiro-art/wolf-music-releases/releases/download/v1.0.4.6/wolf-music-setup-1.0.4.6-macos-x86_64.dmg"
+                       }
+                   ]
+    }
+]
