@@ -1,5 +1,30 @@
 [
     {
+        "tag_name":  "v1.0.4.16",
+        "name":  "Wolf Music 1.0.4.16",
+        "body":  "## Wolf Music 1.0.4.16\n\n### What\u0027s changed\n- fix(installer,ui): close running/tray wolf-music before upgrade and fix verified fallback bugs\n- chore(release): retry ISCC into fresh staging dir on transient AV lock\n- fix(update): use rate-limit-free static releases.json CDN feed with GitHub API fallback\n- fix(login): auto-heal missing WebView2 Runtime (0x80070002) and add installer bootstrapper + fallback\n- chore(audit): comprehensive code, GPU, UI/Liquid Glass, i18n, updater \u0026 Discord RPC fixes (v1.0.4.13)\n\n### Downloads (Windows x64)\n- **Windows Installer**: `Wolf-Music-Setup-1.0.4.16.exe`\n- **Windows Portable**: `wolf-music-portable-1.0.4.16.zip`\n- *(macOS \u0026 Linux builds remain available from the previous multi-OS release on the download page.)*",
+        "draft":  false,
+        "prerelease":  false,
+        "published_at":  "2026-12-24T05:32:56Z",
+        "html_url":  "https://github.com/kunichiro-art/wolf-music-releases/releases/tag/v1.0.4.16",
+        "assets":  [
+                       {
+                           "name":  "wolf-music-portable-1.0.4.16.zip",
+                           "size":  21887927,
+                           "digest":  "sha256:57d131229beb42dcb528480de9f5075ddeccd17168e4314c67fb06bf30c18c4d",
+                           "download_count":  0,
+                           "browser_download_url":  "https://github.com/kunichiro-art/wolf-music-releases/releases/download/v1.0.4.16/wolf-music-portable-1.0.4.16.zip"
+                       },
+                       {
+                           "name":  "Wolf-Music-Setup-1.0.4.16.exe",
+                           "size":  16872675,
+                           "digest":  "sha256:eb0b67a799c9ce9fd7b1c0bc17da86aa96f39ebb505be027bf3a216b2b426b7e",
+                           "download_count":  0,
+                           "browser_download_url":  "https://github.com/kunichiro-art/wolf-music-releases/releases/download/v1.0.4.16/Wolf-Music-Setup-1.0.4.16.exe"
+                       }
+                   ]
+    },
+    {
         "tag_name":  "v1.0.4.15",
         "name":  "Wolf Music 1.0.4.15",
         "body":  "## Wolf Music 1.0.4.15\n\n### What\u0027s changed\n- chore(release): retry ISCC into fresh staging dir on transient AV lock\n- fix(update): use rate-limit-free static releases.json CDN feed with GitHub API fallback\n- fix(login): auto-heal missing WebView2 Runtime (0x80070002) and add installer bootstrapper + fallback\n- chore(audit): comprehensive code, GPU, UI/Liquid Glass, i18n, updater \u0026 Discord RPC fixes (v1.0.4.13)\n- fix(update): detect Windows install via HKCU/HKLM registry when unins000.exe is missing \u0026 never show .deb copy on Windows\n\n### Downloads (Windows x64)\n- **Windows Installer**: `Wolf-Music-Setup-1.0.4.15.exe`\n- **Windows Portable**: `wolf-music-portable-1.0.4.15.zip`\n- *(macOS \u0026 Linux builds remain available from the previous multi-OS release on the download page.)*",
@@ -12,14 +37,14 @@
                            "name":  "wolf-music-portable-1.0.4.15.zip",
                            "size":  21795004,
                            "digest":  "sha256:a2e52d0bafcc406e640dff201ff64f9c3c541eeb4fada215fa6e12754652992f",
-                           "download_count":  0,
+                           "download_count":  1,
                            "browser_download_url":  "https://github.com/kunichiro-art/wolf-music-releases/releases/download/v1.0.4.15/wolf-music-portable-1.0.4.15.zip"
                        },
                        {
                            "name":  "Wolf-Music-Setup-1.0.4.15.exe",
                            "size":  16819410,
                            "digest":  "sha256:df70e70c0955aecd56a15983a6efc78d38f219821844010576c2eaf169c46063",
-                           "download_count":  0,
+                           "download_count":  2,
                            "browser_download_url":  "https://github.com/kunichiro-art/wolf-music-releases/releases/download/v1.0.4.15/Wolf-Music-Setup-1.0.4.15.exe"
                        }
                    ]
