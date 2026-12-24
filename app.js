@@ -2,6 +2,7 @@
   "use strict";
 
   const REPO = "kunichiro-art/wolf-music-releases";
+  const STATIC_FEED_URL = "./releases.json";
   const API_URL = `https://api.github.com/repos/${REPO}/releases?per_page=6`;
   const RELEASES_URL = `https://github.com/${REPO}/releases`;
   const LATEST_URL = `https://github.com/${REPO}/releases/latest`;
@@ -1257,9 +1258,21 @@ void main() {
 
   async function loadReleases() {
     try {
-      const resp = await fetch(API_URL, { headers: { Accept: "application/vnd.github+json" } });
-      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-      const data = await resp.json();
+      let data = null;
+      try {
+        const staticResp = await fetch(STATIC_FEED_URL, { cache: "no-cache" });
+        if (staticResp.ok) {
+          const parsed = await staticResp.json();
+          if (Array.isArray(parsed) && parsed.length > 0) data = parsed;
+        }
+      } catch {
+        // Fall through to GitHub REST API if static feed is unavailable.
+      }
+      if (!data) {
+        const resp = await fetch(API_URL, { headers: { Accept: "application/vnd.github+json" } });
+        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+        data = await resp.json();
+      }
       state.releases = Array.isArray(data)
         ? data.slice().sort((a, b) => compareVersionTags(a.tag_name, b.tag_name))
         : [];
