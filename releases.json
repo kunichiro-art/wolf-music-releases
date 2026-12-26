@@ -1,5 +1,30 @@
 [
     {
+        "tag_name":  "v1.0.4.18",
+        "name":  "Wolf Music 1.0.4.18",
+        "body":  "## Wolf Music 1.0.4.18\n\n### What\u0027s changed\n- feat: add Floating Desktop Lyrics and offline Wolf Wrapped (v1.0.4.18)\n- fix(ui): align top bar capsule, nav buttons, search box, and mood chips clearance\n- fix(installer,ui): close running/tray wolf-music before upgrade and fix verified fallback bugs\n- chore(release): retry ISCC into fresh staging dir on transient AV lock\n- fix(update): use rate-limit-free static releases.json CDN feed with GitHub API fallback\n\n### Downloads (Windows x64)\n- **Windows Installer**: `Wolf-Music-Setup-1.0.4.18.exe`\n- **Windows Portable**: `wolf-music-portable-1.0.4.18.zip`\n- *(macOS \u0026 Linux builds remain available from the previous multi-OS release on the download page.)*",
+        "draft":  false,
+        "prerelease":  false,
+        "published_at":  "2026-12-26T09:30:35Z",
+        "html_url":  "https://github.com/kunichiro-art/wolf-music-releases/releases/tag/v1.0.4.18",
+        "assets":  [
+                       {
+                           "name":  "wolf-music-portable-1.0.4.18.zip",
+                           "size":  22001652,
+                           "digest":  "sha256:cda9842db48d6ede51f8b037fdbba803c58d18648062dc8d747ef72b84ab6e26",
+                           "download_count":  0,
+                           "browser_download_url":  "https://github.com/kunichiro-art/wolf-music-releases/releases/download/v1.0.4.18/wolf-music-portable-1.0.4.18.zip"
+                       },
+                       {
+                           "name":  "Wolf-Music-Setup-1.0.4.18.exe",
+                           "size":  16943063,
+                           "digest":  "sha256:a60a0f1c215809d1f9c07545cab2998469bd7ed825e315f52e1ec2290d54403e",
+                           "download_count":  0,
+                           "browser_download_url":  "https://github.com/kunichiro-art/wolf-music-releases/releases/download/v1.0.4.18/Wolf-Music-Setup-1.0.4.18.exe"
+                       }
+                   ]
+    },
+    {
         "tag_name":  "v1.0.4.17",
         "name":  "Wolf Music 1.0.4.17",
         "body":  "## Wolf Music 1.0.4.17\n\n### What\u0027s changed\n- fix(ui): align top bar capsule, nav buttons, search box, and mood chips clearance\n- fix(installer,ui): close running/tray wolf-music before upgrade and fix verified fallback bugs\n- chore(release): retry ISCC into fresh staging dir on transient AV lock\n- fix(update): use rate-limit-free static releases.json CDN feed with GitHub API fallback\n- fix(login): auto-heal missing WebView2 Runtime (0x80070002) and add installer bootstrapper + fallback\n\n### Downloads (Windows x64)\n- **Windows Installer**: `Wolf-Music-Setup-1.0.4.17.exe`\n- **Windows Portable**: `wolf-music-portable-1.0.4.17.zip`\n- *(macOS \u0026 Linux builds remain available from the previous multi-OS release on the download page.)*",
@@ -19,7 +44,7 @@
                            "name":  "Wolf-Music-Setup-1.0.4.17.exe",
                            "size":  16879025,
                            "digest":  "sha256:233dbea74de432b60a031a4197cd15f90067d38c4a04d569167e8d1b6e31c85d",
-                           "download_count":  0,
+                           "download_count":  2,
                            "browser_download_url":  "https://github.com/kunichiro-art/wolf-music-releases/releases/download/v1.0.4.17/Wolf-Music-Setup-1.0.4.17.exe"
                        }
                    ]
