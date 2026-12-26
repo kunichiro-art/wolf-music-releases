@@ -1,5 +1,30 @@
 [
     {
+        "tag_name":  "v1.0.4.21",
+        "name":  "Wolf Music 1.0.4.21",
+        "body":  "## Wolf Music 1.0.4.21\n\n### What\u0027s changed\n- perf: native-rate harmonic spring animation and zero-stall HWND shaping for Dynamic Island (v1.0.4.21)\n- fix: eliminate Windows DWM outer borders and redesign authentic iPhone Dynamic Island (v1.0.4.20)\n- feat: add iPhone-style close-to-Dynamic Island (v1.0.4.19)\n- feat: add Floating Desktop Lyrics and offline Wolf Wrapped (v1.0.4.18)\n- fix(ui): align top bar capsule, nav buttons, search box, and mood chips clearance\n\n### Downloads (Windows x64)\n- **Windows Installer**: `Wolf-Music-Setup-1.0.4.21.exe`\n- **Windows Portable**: `wolf-music-portable-1.0.4.21.zip`\n- *(macOS \u0026 Linux builds remain available from the previous multi-OS release on the download page.)*",
+        "draft":  false,
+        "prerelease":  false,
+        "published_at":  "2026-12-26T13:55:22Z",
+        "html_url":  "https://github.com/kunichiro-art/wolf-music-releases/releases/tag/v1.0.4.21",
+        "assets":  [
+                       {
+                           "name":  "wolf-music-portable-1.0.4.21.zip",
+                           "size":  22042643,
+                           "digest":  "sha256:00db1b180bb988560d22b7eaf67ae7a64451144d59e20f0ca8c294c437ab053b",
+                           "download_count":  0,
+                           "browser_download_url":  "https://github.com/kunichiro-art/wolf-music-releases/releases/download/v1.0.4.21/wolf-music-portable-1.0.4.21.zip"
+                       },
+                       {
+                           "name":  "Wolf-Music-Setup-1.0.4.21.exe",
+                           "size":  16958788,
+                           "digest":  "sha256:7a223a56e413f47df242ab620b8b6a83141e9eb2eaa07ace6d7c7a16c97f9645",
+                           "download_count":  0,
+                           "browser_download_url":  "https://github.com/kunichiro-art/wolf-music-releases/releases/download/v1.0.4.21/Wolf-Music-Setup-1.0.4.21.exe"
+                       }
+                   ]
+    },
+    {
         "tag_name":  "v1.0.4.20",
         "name":  "Wolf Music 1.0.4.20",
         "body":  "## Wolf Music 1.0.4.20\n\n### What\u0027s changed\n- fix: eliminate Windows DWM outer borders and redesign authentic iPhone Dynamic Island (v1.0.4.20)\n- feat: add iPhone-style close-to-Dynamic Island (v1.0.4.19)\n- feat: add Floating Desktop Lyrics and offline Wolf Wrapped (v1.0.4.18)\n- fix(ui): align top bar capsule, nav buttons, search box, and mood chips clearance\n- fix(installer,ui): close running/tray wolf-music before upgrade and fix verified fallback bugs\n\n### Downloads (Windows x64)\n- **Windows Installer**: `Wolf-Music-Setup-1.0.4.20.exe`\n- **Windows Portable**: `wolf-music-portable-1.0.4.20.zip`\n- *(macOS \u0026 Linux builds remain available from the previous multi-OS release on the download page.)*",
@@ -12,14 +37,14 @@
                            "name":  "wolf-music-portable-1.0.4.20.zip",
                            "size":  22048322,
                            "digest":  "sha256:5858a5dce963e8ca003d19b4e867d2d3d576188ed4727ab294d23b7e7963ffc4",
-                           "download_count":  0,
+                           "download_count":  1,
                            "browser_download_url":  "https://github.com/kunichiro-art/wolf-music-releases/releases/download/v1.0.4.20/wolf-music-portable-1.0.4.20.zip"
                        },
                        {
                            "name":  "Wolf-Music-Setup-1.0.4.20.exe",
                            "size":  16971462,
                            "digest":  "sha256:68987e19eee76b4bb2d1f83ea675329a87b59c4aa165159e61110b5f3bf07400",
-                           "download_count":  0,
+                           "download_count":  2,
                            "browser_download_url":  "https://github.com/kunichiro-art/wolf-music-releases/releases/download/v1.0.4.20/Wolf-Music-Setup-1.0.4.20.exe"
                        }
                    ]
