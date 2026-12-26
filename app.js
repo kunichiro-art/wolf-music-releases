@@ -11,6 +11,7 @@
     vi: {
       skip: "Bỏ qua đến nội dung chính",
       nav_playground: "Thử kính lỏng",
+      nav_island: "Dynamic Island",
       nav_preview: "Giao diện",
       nav_download: "Tải xuống",
       nav_features: "Tính năng",
@@ -21,7 +22,7 @@
       fallback_badge: "Xem bản phát hành mới nhất trên GitHub",
       hero_title: "YouTube Music thuần Rust.<br>Kính lỏng bẻ cong ánh sáng.",
       hero_subtitle:
-        "Biên dịch gốc bằng Rust & GPU OpenGL — không Electron, khởi động tức thì, đồng bộ tài khoản YouTube Music, Discord Rich Presence tích hợp sẵn và tự động cập nhật.",
+        "Biên dịch gốc bằng Rust & GPU OpenGL — không Electron, Dynamic Island kiểu iPhone không viền khi đóng cửa sổ, lời bài hát nổi, Wolf Wrapped ngoại tuyến và tự động cập nhật.",
       hero_download_loading: "Tải Wolf Music",
       hero_download_for: (os) => `Tải cho ${os}`,
       hero_try_glass: "Thử kính WebGL2 trực tiếp",
@@ -35,6 +36,18 @@
       mood_studio: "Studio Grid",
       mood_vibrant: "Music Pills",
       mood_light: "Daylight",
+      di_eyebrow: "iPhone-Style Dynamic Island · Close-to-Island",
+      di_title: "Tương tác Dynamic Island trực tiếp",
+      di_desc:
+        "Rê chuột (hoặc bấm nút mở rộng) để thấy viên nang đen tuyền bung mượt thành trình phát media kiểu iPhone, kéo ngang dọc mép trên để né ứng dụng khác, đổi bài để xem sóng nhạc 6 cột hòa âm đổi màu theo ảnh bìa, và nhấp đúp để mở lại cửa sổ giả lập.",
+      di_pos_left: "Trái trên",
+      di_pos_center: "Giữa trên",
+      di_pos_right: "Phải trên",
+      di_expand_btn: "Mở rộng / Thu gọn",
+      di_simulate_win: "Mô phỏng cửa sổ",
+      di_close_to_island: "Bấm × thu về Island",
+      di_status_closed: "Đã thu gọn thành Dynamic Island — rê chuột để mở rộng hoặc nhấp đúp để mở lại.",
+      di_status_open: "Đang mở cửa sổ giả lập Wolf Music — bấm nút × để thu về Dynamic Island.",
       sc_eyebrow: "Ảnh chụp thực tế trên Desktop",
       showcase_heading: "Giao diện Wolf Music gốc bằng OpenGL",
       tab_dark: "Tối · Liquid Glass",
@@ -56,24 +69,24 @@
       copied: "Đã sao chép",
       feat_eyebrow: "Kiến trúc thuần gốc",
       feat_title: "Thiết kế tinh gọn cho trải nghiệm nghe nhạc hằng ngày",
-      f1_title: "Rust thuần & Shader GPU Liquid Glass",
+      f1_title: "Dynamic Island kiểu iPhone (0 viền)",
       f1_desc:
-        "Không dùng Electron cồng kềnh. Wolf Music vẽ trực tiếp trên GPU OpenGL với quang học vành cung tròn, tán sắc phổ 7 điểm và tự cân bằng độ sáng nền.",
-      f2_title: "Âm thanh gốc rodio & EQ 10 băng tần",
+        "Bấm X đóng cửa sổ để thu gọn thành viên nang đen tuyền #000000 không viền Windows 11, sóng nhạc 6 cột đổi màu theo ảnh bìa, bung mượt khi rê chuột và nhấp đúp để mở lại app.",
+      f2_title: "Lời bài hát nổi & Wolf Wrapped ngoại tuyến",
       f2_desc:
-        "Giải mã âm thanh chất lượng gốc, hỗ trợ EQ 10 băng tần, chuyển tiếp mượt (crossfade), giữ cao độ khi đổi tốc độ và lời bài hát đồng bộ thời gian thực.",
-      f3_title: "Discord Rich Presence tích hợp sẵn",
+        "Viên nang karaoke không viền luôn nổi trên game/trình duyệt (hỗ trợ khóa xuyên chuột) cùng trang thống kê nghe nhạc Wolf Wrapped 100% offline có xuất thẻ PNG.",
+      f3_title: "Rust thuần & Shader GPU Liquid Glass",
       f3_desc:
-        "Tự động hiển thị bài hát đang phát, ảnh bìa, huy hiệu Wolf Music, thanh tiến trình và nút nghe trên YouTube Music — có xem trước trực tiếp trong Cài đặt.",
-      f4_title: "Tự động cập nhật & xác thực SHA-256",
+        "Không dùng Electron cồng kềnh. Wolf Music vẽ trực tiếp trên GPU OpenGL với quang học vành cung tròn, tán sắc phổ 7 điểm và tự cân bằng độ sáng nền.",
+      f4_title: "Âm thanh gốc rodio & Discord RPC",
       f4_desc:
-        "Tự kiểm tra phiên bản mới khi mở app hoặc bấm nút trong Cài đặt, tải nền tự động, xác thực mã băm SHA-256 và cài đè liền mạch không mất danh sách phát.",
-      f5_title: "Song ngữ Tiếng Việt & English 100%",
+        "Giải mã âm thanh chất lượng gốc, EQ 10 băng tần, chuyển tiếp mượt (crossfade) và tích hợp sẵn Discord Rich Presence kèm ảnh bìa, thanh tiến trình live.",
+      f5_title: "Tự động cập nhật & xác thực SHA-256",
       f5_desc:
-        "Toàn bộ giao diện, cài đặt và thông báo được dịch đầy đủ, chuyển đổi linh hoạt giữa Tiếng Việt và Tiếng Anh ngay trong Cài đặt → Chung.",
-      f6_title: "Đa nền tảng Windows, macOS & Linux",
+        "Tự kiểm tra phiên bản mới qua CDN releases.json (không dính giới hạn GitHub API), xác thực mã băm SHA-256 và cài đè liền mạch không mất danh sách phát.",
+      f6_title: "Đa nền tảng & Song ngữ Việt / Anh 100%",
       f6_desc:
-        "Có đủ bộ cài đặt chính thức lẫn bản Portable cho Windows x64, macOS Apple Silicon / Intel, Linux AppImage, gói .deb và tarball.",
+        "Hỗ trợ Windows x64, macOS Apple Silicon / Intel, Linux AppImage / .deb / tarball và chuyển đổi linh hoạt giữa Tiếng Việt và English trong Cài đặt.",
       cl_eyebrow: "Lịch sử phát hành",
       cl_title: "Các bản cập nhật gần nhất",
       cl_view_all: "Mở trang Releases",
@@ -113,6 +126,7 @@
     en: {
       skip: "Skip to main content",
       nav_playground: "Try Glass",
+      nav_island: "Dynamic Island",
       nav_preview: "Interface",
       nav_download: "Download",
       nav_features: "Features",
@@ -123,7 +137,7 @@
       fallback_badge: "View latest releases on GitHub",
       hero_title: "Native Rust YouTube Music.<br>Glass that truly bends the light.",
       hero_subtitle:
-        "Compiled natively in Rust & OpenGL — zero Electron, instant launch, full YouTube Music account sync, built-in Discord Rich Presence, and verified auto-updates.",
+        "Compiled natively in Rust & OpenGL — zero Electron, borderless iPhone-style Dynamic Island on close, floating karaoke lyrics, offline Wolf Wrapped, and verified auto-updates.",
       hero_download_loading: "Download Wolf Music",
       hero_download_for: (os) => `Download for ${os}`,
       hero_try_glass: "Try live WebGL2 glass",
@@ -137,6 +151,18 @@
       mood_studio: "Studio Grid",
       mood_vibrant: "Music Pills",
       mood_light: "Daylight",
+      di_eyebrow: "iPhone-Style Dynamic Island · Close-to-Island",
+      di_title: "Try the interactive Dynamic Island",
+      di_desc:
+        "Hover (or press Expand) to morph the pitch-black pill into an iPhone-style media card, drag horizontally along the top edge, switch tracks to watch the 6-bar waveform adapt to cover colors, and double-click to reopen the mock window.",
+      di_pos_left: "Top left",
+      di_pos_center: "Top center",
+      di_pos_right: "Top right",
+      di_expand_btn: "Expand / Collapse",
+      di_simulate_win: "Simulate window",
+      di_close_to_island: "Click × to collapse",
+      di_status_closed: "Collapsed into Dynamic Island — hover to expand or double-click to reopen.",
+      di_status_open: "Simulated Wolf Music window open — click × to collapse into Dynamic Island.",
       sc_eyebrow: "Real Desktop Captures",
       showcase_heading: "Native OpenGL Wolf Music Interface",
       tab_dark: "Dark · Liquid Glass",
@@ -158,24 +184,24 @@
       copied: "Copied",
       feat_eyebrow: "Native architecture",
       feat_title: "Built for speed, clarity, and daily listening",
-      f1_title: "Native Rust & GPU Liquid Glass Shaders",
+      f1_title: "Borderless iPhone-Style Dynamic Island",
       f1_desc:
-        "Zero Electron overhead. Wolf Music renders optical circular-bezel refraction, 7-tap spectral dispersion, and adaptive luminance directly on OpenGL.",
-      f2_title: "Native rodio Audio & 10-Band EQ",
+        "Closing the window collapses Wolf Music into a pitch-black #000000 pill with zero Windows 11 borders, album-colored 6-bar live waveform, smooth hover expansion, and double-click restore.",
+      f2_title: "Floating Lyrics & Offline Wolf Wrapped",
       f2_desc:
-        "Direct decoding with a 10-band equalizer, smooth crossfade, pitch-preserving playback speed, and real-time synced lyrics.",
-      f3_title: "Built-In Discord Rich Presence",
+        "Borderless always-on-top karaoke capsule with click-through locking, plus 100% offline Wolf Wrapped listening stats with PNG share card export.",
+      f3_title: "Native Rust & GPU Liquid Glass Shaders",
       f3_desc:
-        "Displays track artwork, Wolf Music badge, live progress bar, and YouTube Music buttons automatically — with a live Settings preview.",
-      f4_title: "Auto-Updates & SHA-256 Verification",
+        "Zero Electron overhead. Wolf Music renders optical circular-bezel refraction, 7-tap spectral dispersion, and adaptive luminance directly on OpenGL.",
+      f4_title: "Native rodio Audio & Discord RPC",
       f4_desc:
-        "Checks on startup or on demand in Settings, downloads in the background, verifies SHA-256 digests, and updates cleanly in place.",
-      f5_title: "100% Vietnamese & English",
+        "Direct decoding with a 10-band equalizer, smooth crossfade, and built-in Discord Rich Presence with live artwork and progress bar.",
+      f5_title: "Auto-Updates & SHA-256 Verification",
       f5_desc:
-        "Every screen, setting, and dialog is localized in both Vietnamese and English — switch anytime in Settings → General.",
-      f6_title: "Cross-Platform Windows, macOS & Linux",
+        "Fast CDN releases.json feed (no GitHub API rate limits), background downloads, SHA-256 digest verification, and seamless in-place upgrades.",
+      f6_title: "Cross-Platform & Bilingual EN / VI",
       f6_desc:
-        "Official installers and portable packages for Windows x64, Apple Silicon & Intel Macs, Linux AppImage, .deb, and tarballs.",
+        "Official installers and portable packages for Windows x64, Apple Silicon & Intel Macs, and Linux — localized 100% in English and Vietnamese.",
       cl_eyebrow: "Release history",
       cl_title: "Recent updates",
       cl_view_all: "View on GitHub",
@@ -1291,6 +1317,7 @@ void main() {
     applyTheme();
     applyStaticCopy();
     initWebGL2Playground();
+    initDynamicIslandPlayground();
 
     const themeBtn = document.getElementById("theme-toggle");
     if (themeBtn) {
@@ -1333,6 +1360,10 @@ void main() {
       btn.click();
     });
 
+    wireTablistKeyboard(".segmented", "button[data-di-pos]", (btn) => {
+      btn.click();
+    });
+
     wireTablistKeyboard(".os-tabs", "[data-os]", (btn) => {
       state.os = btn.getAttribute("data-os") || "windows";
       renderHeroRelease();
@@ -1347,6 +1378,346 @@ void main() {
     });
 
     loadReleases();
+  }
+
+  function makeCoverSvg(c1, c2, c3, motif) {
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="55%" stop-color="${c2}"/><stop offset="100%" stop-color="${c3}"/></linearGradient></defs><rect width="120" height="120" fill="url(#g)"/>${motif}</svg>`;
+    return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+  }
+
+  const DI_TRACKS = [
+    {
+      title: "Come My Way",
+      artist: "Sơn Tùng M-TP, Tyga",
+      duration: 192,
+      accent: "#ff3b5c",
+      glow: "rgba(255, 59, 92, 0.28)",
+      wave: ["#ff2d6a", "#ff3b5c", "#ff584d", "#ff7740", "#ff9438", "#ffb347"],
+      cover: makeCoverSvg("#2a0a16", "#b81d46", "#ff6b6b", `<circle cx="60" cy="54" r="24" fill="rgba(255,255,255,0.18)"/><path d="M24 94 Q60 66 96 94 L120 120 L0 120 Z" fill="rgba(18,4,10,0.48)"/>`),
+    },
+    {
+      title: "Midnight City",
+      artist: "M83 · Hurry Up, We're Dreaming",
+      duration: 243,
+      accent: "#8b5cf6",
+      glow: "rgba(139, 92, 246, 0.30)",
+      wave: ["#6366f1", "#7c5cf6", "#8b5cf6", "#a855f7", "#c084fc", "#e879f9"],
+      cover: makeCoverSvg("#120c2c", "#4338ca", "#c026d3", `<rect x="24" y="42" width="14" height="58" rx="3" fill="rgba(255,255,255,0.18)"/><rect x="46" y="28" width="18" height="72" rx="3" fill="rgba(255,255,255,0.25)"/><rect x="72" y="50" width="22" height="50" rx="3" fill="rgba(255,255,255,0.15)"/>`),
+    },
+    {
+      title: "Golden Hour",
+      artist: "JVKE · Acoustic Live Mix",
+      duration: 209,
+      accent: "#f59e0b",
+      glow: "rgba(245, 158, 11, 0.28)",
+      wave: ["#f97316", "#fb923c", "#f59e0b", "#fbbf24", "#fde047", "#fef08a"],
+      cover: makeCoverSvg("#3b1d06", "#d97706", "#fde047", `<circle cx="60" cy="56" r="28" fill="rgba(255,244,196,0.62)"/><rect y="74" width="120" height="46" fill="rgba(60,24,4,0.45)"/>`),
+    },
+    {
+      title: "Crystal Rain",
+      artist: "Wolf Music · Ambient Sessions",
+      duration: 224,
+      accent: "#14b8a6",
+      glow: "rgba(20, 184, 166, 0.28)",
+      wave: ["#0ea5e9", "#06b6d4", "#14b8a6", "#2dd4bf", "#34d399", "#6ee7b7"],
+      cover: makeCoverSvg("#07222b", "#0f766e", "#38bdf8", `<circle cx="42" cy="44" r="18" fill="rgba(255,255,255,0.16)"/><circle cx="76" cy="70" r="28" fill="rgba(167,243,208,0.24)"/>`),
+    },
+  ];
+
+  function fmtSec(sec) {
+    const s = Math.max(0, Math.floor(sec));
+    return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+  }
+
+  function initDynamicIslandPlayground() {
+    const stage = document.getElementById("di-stage");
+    const island = document.getElementById("di-island");
+    const mockApp = document.getElementById("di-mock-app");
+    const statusEl = document.getElementById("di-status");
+    const tracksEl = document.getElementById("di-tracks");
+    if (!stage || !island || !mockApp || !tracksEl) return;
+
+    const compactCover = document.getElementById("di-compact-cover");
+    const cover = document.getElementById("di-cover");
+    const mockCover = document.getElementById("di-mock-cover");
+    const titleEl = document.getElementById("di-track-title");
+    const artistEl = document.getElementById("di-track-artist");
+    const mockTitle = document.getElementById("di-mock-title");
+    const mockArtist = document.getElementById("di-mock-artist");
+    const elapsedEl = document.getElementById("di-elapsed");
+    const durationEl = document.getElementById("di-duration");
+    const scrub = document.getElementById("di-scrub");
+    const scrubFill = document.getElementById("di-scrub-fill");
+    const playBtn = document.getElementById("di-play");
+    const prevBtn = document.getElementById("di-prev");
+    const nextBtn = document.getElementById("di-next");
+    const likeBtn = document.getElementById("di-like");
+    const openBtn = document.getElementById("di-open");
+    const mockClose = document.getElementById("di-mock-close");
+    const mockCloseCta = document.getElementById("di-mock-close-cta");
+    const toggleExpandBtn = document.getElementById("di-toggle-expand");
+    const toggleWinBtn = document.getElementById("di-toggle-window");
+    const waveBars = Array.from(stage.querySelectorAll(".di-wave"));
+
+    let trackIdx = 0;
+    let playing = true;
+    let liked = new Set([0]);
+    let elapsed = 72;
+    let expanded = false;
+    let pinned = false;
+    let windowOpen = false;
+    let xPct = 50;
+    let leaveTimer = null;
+    let statusTimer = null;
+    let lastTs = performance.now();
+
+    function showStatus(key) {
+      if (!statusEl) return;
+      statusEl.textContent = t(key);
+      statusEl.hidden = false;
+      window.clearTimeout(statusTimer);
+      statusTimer = window.setTimeout(() => {
+        statusEl.hidden = true;
+      }, 3200);
+    }
+
+    function applyPosPreset(pos) {
+      const pct = pos === "left" ? 24 : pos === "right" ? 76 : 50;
+      xPct = pct;
+      island.style.setProperty("--di-x", `${pct}%`);
+      document.querySelectorAll("[data-di-pos]").forEach((btn) => {
+        const active = btn.getAttribute("data-di-pos") === pos;
+        btn.classList.toggle("is-active", active);
+        btn.setAttribute("aria-selected", String(active));
+        btn.setAttribute("tabindex", active ? "0" : "-1");
+      });
+    }
+
+    function syncExpanded() {
+      island.classList.toggle("is-expanded", (expanded || pinned) && !windowOpen);
+    }
+
+    function setWindowOpen(open, announce) {
+      windowOpen = open;
+      mockApp.hidden = !open;
+      island.classList.toggle("is-hidden", open);
+      if (open) {
+        pinned = false;
+        expanded = false;
+      }
+      syncExpanded();
+      if (announce) showStatus(open ? "di_status_open" : "di_status_closed");
+    }
+
+    function renderTrackPills() {
+      tracksEl.innerHTML = "";
+      DI_TRACKS.forEach((tr, i) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `di-track-pill${i === trackIdx ? " is-active" : ""}`;
+        btn.innerHTML = `<span class="di-track-pill__dot" style="background:${tr.accent}"></span><span>${escapeHtml(tr.title)}</span>`;
+        btn.addEventListener("click", () => {
+          trackIdx = i;
+          elapsed = Math.min(28, tr.duration * 0.25);
+          renderTrack();
+        });
+        tracksEl.appendChild(btn);
+      });
+    }
+
+    function renderProgress() {
+      const tr = DI_TRACKS[trackIdx];
+      const pct = Math.max(0, Math.min(100, (elapsed / tr.duration) * 100));
+      if (elapsedEl) elapsedEl.textContent = fmtSec(elapsed);
+      if (durationEl) durationEl.textContent = fmtSec(tr.duration);
+      if (scrubFill) scrubFill.style.width = `${pct.toFixed(2)}%`;
+      if (scrub) {
+        scrub.setAttribute("aria-valuemax", String(tr.duration));
+        scrub.setAttribute("aria-valuenow", String(Math.floor(elapsed)));
+      }
+    }
+
+    function renderTrack() {
+      const tr = DI_TRACKS[trackIdx];
+      stage.style.setProperty("--di-accent", tr.accent);
+      stage.style.setProperty("--di-accent-glow", tr.glow);
+      if (compactCover) { compactCover.src = tr.cover; compactCover.alt = tr.title; }
+      if (cover) { cover.src = tr.cover; cover.alt = tr.title; }
+      if (mockCover) { mockCover.src = tr.cover; mockCover.alt = tr.title; }
+      if (titleEl) titleEl.textContent = tr.title;
+      if (artistEl) artistEl.textContent = tr.artist;
+      if (mockTitle) mockTitle.textContent = tr.title;
+      if (mockArtist) mockArtist.textContent = tr.artist;
+      if (likeBtn) {
+        const isLiked = liked.has(trackIdx);
+        likeBtn.classList.toggle("is-liked", isLiked);
+        likeBtn.setAttribute("aria-pressed", String(isLiked));
+      }
+      if (playBtn) playBtn.setAttribute("aria-pressed", String(playing));
+      waveBars.forEach((group) => {
+        Array.from(group.children).forEach((bar, i) => {
+          bar.style.background = tr.wave[i] || tr.accent;
+        });
+      });
+      renderProgress();
+      renderTrackPills();
+    }
+
+    // Hover expansion with grace delay
+    island.addEventListener("pointerenter", () => {
+      if (windowOpen) return;
+      window.clearTimeout(leaveTimer);
+      expanded = true;
+      syncExpanded();
+    });
+    island.addEventListener("pointerleave", () => {
+      window.clearTimeout(leaveTimer);
+      leaveTimer = window.setTimeout(() => {
+        expanded = false;
+        syncExpanded();
+      }, 190);
+    });
+
+    // Double-click island background to reopen mock Wolf Music window
+    island.addEventListener("dblclick", (e) => {
+      if (e.target instanceof Element && e.target.closest("button, .di-scrub")) return;
+      setWindowOpen(true, true);
+    });
+
+    // Horizontal drag along top edge to avoid overlapping other notch apps
+    let dragging = false;
+    let dragStartX = 0;
+    let dragStartPct = 50;
+    island.addEventListener("pointerdown", (e) => {
+      if (e.button !== 0 || (e.target instanceof Element && e.target.closest("button, .di-scrub"))) return;
+      dragging = true;
+      dragStartX = e.clientX;
+      dragStartPct = xPct;
+      island.classList.add("is-dragging");
+      island.setPointerCapture(e.pointerId);
+    });
+    island.addEventListener("pointermove", (e) => {
+      if (!dragging) return;
+      const rect = stage.getBoundingClientRect();
+      const dxPct = ((e.clientX - dragStartX) / Math.max(rect.width, 1)) * 100;
+      const halfPad = Math.min(28, ((island.offsetWidth * 0.5 + 12) / Math.max(rect.width, 1)) * 100);
+      xPct = Math.max(halfPad, Math.min(100 - halfPad, dragStartPct + dxPct));
+      island.style.setProperty("--di-x", `${xPct.toFixed(2)}%`);
+    });
+    const endDrag = () => {
+      if (!dragging) return;
+      dragging = false;
+      island.classList.remove("is-dragging");
+    };
+    island.addEventListener("pointerup", endDrag);
+    island.addEventListener("pointercancel", endDrag);
+
+    // Controls
+    playBtn?.addEventListener("click", (e) => {
+      e.stopPropagation();
+      playing = !playing;
+      playBtn.setAttribute("aria-pressed", String(playing));
+    });
+    prevBtn?.addEventListener("click", (e) => {
+      e.stopPropagation();
+      trackIdx = (trackIdx - 1 + DI_TRACKS.length) % DI_TRACKS.length;
+      elapsed = 0;
+      renderTrack();
+    });
+    nextBtn?.addEventListener("click", (e) => {
+      e.stopPropagation();
+      trackIdx = (trackIdx + 1) % DI_TRACKS.length;
+      elapsed = 0;
+      renderTrack();
+    });
+    likeBtn?.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (liked.has(trackIdx)) liked.delete(trackIdx);
+      else liked.add(trackIdx);
+      const isLiked = liked.has(trackIdx);
+      likeBtn.classList.toggle("is-liked", isLiked);
+      likeBtn.setAttribute("aria-pressed", String(isLiked));
+    });
+    openBtn?.addEventListener("click", (e) => {
+      e.stopPropagation();
+      setWindowOpen(true, true);
+    });
+    mockClose?.addEventListener("click", () => setWindowOpen(false, true));
+    mockCloseCta?.addEventListener("click", () => setWindowOpen(false, true));
+    toggleExpandBtn?.addEventListener("click", () => {
+      if (windowOpen) setWindowOpen(false, false);
+      pinned = !pinned;
+      syncExpanded();
+    });
+    toggleWinBtn?.addEventListener("click", () => setWindowOpen(!windowOpen, true));
+
+    // Interactive scrub bar
+    let scrubbing = false;
+    function scrubTo(clientX) {
+      if (!scrub) return;
+      const r = scrub.getBoundingClientRect();
+      const frac = Math.max(0, Math.min(1, (clientX - r.left) / Math.max(r.width, 1)));
+      elapsed = frac * DI_TRACKS[trackIdx].duration;
+      renderProgress();
+    }
+    scrub?.addEventListener("pointerdown", (e) => {
+      e.stopPropagation();
+      scrubbing = true;
+      scrub.classList.add("is-scrubbing");
+      scrub.setPointerCapture(e.pointerId);
+      scrubTo(e.clientX);
+    });
+    scrub?.addEventListener("pointermove", (e) => {
+      if (scrubbing) scrubTo(e.clientX);
+    });
+    const endScrub = () => {
+      if (!scrubbing) return;
+      scrubbing = false;
+      scrub?.classList.remove("is-scrubbing");
+    };
+    scrub?.addEventListener("pointerup", endScrub);
+    scrub?.addEventListener("pointercancel", endScrub);
+
+    document.querySelectorAll("[data-di-pos]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        applyPosPreset(btn.getAttribute("data-di-pos") || "center");
+      });
+    });
+
+    // Live 6-bar waveform + elapsed progression loop
+    function tick(ts) {
+      const dt = Math.min(0.1, (ts - lastTs) / 1000);
+      lastTs = ts;
+      const tSec = ts / 1000;
+      if (playing && !scrubbing) {
+        elapsed += dt;
+        const dur = DI_TRACKS[trackIdx].duration;
+        if (elapsed >= dur) {
+          trackIdx = (trackIdx + 1) % DI_TRACKS.length;
+          elapsed = 0;
+          renderTrack();
+        } else {
+          renderProgress();
+        }
+      }
+      waveBars.forEach((group) => {
+        Array.from(group.children).forEach((bar, i) => {
+          if (!playing) {
+            bar.style.height = "3px";
+          } else {
+            const w1 = 0.5 + 0.5 * Math.sin(tSec * (4.1 + i * 0.72) + i * 1.15);
+            const w2 = 0.5 + 0.5 * Math.sin(tSec * (6.9 - i * 0.45) + trackIdx * 1.7 + i * 0.6);
+            const h = 4 + (w1 * 0.6 + w2 * 0.4) * 12;
+            bar.style.height = `${h.toFixed(1)}px`;
+          }
+        });
+      });
+      requestAnimationFrame(tick);
+    }
+
+    renderTrack();
+    applyPosPreset("center");
+    requestAnimationFrame(tick);
   }
 
   if (document.readyState === "loading") {
