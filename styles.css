@@ -689,21 +689,24 @@ html[data-theme="light"] .di-grid {
   overflow: hidden;
   cursor: grab;
   z-index: 10;
+  will-change: width, height, border-radius, transform;
+  contain: layout style;
   transition:
-    width 0.34s cubic-bezier(0.32, 1.12, 0.36, 1),
-    height 0.34s cubic-bezier(0.32, 1.12, 0.36, 1),
-    border-radius 0.34s cubic-bezier(0.32, 1.12, 0.36, 1),
+    width 0.34s cubic-bezier(0.32, 0.96, 0.42, 1),
+    height 0.34s cubic-bezier(0.32, 0.96, 0.42, 1),
+    border-radius 0.34s cubic-bezier(0.32, 0.96, 0.42, 1),
     left 0.38s cubic-bezier(0.22, 1, 0.36, 1),
     opacity 0.2s ease,
-    transform 0.26s cubic-bezier(0.32, 1.12, 0.36, 1);
+    transform 0.28s cubic-bezier(0.32, 0.96, 0.42, 1),
+    box-shadow 0.32s ease;
 }
 
 .di-island.is-dragging {
   cursor: grabbing;
   transition:
-    width 0.34s cubic-bezier(0.32, 1.12, 0.36, 1),
-    height 0.34s cubic-bezier(0.32, 1.12, 0.36, 1),
-    border-radius 0.34s cubic-bezier(0.32, 1.12, 0.36, 1),
+    width 0.34s cubic-bezier(0.32, 0.96, 0.42, 1),
+    height 0.34s cubic-bezier(0.32, 0.96, 0.42, 1),
+    border-radius 0.34s cubic-bezier(0.32, 0.96, 0.42, 1),
     opacity 0.2s ease;
 }
 
@@ -718,6 +721,14 @@ html[data-theme="light"] .di-grid {
   height: 168px;
   border-radius: 36px;
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.58);
+  transition:
+    width 0.44s cubic-bezier(0.22, 1.14, 0.32, 1),
+    height 0.44s cubic-bezier(0.22, 1.14, 0.32, 1),
+    border-radius 0.42s cubic-bezier(0.22, 1.14, 0.32, 1),
+    left 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.2s ease,
+    transform 0.32s cubic-bezier(0.22, 1.14, 0.32, 1),
+    box-shadow 0.36s ease;
 }
 
 .di-compact {
@@ -728,11 +739,15 @@ html[data-theme="light"] .di-grid {
   justify-content: space-between;
   padding: 0 12px 0 7px;
   opacity: 1;
-  transition: opacity 0.16s ease;
+  transform: scale(1);
+  transform-origin: center top;
+  will-change: opacity, transform;
+  transition: opacity 0.14s ease, transform 0.22s cubic-bezier(0.32, 0.96, 0.42, 1);
 }
 
 .di-island.is-expanded .di-compact {
   opacity: 0;
+  transform: scale(0.88);
   pointer-events: none;
 }
 
@@ -760,13 +775,18 @@ html[data-theme="light"] .di-grid {
   flex-direction: column;
   justify-content: space-between;
   opacity: 0;
+  transform: scale(0.92);
+  transform-origin: center top;
   pointer-events: none;
-  transition: opacity 0.18s ease 0.06s;
+  will-change: opacity, transform;
+  transition: opacity 0.14s ease, transform 0.24s cubic-bezier(0.32, 0.96, 0.42, 1);
 }
 
 .di-island.is-expanded .di-expanded {
   opacity: 1;
+  transform: scale(1);
   pointer-events: auto;
+  transition: opacity 0.22s ease 0.08s, transform 0.36s cubic-bezier(0.22, 1.12, 0.36, 1) 0.04s;
 }
 
 /* Soft seamless radial ambient glow behind album artwork ONLY (zero rings/banding) */
@@ -843,10 +863,12 @@ html[data-theme="light"] .di-grid {
 .di-wave span {
   display: block;
   width: 2.5px;
-  height: 3px;
+  height: 16px;
   border-radius: 999px;
   background: #ff3b5c;
-  will-change: height;
+  transform-origin: center;
+  transform: scaleY(0.18);
+  will-change: transform;
 }
 
 /* Single-row iOS scrub bar */
@@ -899,12 +921,14 @@ html[data-theme="light"] .di-grid {
   position: absolute;
   left: 0;
   top: 50%;
-  transform: translateY(-50%);
+  transform: translateY(-50%) scaleX(0.38);
+  transform-origin: left center;
   height: 4.5px;
-  width: 38%;
+  width: 100%;
   border-radius: 999px;
   background: #ffffff;
   pointer-events: none;
+  will-change: transform;
   transition: height 0.14s ease;
 }
 

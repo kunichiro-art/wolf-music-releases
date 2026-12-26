@@ -1530,7 +1530,7 @@ void main() {
       const pct = Math.max(0, Math.min(100, (elapsed / tr.duration) * 100));
       if (elapsedEl) elapsedEl.textContent = fmtSec(elapsed);
       if (durationEl) durationEl.textContent = fmtSec(tr.duration);
-      if (scrubFill) scrubFill.style.width = `${pct.toFixed(2)}%`;
+      if (scrubFill) scrubFill.style.transform = `translateY(-50%) scaleX(${(pct / 100).toFixed(4)})`;
       if (scrub) {
         scrub.setAttribute("aria-valuemax", String(tr.duration));
         scrub.setAttribute("aria-valuenow", String(Math.floor(elapsed)));
@@ -1703,12 +1703,12 @@ void main() {
       waveBars.forEach((group) => {
         Array.from(group.children).forEach((bar, i) => {
           if (!playing) {
-            bar.style.height = "3px";
+            bar.style.transform = "scaleY(0.18)";
           } else {
             const w1 = 0.5 + 0.5 * Math.sin(tSec * (4.1 + i * 0.72) + i * 1.15);
             const w2 = 0.5 + 0.5 * Math.sin(tSec * (6.9 - i * 0.45) + trackIdx * 1.7 + i * 0.6);
-            const h = 4 + (w1 * 0.6 + w2 * 0.4) * 12;
-            bar.style.height = `${h.toFixed(1)}px`;
+            const scale = 0.24 + (w1 * 0.6 + w2 * 0.4) * 0.76;
+            bar.style.transform = `scaleY(${scale.toFixed(3)})`;
           }
         });
       });
