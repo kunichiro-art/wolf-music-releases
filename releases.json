@@ -1,5 +1,30 @@
 [
     {
+        "tag_name":  "v1.0.4.23",
+        "name":  "Wolf Music 1.0.4.23",
+        "body":  "## Wolf Music 1.0.4.23\n\n### What\u0027s changed\n- feat(lyrics): Floating Desktop Lyrics now sweeps sung words through a 5-stop harmonic gradient derived from the active track\u0027s cover art (matching Dynamic Island), with smooth active-word spark, subtle dark-mode glow, seamless ambient capsule tint, and 60fps crossfade between songs.\n- feat(settings): Added default-on toggle **Settings › Lyrics › Song-colored karaoke gradient** with full EN/VI localization and settings export/import support.",
+        "draft":  false,
+        "prerelease":  false,
+        "published_at":  "2026-12-26T15:15:33Z",
+        "html_url":  "https://github.com/kunichiro-art/wolf-music-releases/releases/tag/v1.0.4.23",
+        "assets":  [
+                       {
+                           "name":  "wolf-music-portable-1.0.4.23.zip",
+                           "size":  22065723,
+                           "digest":  "sha256:868a06a377ffc4719bfc7b8dc947e867030b3507c2eee28a58ef288da720a50e",
+                           "download_count":  0,
+                           "browser_download_url":  "https://github.com/kunichiro-art/wolf-music-releases/releases/download/v1.0.4.23/wolf-music-portable-1.0.4.23.zip"
+                       },
+                       {
+                           "name":  "Wolf-Music-Setup-1.0.4.23.exe",
+                           "size":  16983351,
+                           "digest":  "sha256:7a1980c79e1d629e790973076e3834edb43a1a6b6f39342367903a43548e5b42",
+                           "download_count":  0,
+                           "browser_download_url":  "https://github.com/kunichiro-art/wolf-music-releases/releases/download/v1.0.4.23/Wolf-Music-Setup-1.0.4.23.exe"
+                       }
+                   ]
+    },
+    {
         "tag_name":  "v1.0.4.22",
         "name":  "Wolf Music 1.0.4.22",
         "body":  "## Wolf Music 1.0.4.22\n\n### What\u0027s changed\n- fix: snap Dynamic Island waveform bars to exact physical pixels (v1.0.4.22)\n- perf: native-rate harmonic spring animation and zero-stall HWND shaping for Dynamic Island (v1.0.4.21)\n- fix: eliminate Windows DWM outer borders and redesign authentic iPhone Dynamic Island (v1.0.4.20)\n- feat: add iPhone-style close-to-Dynamic Island (v1.0.4.19)\n- feat: add Floating Desktop Lyrics and offline Wolf Wrapped (v1.0.4.18)\n\n### Downloads (Windows x64)\n- **Windows Installer**: `Wolf-Music-Setup-1.0.4.22.exe`\n- **Windows Portable**: `wolf-music-portable-1.0.4.22.zip`\n- *(macOS \u0026 Linux builds remain available from the previous multi-OS release on the download page.)*",
@@ -12,14 +37,14 @@
                            "name":  "wolf-music-portable-1.0.4.22.zip",
                            "size":  22038795,
                            "digest":  "sha256:5d1a1f73fadfbd83da58eeacf72b920ee23ac03858b1c6084c6322451dba3726",
-                           "download_count":  0,
+                           "download_count":  1,
                            "browser_download_url":  "https://github.com/kunichiro-art/wolf-music-releases/releases/download/v1.0.4.22/wolf-music-portable-1.0.4.22.zip"
                        },
                        {
                            "name":  "Wolf-Music-Setup-1.0.4.22.exe",
                            "size":  16955966,
                            "digest":  "sha256:5463e31be14c7d888279af8c61fe9d1c47bc7584cceca2110d2b32f3343472a3",
-                           "download_count":  0,
+                           "download_count":  2,
                            "browser_download_url":  "https://github.com/kunichiro-art/wolf-music-releases/releases/download/v1.0.4.22/Wolf-Music-Setup-1.0.4.22.exe"
                        }
                    ]
