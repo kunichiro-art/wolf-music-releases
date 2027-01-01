@@ -1,5 +1,30 @@
 [
     {
+        "tag_name":  "v1.0.4.27",
+        "name":  "Wolf Music 1.0.4.27",
+        "body":  "Nang cap Dieu khien bang dien thoai sang kien truc GitHub Pages + Dang nhap Google + Cloudflare Worker Relay + ma PIN 4 so (chi chu may khop tai khoan Google moi dieu khien duoc, chay duoc ca Wi-Fi va 4G/5G, khong con loi man hinh den / chan tuong lua).",
+        "draft":  false,
+        "prerelease":  false,
+        "published_at":  "2027-01-01T16:32:54Z",
+        "html_url":  "https://github.com/kunichiro-art/wolf-music-releases/releases/tag/v1.0.4.27",
+        "assets":  [
+                       {
+                           "name":  "wolf-music-portable-1.0.4.27.zip",
+                           "size":  22660998,
+                           "digest":  "sha256:da018250207511fd98e0350dca0f6440df44b862a528e23b04110c4b310d853a",
+                           "download_count":  0,
+                           "browser_download_url":  "https://github.com/kunichiro-art/wolf-music-releases/releases/download/v1.0.4.27/wolf-music-portable-1.0.4.27.zip"
+                       },
+                       {
+                           "name":  "Wolf-Music-Setup-1.0.4.27.exe",
+                           "size":  17369415,
+                           "digest":  "sha256:df5f1f4829df7960f55ab4223ab1e004ee400511eb481eeb4ba965f8e2919f1f",
+                           "download_count":  0,
+                           "browser_download_url":  "https://github.com/kunichiro-art/wolf-music-releases/releases/download/v1.0.4.27/Wolf-Music-Setup-1.0.4.27.exe"
+                       }
+                   ]
+    },
+    {
         "tag_name":  "v1.0.4.26",
         "name":  "Wolf Music 1.0.4.26",
         "body":  "7 tinh nang moi 100% Rust: Tu doi EQ theo thiet bi am thanh; Tuy chinh rieng tung bai hat (Start/End/Volume/EQ) + Sua tag \u0026 .lrc nhac Local; AutoMix chuyen bai thong minh; Tach giong hat Karaoke (Vocal Remover DSP); Dieu khien dien thoai qua Wi-Fi noi bo (QR + PIN); Dong ho tap trung Pomodoro tich hop nhac \u0026 Dynamic Island; Smart Playlists tu dong tu Wolf Wrapped \u0026 Nhac Local Hi-Res.",
@@ -12,14 +37,14 @@
                            "name":  "wolf-music-portable-1.0.4.26.zip",
                            "size":  22623988,
                            "digest":  "sha256:8f1332b27c8c0f37fd9ab47a19fc5ac94438c5d27e1b3930de06fd21ca51d3bf",
-                           "download_count":  0,
+                           "download_count":  1,
                            "browser_download_url":  "https://github.com/kunichiro-art/wolf-music-releases/releases/download/v1.0.4.26/wolf-music-portable-1.0.4.26.zip"
                        },
                        {
                            "name":  "Wolf-Music-Setup-1.0.4.26.exe",
                            "size":  17360566,
                            "digest":  "sha256:390bc8fe6aa4a55fab2bcaac1bf54a79b8f5a1e1fd40220995f14d70e3dda113",
-                           "download_count":  0,
+                           "download_count":  2,
                            "browser_download_url":  "https://github.com/kunichiro-art/wolf-music-releases/releases/download/v1.0.4.26/Wolf-Music-Setup-1.0.4.26.exe"
                        }
                    ]
