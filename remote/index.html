@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Wolf Music Remote</title>
+  <meta name="theme-color" content="#09090d">
+  <link rel="icon" type="image/png" href="../assets/icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <style>
+    :root {
+      --bg: #08080c;
+      --surface: rgba(255, 255, 255, 0.06);
+      --surface-strong: rgba(255, 255, 255, 0.11);
+      --border: rgba(255, 255, 255, 0.14);
+      --text: #f5f5f8;
+      --dim: #a1a1b5;
+      --accent: #fa2d48;
+      --ok: #30d158;
+      --warn: #ffd60a;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(60vmax 60vmax at 15% 10%, rgba(250, 45, 72, 0.22), transparent 60%),
+        radial-gradient(50vmax 50vmax at 85% 90%, rgba(94, 92, 230, 0.20), transparent 60%),
+        var(--bg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 16px;
+      overflow-x: hidden;
+    }
+    .ambient {
+      position: fixed;
+      inset: -15%;
+      z-index: -1;
+      background-size: cover;
+      background-position: center;
+      filter: blur(80px) saturate(1.5) brightness(0.42);
+      opacity: 0;
+      transition: opacity 0.6s ease;
+      pointer-events: none;
+    }
+    .ambient.on { opacity: 1; }
+    .topbar {
+      position: fixed;
+      top: 14px;
+      left: 16px;
+      right: 16px;
+      max-width: 420px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 10;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: -0.01em;
+    }
+    .brand img { width: 26px; height: 26px; border-radius: 7px; }
+    .pill-btn {
+      background: var(--surface);
+      backdrop-filter: blur(22px) saturate(1.6);
+      -webkit-backdrop-filter: blur(22px) saturate(1.6);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font: 600 12px/1 'Be Vietnam Pro', sans-serif;
+      cursor: pointer;
+    }
+    .card {
+      width: 100%;
+      max-width: 390px;
+      margin-top: 40px;
+      padding: 24px 22px;
+      border-radius: 28px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.09), rgba(255,255,255,0.04));
+      backdrop-filter: blur(36px) saturate(1.8);
+      -webkit-backdrop-filter: blur(36px) saturate(1.8);
+      border: 1px solid var(--border);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255,255,255,0.22);
+    }
+    .hide { display: none !important; }
+    h1 { font-size: 20px; margin: 0 0 6px; letter-spacing: -0.02em; }
+    .sub { font-size: 13px; color: var(--dim); margin: 0 0 18px; line-height: 1.5; }
+    .label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--dim);
+      margin: 14px 0 6px;
+    }
+    input.text {
+      width: 100%;
+      height: 46px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: rgba(0, 0, 0, 0.30);
+      color: var(--text);
+      padding: 0 14px;
+      font: 600 16px 'JetBrains Mono', monospace;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      outline: none;
+    }
+    input.text:focus { border-color: rgba(255,255,255,0.45); }
+    .gsi-wrap {
+      display: flex;
+      justify-content: center;
+      margin: 14px 0 6px;
+      min-height: 44px;
+    }
+    .user-chip {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      margin-top: 12px;
+    }
+    .user-chip img { width: 32px; height: 32px; border-radius: 999px; object-fit: cover; }
+    .user-chip .meta { flex: 1; min-width: 0; }
+    .user-chip .name { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .user-chip .email { font-size: 11.5px; color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .primary {
+      width: 100%;
+      height: 48px;
+      margin-top: 16px;
+      border: none;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff;
+      font: 700 15px 'Be Vietnam Pro', sans-serif;
+      cursor: pointer;
+      box-shadow: 0 10px 28px rgba(250, 45, 72, 0.35);
+    }
+    .primary:disabled { opacity: 0.5; cursor: not-allowed; }
+    .notice {
+      margin-top: 14px;
+      padding: 11px 13px;
+      border-radius: 14px;
+      background: rgba(250, 45, 72, 0.14);
+      border: 1px solid rgba(250, 45, 72, 0.35);
+      color: #ffd0d7;
+      font-size: 12.5px;
+      line-height: 1.45;
+    }
+    .notice.warn {
+      background: rgba(255, 214, 10, 0.11);
+      border-color: rgba(255, 214, 10, 0.32);
+      color: #fff2b2;
+    }
+    .status-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--dim);
+      margin-bottom: 16px;
+    }
+    .dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--warn);
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+    .dot.ok { background: var(--ok); box-shadow: 0 0 10px var(--ok); }
+    .cover {
+      width: 100%;
+      aspect-ratio: 1;
+      border-radius: 20px;
+      background: rgba(255,255,255,0.06);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+      box-shadow: 0 16px 40px rgba(0,0,0,0.45);
+    }
+    .cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .cover .ph { width: 72px; height: 72px; opacity: 0.7; }
+    .track-head { display: flex; align-items: center; gap: 10px; }
+    .track-info { flex: 1; min-width: 0; }
+    .track-title { font-size: 18px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .track-artist { font-size: 13.5px; color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+    .icon-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .icon-btn.liked { color: var(--accent); border-color: rgba(250,45,72,0.45); background: rgba(250,45,72,0.16); }
+    input[type=range] {
+      width: 100%;
+      accent-color: #fff;
+      cursor: pointer;
+      height: 6px;
+    }
+    .time {
+      display: flex;
+      justify-content: space-between;
+      font: 500 11.5px 'JetBrains Mono', monospace;
+      color: var(--dim);
+      margin-top: 4px;
+    }
+    .controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      margin: 18px 0 16px;
+    }
+    .ctl {
+      width: 54px;
+      height: 54px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 20px;
+    }
+    .ctl.main {
+      width: 68px;
+      height: 68px;
+      background: #fff;
+      color: #0b0b0f;
+      border: none;
+      box-shadow: 0 12px 30px rgba(255,255,255,0.22);
+    }
+    .ctl:active, .icon-btn:active, .primary:active { transform: scale(0.95); }
+    .vol-row { display: flex; align-items: center; gap: 10px; color: var(--dim); }
+    .foot { margin-top: 14px; display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--dim); }
+    .link-btn { background: none; border: none; color: var(--dim); font: 600 12px 'Be Vietnam Pro', sans-serif; cursor: pointer; text-decoration: underline; padding: 4px; }
+  </style>
+</head>
+<body>
+  <div id="ambient" class="ambient"></div>
+
+  <div class="topbar">
+    <div class="brand">
+      <img src="../assets/icon.png" alt="Wolf Music">
+      <span>Wolf Music Remote</span>
+    </div>
+    <button id="lang-btn" class="pill-btn" type="button">EN</button>
+  </div>
+
+  <!-- Setup / Auth Card -->
+  <main id="auth-card" class="card">
+    <h1 id="auth-title">Điều khiển từ điện thoại</h1>
+    <p id="auth-sub" class="sub">Đăng nhập đúng tài khoản Google của chủ máy và nhập mã PIN 4 số hiển thị trong Wolf Music.</p>
+
+    <div id="setup-banner" class="notice warn hide"></div>
+
+    <label class="label" for="room-input" id="lbl-room">Mã phòng</label>
+    <input id="room-input" class="text" type="text" maxlength="12" placeholder="WOLF42" autocomplete="off">
+
+    <div id="gsi-container" class="gsi-wrap"></div>
+
+    <div id="user-chip" class="user-chip hide">
+      <img id="user-avatar" src="" alt="">
+      <div class="meta">
+        <div id="user-name" class="name"></div>
+        <div id="user-email" class="email"></div>
+      </div>
+      <button id="switch-google" class="link-btn" type="button">Đổi</button>
+    </div>
+
+    <label class="label" for="pin-input" id="lbl-pin">Mã PIN (4 số)</label>
+    <input id="pin-input" class="text" type="password" inputmode="numeric" maxlength="4" placeholder="••••" autocomplete="one-time-code">
+
+    <button id="connect-btn" class="primary" type="button" disabled>Kết nối điều khiển</button>
+    <div id="auth-error" class="notice hide"></div>
+  </main>
+
+  <!-- Live Player Card -->
+  <main id="player-card" class="card hide">
+    <div class="status-row">
+      <span><span id="status-dot" class="dot"></span><span id="status-text">Đang kết nối…</span></span>
+      <span id="room-badge" style="font-family:'JetBrains Mono',monospace;"></span>
+    </div>
+
+    <div class="cover">
+      <img id="cover-img" class="hide" src="" alt="">
+      <img id="cover-ph" class="ph" src="../assets/icon.png" alt="">
+    </div>
+
+    <div class="track-head">
+      <div class="track-info">
+        <div id="track-title" class="track-title">Wolf Music</div>
+        <div id="track-artist" class="track-artist">—</div>
+      </div>
+      <button id="like-btn" class="icon-btn" type="button" aria-label="Like">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+          <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+        </svg>
+      </button>
+    </div>
+
+    <div style="margin-top:16px;">
+      <input id="seek" type="range" min="0" max="100" value="0">
+      <div class="time"><span id="pos">0:00</span><span id="dur">0:00</span></div>
+    </div>
+
+    <div class="controls">
+      <button id="prev-btn" class="ctl" type="button" aria-label="Previous">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg>
+      </button>
+      <button id="pp-btn" class="ctl main" type="button" aria-label="Play/Pause">
+        <svg id="pp-icon" width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+      </button>
+      <button id="next-btn" class="ctl" type="button" aria-label="Next">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M16 6h2v12h-2zm-10 12 8.5-6L6 6z"/></svg>
+      </button>
+    </div>
+
+    <div class="vol-row">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+      <input id="vol" type="range" min="0" max="100" value="80">
+      <span id="vol-pct" style="font:500 11.5px 'JetBrains Mono',monospace; width:36px; text-align:right;">80%</span>
+    </div>
+
+    <div class="foot">
+      <span id="owner-label" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:220px;"></span>
+      <button id="logout-btn" class="link-btn" type="button">Đăng xuất</button>
+    </div>
+  </main>
+
+  <script>
+    const RELAY_HTTP = "https://wolf-music-remote.copyright-truongkunisa.workers.dev";
+    const RELAY_WS = RELAY_HTTP.replace(/^http/, "ws");
+    const SESSION_KEY = "wolf_remote_session_v1";
+
+    const I18N = {
+      vi: {
+        title: "Điều khiển từ điện thoại",
+        sub: "Đăng nhập đúng tài khoản Google của chủ máy và nhập mã PIN 4 số hiển thị trong Wolf Music.",
+        room: "Mã phòng",
+        pin: "Mã PIN (4 số)",
+        connect: "Kết nối điều khiển",
+        connecting: "Đang kết nối…",
+        connected: "Đã kết nối",
+        offline: "App trên máy tính đang ngoại tuyến",
+        reconnecting: "Đang kết nối lại…",
+        logout: "Đăng xuất",
+        change: "Đổi",
+        setup: "Máy chủ trung chuyển đã hoạt động. Chủ ứng dụng cần gắn Google OAuth Client ID vào Worker wolf-music-remote để bật nút đăng nhập Google.",
+        err_room_offline: "Không tìm thấy máy tính đang bật phòng này. Hãy bật Điều khiển điện thoại trong Wolf Music.",
+        err_account_mismatch: "Tài khoản Google này không khớp với tài khoản chủ máy đang đăng nhập trên Wolf Music.",
+        err_invalid_pin: "Sai mã PIN. Còn {n} lần thử.",
+        err_pin_locked: "Nhập sai PIN quá nhiều lần. Vui lòng thử lại sau {n} giây.",
+        err_google_not_configured: "Chưa cấu hình Google Client ID trên máy chủ trung chuyển.",
+        err_network: "Không thể kết nối máy chủ. Kiểm tra mạng và thử lại.",
+        err_pin_changed: "Mã PIN trên máy tính đã đổi. Vui lòng nhập mã PIN mới.",
+        err_session_expired: "Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.",
+      },
+      en: {
+        title: "Phone Remote",
+        sub: "Sign in with the owner's Google account and enter the 4-digit PIN shown in Wolf Music.",
+        room: "Room code",
+        pin: "PIN (4 digits)",
+        connect: "Connect remote",
+        connecting: "Connecting…",
+        connected: "Connected",
+        offline: "Desktop app is offline",
+        reconnecting: "Reconnecting…",
+        logout: "Sign out",
+        change: "Switch",
+        setup: "The relay worker is online. Add the Google OAuth Client ID to wolf-music-remote to enable Google Sign-In.",
+        err_room_offline: "No desktop app is online for this room. Enable Phone Remote in Wolf Music.",
+        err_account_mismatch: "This Google account does not match the owner account signed in on Wolf Music.",
+        err_invalid_pin: "Incorrect PIN. {n} attempts left.",
+        err_pin_locked: "Too many wrong PIN attempts. Try again in {n}s.",
+        err_google_not_configured: "Google Client ID is not configured on the relay server yet.",
+        err_network: "Could not reach the relay server. Check your connection and try again.",
+        err_pin_changed: "The PIN was changed on the desktop app. Please enter the new PIN.",
+        err_session_expired: "Your session expired. Please sign in again.",
+      },
+    };
+
+    let lang = (navigator.language || "vi").startsWith("vi") ? "vi" : "en";
+    const t = (k, vars = {}) => {
+      let s = (I18N[lang] && I18N[lang][k]) || I18N.en[k] || k;
+      for (const [vk, vv] of Object.entries(vars)) s = s.replace(`{${vk}}`, vv);
+      return s;
+    };
+
+    const $ = (id) => document.getElementById(id);
+    let googleClientId = "";
+    let idToken = "";
+    let googleUser = null;
+    let session = null;
+    let ws = null;
+    let retryTimer = null;
+    let retryDelay = 1200;
+    let dragSeek = false;
+    let dragVol = false;
+    let lastCover = "";
+
+    function applyLang() {
+      $("lang-btn").textContent = lang === "vi" ? "EN" : "VI";
+      $("auth-title").textContent = t("title");
+      $("auth-sub").textContent = t("sub");
+      $("lbl-room").textContent = t("room");
+      $("lbl-pin").textContent = t("pin");
+      $("connect-btn").textContent = t("connect");
+      $("logout-btn").textContent = t("logout");
+      $("switch-google").textContent = t("change");
+      if (!$("setup-banner").classList.contains("hide")) {
+        $("setup-banner").textContent = t("setup");
+      }
+    }
+
+    function fmtTime(sec) {
+      const s = Math.max(0, Math.floor(sec || 0));
+      return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+    }
+
+    function showAuthError(msg) {
+      const el = $("auth-error");
+      if (!msg) { el.classList.add("hide"); el.textContent = ""; return; }
+      el.textContent = msg;
+      el.classList.remove("hide");
+    }
+
+    function refreshConnectEnabled() {
+      const room = $("room-input").value.trim().toUpperCase();
+      const pin = $("pin-input").value.trim();
+      $("connect-btn").disabled = !(googleClientId && idToken && room.length >= 4 && /^\d{4}$/.test(pin));
+    }
+
+    function decodeJwtPayload(jwt) {
+      try {
+        const b64 = jwt.split(".")[1].replace(/-/g, "+").replace(/_/g, "/");
+        const padded = b64 + "=".repeat((4 - (b64.length % 4)) % 4);
+        return JSON.parse(decodeURIComponent(escape(atob(padded))));
+      } catch {
+        return null;
+      }
+    }
+
+    function renderGoogleButton() {
+      if (!googleClientId || !window.google?.accounts?.id) return;
+      window.google.accounts.id.initialize({
+        client_id: googleClientId,
+        callback: (res) => {
+          idToken = res.credential || "";
+          const p = decodeJwtPayload(idToken);
+          if (p) {
+            googleUser = { email: p.email || "", name: p.name || p.email || "", picture: p.picture || "" };
+            $("user-avatar").src = googleUser.picture;
+            $("user-name").textContent = googleUser.name;
+            $("user-email").textContent = googleUser.email;
+            $("user-chip").classList.remove("hide");
+            $("gsi-container").classList.add("hide");
+            showAuthError("");
+          }
+          refreshConnectEnabled();
+        },
+        auto_select: false,
+      });
+      $("gsi-container").innerHTML = "";
+      window.google.accounts.id.renderButton($("gsi-container"), {
+        theme: "filled_black",
+        size: "large",
+        shape: "pill",
+        width: 280,
+        locale: lang,
+      });
+    }
+
+    function applyState(s) {
+      if (!s) return;
+      $("track-title").textContent = s.title || "Wolf Music";
+      $("track-artist").textContent = s.artist || "—";
+      $("pp-icon").innerHTML = s.playing
+        ? '<path d="M6 5h4v14H6zm8 0h4v14h-4z"/>'
+        : '<path d="M8 5v14l11-7z"/>';
+      const dur = Math.max(0, Number(s.duration_secs) || 0);
+      const pos = Math.max(0, Number(s.position_secs) || 0);
+      $("seek").max = Math.max(1, dur);
+      if (!dragSeek) $("seek").value = Math.min(pos, Math.max(1, dur));
+      $("pos").textContent = fmtTime(pos);
+      $("dur").textContent = fmtTime(dur);
+      const volPct = Math.round((Number(s.volume) || 0) * 100);
+      if (!dragVol) {
+        $("vol").value = volPct;
+        $("vol-pct").textContent = `${volPct}%`;
+      }
+      const liked = Boolean(s.liked);
+      const likeBtn = $("like-btn");
+      likeBtn.classList.toggle("liked", liked);
+      likeBtn.querySelector("svg").setAttribute("fill", liked ? "currentColor" : "none");
+
+      const cover = s.cover_url || "";
+      if (cover !== lastCover) {
+        lastCover = cover;
+        if (cover) {
+          $("cover-img").src = cover;
+          $("cover-img").classList.remove("hide");
+          $("cover-ph").classList.add("hide");
+          $("ambient").style.backgroundImage = `url("${cover}")`;
+          $("ambient").classList.add("on");
+        } else {
+          $("cover-img").classList.add("hide");
+          $("cover-ph").classList.remove("hide");
+          $("ambient").classList.remove("on");
+        }
+      }
+    }
+
+    function setConnStatus(mode) {
+      const dot = $("status-dot");
+      dot.classList.toggle("ok", mode === "connected");
+      $("status-text").textContent = t(mode);
+    }
+
+    function sendCmd(cmd, value) {
+      if (!ws || ws.readyState !== WebSocket.OPEN) return;
+      const msg = { type: "cmd", cmd };
+      if (typeof value === "number") msg.value = value;
+      ws.send(JSON.stringify(msg));
+    }
+
+    function enterPlayer(sess) {
+      session = sess;
+      try { localStorage.setItem(SESSION_KEY, JSON.stringify(sess)); } catch {}
+      $("auth-card").classList.add("hide");
+      $("player-card").classList.remove("hide");
+      $("room-badge").textContent = `#${sess.room}`;
+      $("owner-label").textContent = sess.email || "";
+      if (sess.state) applyState(sess.state);
+      openSocket();
+    }
+
+    function leavePlayer(errKey) {
+      clearTimeout(retryTimer);
+      retryTimer = null;
+      if (ws) { try { ws.close(); } catch {} ws = null; }
+      session = null;
+      try { localStorage.removeItem(SESSION_KEY); } catch {}
+      $("player-card").classList.add("hide");
+      $("auth-card").classList.remove("hide");
+      $("ambient").classList.remove("on");
+      if (errKey) showAuthError(t(errKey));
+      refreshConnectEnabled();
+    }
+
+    function openSocket() {
+      if (!session) return;
+      clearTimeout(retryTimer);
+      setConnStatus("connecting");
+      const url = `${RELAY_WS}/ws?role=client&room=${encodeURIComponent(session.room)}&token=${encodeURIComponent(session.token)}`;
+      ws = new WebSocket(url);
+      ws.onopen = () => { retryDelay = 1200; };
+      ws.onmessage = (ev) => {
+        let msg;
+        try { msg = JSON.parse(ev.data); } catch { return; }
+        if (msg.type === "init") {
+          setConnStatus(msg.host_online ? "connected" : "offline");
+          if (msg.state) applyState(msg.state);
+        } else if (msg.type === "host_online") {
+          setConnStatus("connected");
+        } else if (msg.type === "host_offline") {
+          setConnStatus("offline");
+        } else if (msg.type === "state") {
+          setConnStatus("connected");
+          applyState(msg.state);
+        }
+      };
+      ws.onclose = (ev) => {
+        if (!session) return;
+        if (ev.code === 4001) {
+          leavePlayer("err_pin_changed");
+          return;
+        }
+        if (ev.code === 1006 && retryDelay > 4000) {
+          setConnStatus("reconnecting");
+        } else {
+          setConnStatus("reconnecting");
+        }
+        retryTimer = setTimeout(openSocket, retryDelay);
+        retryDelay = Math.min(10000, Math.round(retryDelay * 1.6));
+      };
+    }
+
+    async function doAuth() {
+      const room = $("room-input").value.trim().toUpperCase();
+      const pin = $("pin-input").value.trim();
+      showAuthError("");
+      $("connect-btn").disabled = true;
+      try {
+        const res = await fetch(`${RELAY_HTTP}/auth`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ room, id_token: idToken, pin }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          if (data.error === "room_offline") showAuthError(t("err_room_offline"));
+          else if (data.error === "account_mismatch") showAuthError(t("err_account_mismatch"));
+          else if (data.error === "invalid_pin") showAuthError(t("err_invalid_pin", { n: data.remaining ?? 0 }));
+          else if (data.error === "pin_locked") showAuthError(t("err_pin_locked", { n: data.retry_after_secs ?? 60 }));
+          else if (data.error === "google_not_configured") showAuthError(t("err_google_not_configured"));
+          else showAuthError(t("err_session_expired"));
+          refreshConnectEnabled();
+          return;
+        }
+        enterPlayer({ room, token: data.token, email: data.email || googleUser?.email || "", state: data.state });
+      } catch {
+        showAuthError(t("err_network"));
+        refreshConnectEnabled();
+      }
+    }
+
+    async function boot() {
+      applyLang();
+      const params = new URLSearchParams(location.search);
+      const urlRoom = (params.get("room") || "").trim().toUpperCase();
+      if (urlRoom) $("room-input").value = urlRoom;
+
+      $("lang-btn").onclick = () => { lang = lang === "vi" ? "en" : "vi"; applyLang(); renderGoogleButton(); };
+      $("room-input").oninput = () => { $("room-input").value = $("room-input").value.toUpperCase().replace(/[^A-Z0-9]/g, ""); refreshConnectEnabled(); };
+      $("pin-input").oninput = () => { $("pin-input").value = $("pin-input").value.replace(/\D/g, "").slice(0, 4); refreshConnectEnabled(); };
+      $("connect-btn").onclick = doAuth;
+      $("switch-google").onclick = () => {
+        idToken = "";
+        googleUser = null;
+        $("user-chip").classList.add("hide");
+        $("gsi-container").classList.remove("hide");
+        renderGoogleButton();
+        refreshConnectEnabled();
+      };
+      $("logout-btn").onclick = () => leavePlayer("");
+      $("prev-btn").onclick = () => sendCmd("prev");
+      $("pp-btn").onclick = () => sendCmd("play_pause");
+      $("next-btn").onclick = () => sendCmd("next");
+      $("like-btn").onclick = () => sendCmd("like");
+      $("seek").oninput = () => { dragSeek = true; $("pos").textContent = fmtTime(Number($("seek").value)); };
+      $("seek").onchange = () => { dragSeek = false; sendCmd("seek", Number($("seek").value)); };
+      $("vol").oninput = () => { dragVol = true; $("vol-pct").textContent = `${$("vol").value}%`; };
+      $("vol").onchange = () => { dragVol = false; sendCmd("volume", Number($("vol").value) / 100); };
+
+      // Resume prior session if room matches (or no room param provided).
+      try {
+        const saved = JSON.parse(localStorage.getItem(SESSION_KEY) || "null");
+        if (saved?.token && saved?.room && (!urlRoom || saved.room === urlRoom)) {
+          enterPlayer(saved);
+        }
+      } catch {}
+
+      try {
+        const cfg = await fetch(`${RELAY_HTTP}/config`).then((r) => r.json());
+        googleClientId = (cfg?.google_client_id || "").trim();
+        if (!googleClientId) {
+          $("setup-banner").textContent = t("setup");
+          $("setup-banner").classList.remove("hide");
+        } else {
+          const waitGsi = setInterval(() => {
+            if (window.google?.accounts?.id) {
+              clearInterval(waitGsi);
+              renderGoogleButton();
+            }
+          }, 150);
+          setTimeout(() => clearInterval(waitGsi), 8000);
+        }
+      } catch {
+        showAuthError(t("err_network"));
+      }
+      refreshConnectEnabled();
+    }
+
+    boot();
+  </script>
+</body>
+</html>
