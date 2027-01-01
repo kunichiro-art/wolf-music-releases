@@ -1,0 +1,17 @@
+{
+  "name": "Wolf Music Remote",
+  "short_name": "Wolf Remote",
+  "description": "Remote control Wolf Music from your phone with Google Sign-In and PIN security.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#08080c",
+  "theme_color": "#08080c",
+  "icons": [
+    {
+      "src": "../assets/icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

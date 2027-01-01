@@ -2,10 +2,15 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Wolf Music Remote</title>
-  <meta name="theme-color" content="#09090d">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Wolf Music Mobile</title>
+  <meta name="theme-color" content="#08080c">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Wolf Remote">
+  <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" type="image/png" href="../assets/icon.png">
+  <link rel="apple-touch-icon" href="../assets/icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
@@ -13,16 +18,18 @@
   <style>
     :root {
       --bg: #08080c;
-      --surface: rgba(255, 255, 255, 0.06);
-      --surface-strong: rgba(255, 255, 255, 0.11);
+      --surface: rgba(255, 255, 255, 0.065);
+      --surface-2: rgba(255, 255, 255, 0.11);
       --border: rgba(255, 255, 255, 0.14);
       --text: #f5f5f8;
       --dim: #a1a1b5;
       --accent: #fa2d48;
       --ok: #30d158;
       --warn: #ffd60a;
+      --nav-h: 68px;
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body { height: 100%; }
     body {
       margin: 0;
       min-height: 100dvh;
@@ -32,402 +39,530 @@
         radial-gradient(60vmax 60vmax at 15% 10%, rgba(250, 45, 72, 0.22), transparent 60%),
         radial-gradient(50vmax 50vmax at 85% 90%, rgba(94, 92, 230, 0.20), transparent 60%),
         var(--bg);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 20px 16px;
       overflow-x: hidden;
     }
     .ambient {
-      position: fixed;
-      inset: -15%;
-      z-index: -1;
-      background-size: cover;
-      background-position: center;
-      filter: blur(80px) saturate(1.5) brightness(0.42);
-      opacity: 0;
-      transition: opacity 0.6s ease;
-      pointer-events: none;
+      position: fixed; inset: -18%; z-index: -1;
+      background-size: cover; background-position: center;
+      filter: blur(85px) saturate(1.55) brightness(0.40);
+      opacity: 0; transition: opacity 0.6s ease; pointer-events: none;
     }
     .ambient.on { opacity: 1; }
-    .topbar {
-      position: fixed;
-      top: 14px;
-      left: 16px;
-      right: 16px;
-      max-width: 420px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      z-index: 10;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      font-weight: 700;
-      font-size: 14px;
-      letter-spacing: -0.01em;
-    }
-    .brand img { width: 26px; height: 26px; border-radius: 7px; }
-    .pill-btn {
-      background: var(--surface);
-      backdrop-filter: blur(22px) saturate(1.6);
-      -webkit-backdrop-filter: blur(22px) saturate(1.6);
-      border: 1px solid var(--border);
-      color: var(--text);
-      border-radius: 999px;
-      padding: 6px 12px;
-      font: 600 12px/1 'Be Vietnam Pro', sans-serif;
-      cursor: pointer;
-    }
-    .card {
-      width: 100%;
-      max-width: 390px;
-      margin-top: 40px;
-      padding: 24px 22px;
-      border-radius: 28px;
-      background: linear-gradient(180deg, rgba(255,255,255,0.09), rgba(255,255,255,0.04));
-      backdrop-filter: blur(36px) saturate(1.8);
-      -webkit-backdrop-filter: blur(36px) saturate(1.8);
-      border: 1px solid var(--border);
-      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255,255,255,0.22);
-    }
     .hide { display: none !important; }
+
+    /* Top bar */
+    .topbar {
+      position: sticky; top: 0; z-index: 20;
+      max-width: 480px; margin: 0 auto;
+      padding: calc(10px + env(safe-area-inset-top)) 16px 8px;
+      display: flex; align-items: center; justify-content: space-between;
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+    }
+    .brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 14px; }
+    .brand img { width: 24px; height: 24px; border-radius: 6px; }
+    .top-right { display: flex; align-items: center; gap: 8px; }
+    .pill-btn {
+      background: var(--surface); border: 1px solid var(--border); color: var(--text);
+      border-radius: 999px; padding: 6px 11px; font: 600 11.5px/1 'Be Vietnam Pro', sans-serif;
+      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); cursor: pointer;
+    }
+    .dot { display: inline-block; width: 7px; height: 7px; border-radius: 999px; background: var(--warn); margin-right: 5px; }
+    .dot.ok { background: var(--ok); box-shadow: 0 0 8px var(--ok); }
+
+    /* Auth Gate */
+    .auth-wrap {
+      min-height: calc(100dvh - 70px);
+      display: flex; align-items: center; justify-content: center; padding: 16px;
+    }
+    .glass-card {
+      width: 100%; max-width: 420px; padding: 24px 20px; border-radius: 26px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.095), rgba(255,255,255,0.04));
+      backdrop-filter: blur(36px) saturate(1.8); -webkit-backdrop-filter: blur(36px) saturate(1.8);
+      border: 1px solid var(--border);
+      box-shadow: 0 22px 60px rgba(0,0,0,0.52), inset 0 1px 0 rgba(255,255,255,0.20);
+    }
     h1 { font-size: 20px; margin: 0 0 6px; letter-spacing: -0.02em; }
-    .sub { font-size: 13px; color: var(--dim); margin: 0 0 18px; line-height: 1.5; }
+    .sub { font-size: 13px; color: var(--dim); margin: 0 0 16px; line-height: 1.45; }
     .label {
-      display: block;
-      font-size: 11.5px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--dim);
-      margin: 14px 0 6px;
+      display: block; font-size: 11px; font-weight: 600; text-transform: uppercase;
+      letter-spacing: 0.06em; color: var(--dim); margin: 12px 0 6px;
     }
     input.text {
-      width: 100%;
-      height: 46px;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      background: rgba(0, 0, 0, 0.30);
-      color: var(--text);
-      padding: 0 14px;
-      font: 600 16px 'JetBrains Mono', monospace;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      outline: none;
+      width: 100%; height: 44px; border-radius: 13px; border: 1px solid var(--border);
+      background: rgba(0,0,0,0.32); color: var(--text); padding: 0 13px;
+      font: 600 15px 'JetBrains Mono', monospace; outline: none;
     }
+    input.text.caps { text-transform: uppercase; letter-spacing: 0.14em; }
+    input.text.plain { font-family: 'Be Vietnam Pro', sans-serif; font-weight: 500; font-size: 14px; }
     input.text:focus { border-color: rgba(255,255,255,0.45); }
-    .gsi-wrap {
-      display: flex;
-      justify-content: center;
-      margin: 14px 0 6px;
-      min-height: 44px;
-    }
+    .gsi-wrap { display: flex; justify-content: center; margin: 14px 0 6px; min-height: 44px; }
     .user-chip {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 10px 12px;
-      border-radius: 16px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      margin-top: 12px;
+      display: flex; align-items: center; gap: 10px; padding: 9px 11px;
+      border-radius: 15px; background: var(--surface); border: 1px solid var(--border); margin-top: 10px;
     }
     .user-chip img { width: 32px; height: 32px; border-radius: 999px; object-fit: cover; }
     .user-chip .meta { flex: 1; min-width: 0; }
     .user-chip .name { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .user-chip .email { font-size: 11.5px; color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .primary {
-      width: 100%;
-      height: 48px;
-      margin-top: 16px;
-      border: none;
-      border-radius: 999px;
-      background: var(--accent);
-      color: #fff;
-      font: 700 15px 'Be Vietnam Pro', sans-serif;
-      cursor: pointer;
-      box-shadow: 0 10px 28px rgba(250, 45, 72, 0.35);
+      width: 100%; height: 46px; margin-top: 14px; border: none; border-radius: 999px;
+      background: var(--accent); color: #fff; font: 700 14.5px 'Be Vietnam Pro', sans-serif;
+      cursor: pointer; box-shadow: 0 10px 26px rgba(250,45,72,0.34);
     }
-    .primary:disabled { opacity: 0.5; cursor: not-allowed; }
+    .primary:disabled { opacity: 0.45; cursor: not-allowed; }
     .notice {
-      margin-top: 14px;
-      padding: 11px 13px;
-      border-radius: 14px;
-      background: rgba(250, 45, 72, 0.14);
-      border: 1px solid rgba(250, 45, 72, 0.35);
-      color: #ffd0d7;
-      font-size: 12.5px;
-      line-height: 1.45;
+      margin-top: 12px; padding: 10px 12px; border-radius: 13px; font-size: 12.5px; line-height: 1.4;
+      background: rgba(250,45,72,0.14); border: 1px solid rgba(250,45,72,0.35); color: #ffd0d7;
     }
-    .notice.warn {
-      background: rgba(255, 214, 10, 0.11);
-      border-color: rgba(255, 214, 10, 0.32);
-      color: #fff2b2;
+    .notice.warn { background: rgba(255,214,10,0.11); border-color: rgba(255,214,10,0.32); color: #fff2b2; }
+    .link-btn { background: none; border: none; color: var(--dim); font: 600 12px 'Be Vietnam Pro', sans-serif; cursor: pointer; text-decoration: underline; padding: 4px; }
+
+    /* App Shell */
+    .app-main {
+      max-width: 480px; margin: 0 auto;
+      padding: 6px 16px calc(var(--nav-h) + 26px + env(safe-area-inset-bottom));
     }
-    .status-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 12px;
-      color: var(--dim);
-      margin-bottom: 16px;
+    .section-title { font-size: 18px; font-weight: 700; margin: 6px 0 12px; letter-spacing: -0.02em; }
+    .section-head { display: flex; align-items: center; justify-content: space-between; margin: 6px 0 12px; }
+    .section-head .section-title { margin: 0; }
+
+    /* Now Playing */
+    .np-cover {
+      width: 100%; max-width: 340px; aspect-ratio: 1; margin: 8px auto 18px;
+      border-radius: 22px; background: rgba(255,255,255,0.06); overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 22px 52px rgba(0,0,0,0.52);
     }
-    .dot {
-      display: inline-block;
-      width: 8px;
-      height: 8px;
-      border-radius: 999px;
-      background: var(--warn);
-      margin-right: 6px;
-      vertical-align: middle;
-    }
-    .dot.ok { background: var(--ok); box-shadow: 0 0 10px var(--ok); }
-    .cover {
-      width: 100%;
-      aspect-ratio: 1;
-      border-radius: 20px;
-      background: rgba(255,255,255,0.06);
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 16px;
-      box-shadow: 0 16px 40px rgba(0,0,0,0.45);
-    }
-    .cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .cover .ph { width: 72px; height: 72px; opacity: 0.7; }
+    .np-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .np-cover .ph { width: 72px; height: 72px; opacity: 0.65; }
     .track-head { display: flex; align-items: center; gap: 10px; }
     .track-info { flex: 1; min-width: 0; }
-    .track-title { font-size: 18px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .track-title { font-size: 19px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .track-artist { font-size: 13.5px; color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
     .icon-btn {
-      width: 42px;
-      height: 42px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
+      width: 40px; height: 40px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--text); display: inline-flex; align-items: center;
+      justify-content: center; cursor: pointer; flex-shrink: 0;
     }
     .icon-btn.liked { color: var(--accent); border-color: rgba(250,45,72,0.45); background: rgba(250,45,72,0.16); }
-    input[type=range] {
-      width: 100%;
-      accent-color: #fff;
-      cursor: pointer;
-      height: 6px;
-    }
-    .time {
-      display: flex;
-      justify-content: space-between;
-      font: 500 11.5px 'JetBrains Mono', monospace;
-      color: var(--dim);
-      margin-top: 4px;
-    }
-    .controls {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 18px;
-      margin: 18px 0 16px;
-    }
+    .icon-btn.on { color: var(--accent); border-color: rgba(250,45,72,0.45); }
+    input[type=range] { width: 100%; accent-color: #fff; cursor: pointer; height: 6px; }
+    .time { display: flex; justify-content: space-between; font: 500 11.5px 'JetBrains Mono', monospace; color: var(--dim); margin-top: 5px; }
+    .controls { display: flex; align-items: center; justify-content: space-between; margin: 16px 0 18px; }
     .ctl {
-      width: 54px;
-      height: 54px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      font-size: 20px;
+      width: 52px; height: 52px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--text); display: inline-flex; align-items: center;
+      justify-content: center; cursor: pointer;
     }
-    .ctl.main {
-      width: 68px;
-      height: 68px;
-      background: #fff;
-      color: #0b0b0f;
-      border: none;
-      box-shadow: 0 12px 30px rgba(255,255,255,0.22);
+    .ctl.sm { width: 40px; height: 40px; background: transparent; border-color: transparent; color: var(--dim); }
+    .ctl.sm.on { color: var(--accent); background: rgba(250,45,72,0.14); border-color: rgba(250,45,72,0.3); }
+    .ctl.main { width: 66px; height: 66px; background: #fff; color: #0b0b0f; border: none; box-shadow: 0 12px 30px rgba(255,255,255,0.22); }
+    .ctl:active, .icon-btn:active, .primary:active, .chip:active { transform: scale(0.95); }
+    .vol-row { display: flex; align-items: center; gap: 10px; color: var(--dim); margin-top: 4px; }
+
+    /* Lyrics */
+    .lyrics-box { display: flex; flex-direction: column; gap: 14px; padding: 8px 2px 40px; }
+    .lyr-line {
+      font-size: 20px; font-weight: 600; line-height: 1.38; color: rgba(255,255,255,0.38);
+      transition: color 0.25s, transform 0.25s; cursor: pointer; transform-origin: left center;
     }
-    .ctl:active, .icon-btn:active, .primary:active { transform: scale(0.95); }
-    .vol-row { display: flex; align-items: center; gap: 10px; color: var(--dim); }
-    .foot { margin-top: 14px; display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--dim); }
-    .link-btn { background: none; border: none; color: var(--dim); font: 600 12px 'Be Vietnam Pro', sans-serif; cursor: pointer; text-decoration: underline; padding: 4px; }
+    .lyr-line.active { color: #fff; transform: scale(1.03); text-shadow: 0 2px 24px rgba(250,45,72,0.35); }
+    .lyr-line .trans { display: block; font-size: 13px; font-weight: 400; color: rgba(255,255,255,0.52); margin-top: 3px; }
+    .empty { text-align: center; padding: 48px 20px; color: var(--dim); font-size: 13.5px; line-height: 1.5; }
+
+    /* Lists (Queue / Search / Library) */
+    .row-list { display: flex; flex-direction: column; gap: 8px; }
+    .track-row {
+      display: flex; align-items: center; gap: 11px; padding: 9px 10px; border-radius: 15px;
+      background: var(--surface); border: 1px solid rgba(255,255,255,0.08); cursor: pointer;
+    }
+    .track-row.cur { border-color: rgba(250,45,72,0.5); background: rgba(250,45,72,0.13); }
+    .track-row img, .row-ph { width: 44px; height: 44px; border-radius: 10px; object-fit: cover; flex-shrink: 0; background: rgba(255,255,255,0.08); }
+    .track-row .meta { flex: 1; min-width: 0; }
+    .track-row .t { font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .track-row .a { font-size: 12px; color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+    .row-act {
+      width: 32px; height: 32px; border-radius: 999px; border: 1px solid var(--border);
+      background: rgba(255,255,255,0.06); color: var(--text); font-size: 15px; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+
+    /* Search */
+    .search-bar { display: flex; gap: 8px; margin-bottom: 12px; }
+    .search-btn {
+      padding: 0 16px; border-radius: 13px; border: none; background: var(--accent); color: #fff;
+      font: 600 13.5px 'Be Vietnam Pro', sans-serif; cursor: pointer; flex-shrink: 0;
+    }
+
+    /* Chips & Studio Panels */
+    .seg { display: flex; gap: 6px; background: var(--surface); padding: 4px; border-radius: 999px; border: 1px solid var(--border); margin-bottom: 14px; }
+    .seg button {
+      flex: 1; height: 34px; border: none; border-radius: 999px; background: transparent; color: var(--dim);
+      font: 600 13px 'Be Vietnam Pro', sans-serif; cursor: pointer;
+    }
+    .seg button.active { background: rgba(255,255,255,0.16); color: #fff; }
+    .panel {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
+      padding: 14px 15px; margin-bottom: 12px;
+      backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
+    }
+    .panel-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+    .panel-title { font-size: 14px; font-weight: 700; }
+    .chips { display: flex; flex-wrap: wrap; gap: 7px; }
+    .chip {
+      padding: 7px 12px; border-radius: 999px; border: 1px solid var(--border);
+      background: rgba(255,255,255,0.05); color: var(--text); font: 500 12px 'Be Vietnam Pro', sans-serif; cursor: pointer;
+    }
+    .chip.on { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+    .smart-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 14px; }
+    .smart-card {
+      padding: 13px 12px; border-radius: 16px; border: 1px solid var(--border);
+      background: linear-gradient(135deg, rgba(250,45,72,0.18), rgba(94,92,230,0.16));
+      cursor: pointer; text-align: left; color: var(--text); font-family: inherit;
+    }
+    .smart-card .name { font-size: 13px; font-weight: 700; }
+    .smart-card .cnt { font-size: 11.5px; color: var(--dim); margin-top: 3px; }
+    .pomo-time { font: 700 30px 'JetBrains Mono', monospace; letter-spacing: 0.04em; text-align: center; margin: 6px 0 10px; }
+    .pomo-row { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+    .toggle {
+      width: 44px; height: 26px; border-radius: 999px; border: 1px solid var(--border);
+      background: rgba(255,255,255,0.12); position: relative; cursor: pointer; padding: 0;
+    }
+    .toggle::after {
+      content: ""; position: absolute; top: 2px; left: 2px; width: 20px; height: 20px;
+      border-radius: 999px; background: #fff; transition: transform 0.2s;
+    }
+    .toggle.on { background: var(--accent); border-color: var(--accent); }
+    .toggle.on::after { transform: translateX(18px); }
+
+    /* Bottom Floating Liquid Glass Tab Bar */
+    .tabbar {
+      position: fixed; left: 12px; right: 12px; bottom: max(10px, env(safe-area-inset-bottom));
+      max-width: 456px; margin: 0 auto; height: var(--nav-h); z-index: 30;
+      display: grid; grid-template-columns: repeat(5, 1fr); align-items: center;
+      background: rgba(22, 22, 30, 0.72);
+      backdrop-filter: blur(34px) saturate(1.9); -webkit-backdrop-filter: blur(34px) saturate(1.9);
+      border: 1px solid rgba(255,255,255,0.16); border-radius: 999px;
+      box-shadow: 0 16px 42px rgba(0,0,0,0.58), inset 0 1px 0 rgba(255,255,255,0.22);
+      padding: 0 6px;
+    }
+    .tab {
+      border: none; background: transparent; color: var(--dim); cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+      font: 600 10px 'Be Vietnam Pro', sans-serif; height: 52px; border-radius: 999px;
+    }
+    .tab.active { color: #fff; background: rgba(255,255,255,0.11); }
+    .tab svg { width: 20px; height: 20px; }
   </style>
 </head>
 <body>
   <div id="ambient" class="ambient"></div>
 
-  <div class="topbar">
+  <header class="topbar">
     <div class="brand">
       <img src="../assets/icon.png" alt="Wolf Music">
-      <span>Wolf Music Remote</span>
+      <span>Wolf Remote</span>
     </div>
-    <button id="lang-btn" class="pill-btn" type="button">EN</button>
+    <div class="top-right">
+      <span id="conn-pill" class="pill-btn hide"><span id="status-dot" class="dot"></span><span id="status-text">…</span></span>
+      <button id="lang-btn" class="pill-btn" type="button">EN</button>
+    </div>
+  </header>
+
+  <!-- AUTH GATE -->
+  <div id="auth-wrap" class="auth-wrap">
+    <main class="glass-card">
+      <h1 id="auth-title">Wolf Music Mobile</h1>
+      <p id="auth-sub" class="sub"></p>
+      <div id="setup-banner" class="notice warn hide"></div>
+      <label class="label" for="room-input" id="lbl-room"></label>
+      <input id="room-input" class="text caps" type="text" maxlength="12" placeholder="WOLF42" autocomplete="off">
+      <div id="gsi-container" class="gsi-wrap"></div>
+      <div id="user-chip" class="user-chip hide">
+        <img id="user-avatar" src="" alt="">
+        <div class="meta">
+          <div id="user-name" class="name"></div>
+          <div id="user-email" class="email"></div>
+        </div>
+        <button id="switch-google" class="link-btn" type="button"></button>
+      </div>
+      <label class="label" for="pin-input" id="lbl-pin"></label>
+      <input id="pin-input" class="text caps" type="password" inputmode="numeric" maxlength="4" placeholder="••••" autocomplete="one-time-code">
+      <button id="connect-btn" class="primary" type="button" disabled></button>
+      <div id="auth-error" class="notice hide"></div>
+    </main>
   </div>
 
-  <!-- Setup / Auth Card -->
-  <main id="auth-card" class="card">
-    <h1 id="auth-title">Điều khiển từ điện thoại</h1>
-    <p id="auth-sub" class="sub">Đăng nhập đúng tài khoản Google của chủ máy và nhập mã PIN 4 số hiển thị trong Wolf Music.</p>
+  <!-- FULL MOBILE APP SHELL -->
+  <div id="app-shell" class="hide">
+    <main class="app-main">
+      <!-- TAB 0: NOW PLAYING -->
+      <section id="tab-now">
+        <div class="np-cover">
+          <img id="cover-img" class="hide" src="" alt="">
+          <img id="cover-ph" class="ph" src="../assets/icon.png" alt="">
+        </div>
+        <div class="track-head">
+          <div class="track-info">
+            <div id="track-title" class="track-title">Wolf Music</div>
+            <div id="track-artist" class="track-artist">—</div>
+          </div>
+          <button id="like-btn" class="icon-btn" type="button" aria-label="Like">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+            </svg>
+          </button>
+        </div>
+        <div style="margin-top:16px;">
+          <input id="seek" type="range" min="0" max="100" value="0">
+          <div class="time"><span id="pos">0:00</span><span id="dur">0:00</span></div>
+        </div>
+        <div class="controls">
+          <button id="shuffle-btn" class="ctl sm" type="button" aria-label="Shuffle">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>
+          </button>
+          <button id="prev-btn" class="ctl" type="button" aria-label="Previous">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg>
+          </button>
+          <button id="pp-btn" class="ctl main" type="button" aria-label="Play/Pause">
+            <svg id="pp-icon" width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          </button>
+          <button id="next-btn" class="ctl" type="button" aria-label="Next">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M16 6h2v12h-2zm-10 12 8.5-6L6 6z"/></svg>
+          </button>
+          <button id="repeat-btn" class="ctl sm" type="button" aria-label="Repeat">
+            <svg id="repeat-svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>
+          </button>
+        </div>
+        <div class="vol-row">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+          <input id="vol" type="range" min="0" max="100" value="80">
+          <span id="vol-pct" style="font:500 11.5px 'JetBrains Mono',monospace; width:36px; text-align:right;">80%</span>
+        </div>
+      </section>
 
-    <div id="setup-banner" class="notice warn hide"></div>
+      <!-- TAB 1: LYRICS -->
+      <section id="tab-lyrics" class="hide">
+        <div class="section-title" data-t="tab_lyrics">Lời bài hát</div>
+        <div id="lyrics-list" class="lyrics-box"></div>
+      </section>
 
-    <label class="label" for="room-input" id="lbl-room">Mã phòng</label>
-    <input id="room-input" class="text" type="text" maxlength="12" placeholder="WOLF42" autocomplete="off">
+      <!-- TAB 2: QUEUE -->
+      <section id="tab-queue" class="hide">
+        <div class="section-head">
+          <div class="section-title" data-t="tab_queue">Hàng đợi</div>
+          <button id="queue-clear-btn" class="pill-btn" type="button" data-t="clear_queue">Xóa chờ</button>
+        </div>
+        <div id="queue-list" class="row-list"></div>
+      </section>
 
-    <div id="gsi-container" class="gsi-wrap"></div>
+      <!-- TAB 3: SEARCH -->
+      <section id="tab-search" class="hide">
+        <div class="section-title" data-t="tab_search">Tìm kiếm</div>
+        <form id="search-form" class="search-bar">
+          <input id="search-input" class="text plain" type="search" data-ph="search_ph" placeholder="Tìm bài hát, nghệ sĩ…">
+          <button class="search-btn" type="submit" data-t="search_go">Tìm</button>
+        </form>
+        <div id="search-results" class="row-list"></div>
+      </section>
 
-    <div id="user-chip" class="user-chip hide">
-      <img id="user-avatar" src="" alt="">
-      <div class="meta">
-        <div id="user-name" class="name"></div>
-        <div id="user-email" class="email"></div>
-      </div>
-      <button id="switch-google" class="link-btn" type="button">Đổi</button>
-    </div>
+      <!-- TAB 4: LIBRARY & STUDIO -->
+      <section id="tab-more" class="hide">
+        <div class="seg">
+          <button id="sub-lib-btn" class="active" type="button" data-t="sub_library">Thư viện</button>
+          <button id="sub-studio-btn" type="button" data-t="sub_studio">Âm thanh & Studio</button>
+        </div>
 
-    <label class="label" for="pin-input" id="lbl-pin">Mã PIN (4 số)</label>
-    <input id="pin-input" class="text" type="password" inputmode="numeric" maxlength="4" placeholder="••••" autocomplete="one-time-code">
+        <div id="sub-library">
+          <button id="play-liked-btn" class="track-row" style="width:100%; border:none; margin-bottom:12px; background:linear-gradient(135deg,rgba(250,45,72,0.34),rgba(175,82,222,0.28));" type="button">
+            <div class="row-ph" style="display:flex;align-items:center;justify-content:center;font-size:20px;background:rgba(255,255,255,0.14);">♥</div>
+            <div class="meta" style="text-align:left;">
+              <div class="t" style="color:#fff;" data-t="liked_music">Nhạc đã thích</div>
+              <div class="a" data-t="tap_to_play">Bấm để phát ngay</div>
+            </div>
+          </button>
 
-    <button id="connect-btn" class="primary" type="button" disabled>Kết nối điều khiển</button>
-    <div id="auth-error" class="notice hide"></div>
-  </main>
+          <div class="label" data-t="smart_playlists">Smart Playlists</div>
+          <div id="smart-grid" class="smart-grid"></div>
 
-  <!-- Live Player Card -->
-  <main id="player-card" class="card hide">
-    <div class="status-row">
-      <span><span id="status-dot" class="dot"></span><span id="status-text">Đang kết nối…</span></span>
-      <span id="room-badge" style="font-family:'JetBrains Mono',monospace;"></span>
-    </div>
+          <div class="section-head" style="margin-top:8px;">
+            <div class="label" style="margin:0;" data-t="your_playlists">Playlist của bạn</div>
+            <button id="refresh-lib-btn" class="link-btn" type="button" data-t="refresh">Làm mới</button>
+          </div>
+          <div id="playlists-list" class="row-list"></div>
 
-    <div class="cover">
-      <img id="cover-img" class="hide" src="" alt="">
-      <img id="cover-ph" class="ph" src="../assets/icon.png" alt="">
-    </div>
+          <div class="label" style="margin-top:16px;" data-t="local_files">Nhạc trên máy</div>
+          <div id="locals-list" class="row-list"></div>
+        </div>
 
-    <div class="track-head">
-      <div class="track-info">
-        <div id="track-title" class="track-title">Wolf Music</div>
-        <div id="track-artist" class="track-artist">—</div>
-      </div>
-      <button id="like-btn" class="icon-btn" type="button" aria-label="Like">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
-          <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
-        </svg>
+        <div id="sub-studio" class="hide">
+          <div class="panel">
+            <div class="panel-head">
+              <span class="panel-title">Equalizer</span>
+              <button id="eq-toggle" class="toggle" type="button" aria-label="EQ"></button>
+            </div>
+            <div id="eq-presets" class="chips"></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <span class="panel-title" data-t="vocal_remover">Tách giọng hát (Karaoke)</span>
+              <span id="vr-pct" style="font:600 12px 'JetBrains Mono',monospace; color:var(--dim);">0%</span>
+            </div>
+            <input id="vr-slider" type="range" min="0" max="100" step="5" value="0">
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <span class="panel-title" data-t="fx_presets">Hiệu ứng tốc độ & Reverb</span>
+            </div>
+            <div id="fx-chips" class="chips"></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <span class="panel-title">Pomodoro</span>
+              <span id="pomo-phase" style="font-size:12px;color:var(--dim);"></span>
+            </div>
+            <div id="pomo-time" class="pomo-time">25:00</div>
+            <div class="pomo-row">
+              <button id="pomo-start" class="chip on" type="button" data-t="start">Bắt đầu</button>
+              <button id="pomo-pause" class="chip" type="button" data-t="pause">Tạm dừng</button>
+              <button id="pomo-skip" class="chip" type="button" data-t="skip">Bỏ qua</button>
+              <button id="pomo-reset" class="chip" type="button" data-t="reset">Đặt lại</button>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <span class="panel-title" data-t="sleep_timer">Hẹn giờ ngủ</span>
+              <span id="sleep-left" style="font-size:12px;color:var(--dim);"></span>
+            </div>
+            <div id="sleep-chips" class="chips"></div>
+          </div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 4px;font-size:12px;color:var(--dim);">
+            <span id="owner-footer"></span>
+            <button id="logout-btn" class="link-btn" type="button" data-t="logout">Đăng xuất</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <nav class="tabbar" aria-label="Navigation">
+      <button class="tab active" data-tab="now" type="button">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/></svg>
+        <span data-t="nav_now">Phát</span>
       </button>
-    </div>
-
-    <div style="margin-top:16px;">
-      <input id="seek" type="range" min="0" max="100" value="0">
-      <div class="time"><span id="pos">0:00</span><span id="dur">0:00</span></div>
-    </div>
-
-    <div class="controls">
-      <button id="prev-btn" class="ctl" type="button" aria-label="Previous">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg>
+      <button class="tab" data-tab="lyrics" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h12M4 17h8"/></svg>
+        <span data-t="nav_lyrics">Lời</span>
       </button>
-      <button id="pp-btn" class="ctl main" type="button" aria-label="Play/Pause">
-        <svg id="pp-icon" width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+      <button class="tab" data-tab="queue" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h14M3 12h14M3 18h10M19 15l3 3-3 3"/></svg>
+        <span data-t="nav_queue">Hàng đợi</span>
       </button>
-      <button id="next-btn" class="ctl" type="button" aria-label="Next">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M16 6h2v12h-2zm-10 12 8.5-6L6 6z"/></svg>
+      <button class="tab" data-tab="search" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span data-t="nav_search">Tìm</span>
       </button>
-    </div>
-
-    <div class="vol-row">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
-      <input id="vol" type="range" min="0" max="100" value="80">
-      <span id="vol-pct" style="font:500 11.5px 'JetBrains Mono',monospace; width:36px; text-align:right;">80%</span>
-    </div>
-
-    <div class="foot">
-      <span id="owner-label" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:220px;"></span>
-      <button id="logout-btn" class="link-btn" type="button">Đăng xuất</button>
-    </div>
-  </main>
+      <button class="tab" data-tab="more" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        <span data-t="nav_more">Thêm</span>
+      </button>
+    </nav>
+  </div>
 
   <script>
     const RELAY_HTTP = "https://wolf-music-remote.copyright-truongkunisa.workers.dev";
     const RELAY_WS = RELAY_HTTP.replace(/^http/, "ws");
     const SESSION_KEY = "wolf_remote_session_v1";
 
+    const EQ_PRESETS = ["Flat","Bass boost","Bass reducer","Treble boost","Vocal","Rock","Pop","Electronic","Acoustic","Classical","Late night","Dance","Deep","Hip-Hop","Jazz","Latin","Loudness","Lounge","Piano","R&B","Small speakers","Spoken word"];
+    const FX_PRESETS = [
+      ["normal","Normal"],["sped_up","Sped Up"],["nightcore","Nightcore"],
+      ["slowed_reverb","Slowed + Reverb"],["daycore","Daycore"],["vinyl_warm","Vinyl Warm"],
+    ];
+    const SLEEP_OPTIONS = [0, 15, 30, 45, 60];
+
     const I18N = {
       vi: {
-        title: "Điều khiển từ điện thoại",
+        title: "Wolf Music Mobile",
         sub: "Đăng nhập đúng tài khoản Google của chủ máy và nhập mã PIN 4 số hiển thị trong Wolf Music.",
-        room: "Mã phòng",
-        pin: "Mã PIN (4 số)",
-        connect: "Kết nối điều khiển",
-        connecting: "Đang kết nối…",
-        connected: "Đã kết nối",
-        offline: "App trên máy tính đang ngoại tuyến",
-        reconnecting: "Đang kết nối lại…",
-        logout: "Đăng xuất",
-        change: "Đổi",
-        setup: "Máy chủ trung chuyển đã hoạt động. Chủ ứng dụng cần gắn Google OAuth Client ID vào Worker wolf-music-remote để bật nút đăng nhập Google.",
-        err_room_offline: "Không tìm thấy máy tính đang bật phòng này. Hãy bật Điều khiển điện thoại trong Wolf Music.",
-        err_account_mismatch: "Tài khoản Google này không khớp với tài khoản chủ máy đang đăng nhập trên Wolf Music.",
+        room: "Mã phòng", pin: "Mã PIN (4 số)", connect: "Kết nối",
+        connecting: "Đang nối…", connected: "Live", offline: "Offline", reconnecting: "Nối lại…",
+        logout: "Đăng xuất", change: "Đổi",
+        setup: "Cần gắn Google OAuth Client ID vào Worker wolf-music-remote.",
+        err_room_offline: "Chưa thấy app trên máy tính online cho phòng này.",
+        err_account_mismatch: "Tài khoản Google không khớp với chủ máy.",
         err_invalid_pin: "Sai mã PIN. Còn {n} lần thử.",
-        err_pin_locked: "Nhập sai PIN quá nhiều lần. Vui lòng thử lại sau {n} giây.",
-        err_google_not_configured: "Chưa cấu hình Google Client ID trên máy chủ trung chuyển.",
-        err_network: "Không thể kết nối máy chủ. Kiểm tra mạng và thử lại.",
-        err_pin_changed: "Mã PIN trên máy tính đã đổi. Vui lòng nhập mã PIN mới.",
-        err_session_expired: "Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.",
+        err_pin_locked: "Sai PIN quá nhiều lần. Thử lại sau {n}s.",
+        err_network: "Lỗi kết nối máy chủ.",
+        err_pin_changed: "Mã PIN trên máy tính đã đổi. Nhập PIN mới.",
+        nav_now: "Phát", nav_lyrics: "Lời", nav_queue: "Hàng đợi", nav_search: "Tìm", nav_more: "Thêm",
+        tab_lyrics: "Lời bài hát", tab_queue: "Hàng đợi phát", tab_search: "Tìm kiếm",
+        clear_queue: "Xóa chờ", search_ph: "Tìm bài hát, nghệ sĩ…", search_go: "Tìm",
+        sub_library: "Thư viện", sub_studio: "Âm thanh & Studio",
+        liked_music: "Nhạc đã thích", tap_to_play: "Bấm để phát ngay",
+        smart_playlists: "Smart Playlists", your_playlists: "Playlist của bạn", local_files: "Nhạc trên máy",
+        refresh: "Làm mới", vocal_remover: "Tách giọng hát (Karaoke)", fx_presets: "Hiệu ứng tốc độ & Reverb",
+        start: "Bắt đầu", pause: "Tạm dừng", skip: "Bỏ qua", reset: "Đặt lại", sleep_timer: "Hẹn giờ ngủ",
+        no_lyrics: "Chưa có lời bài hát cho bài này.", no_queue: "Hàng đợi đang trống.",
+        search_hint: "Nhập tên bài hát để tìm trên YouTube Music và nhạc Local.",
+        searching: "Đang tìm…", no_results: "Không tìm thấy bài phù hợp.",
+        off: "Tắt", min_suffix: "p", smart_names: ["Top 7 ngày","Đêm khuya","Lãng quên","Local Hi-Res"],
+        songs_count: "{n} bài",
       },
       en: {
-        title: "Phone Remote",
+        title: "Wolf Music Mobile",
         sub: "Sign in with the owner's Google account and enter the 4-digit PIN shown in Wolf Music.",
-        room: "Room code",
-        pin: "PIN (4 digits)",
-        connect: "Connect remote",
-        connecting: "Connecting…",
-        connected: "Connected",
-        offline: "Desktop app is offline",
-        reconnecting: "Reconnecting…",
-        logout: "Sign out",
-        change: "Switch",
-        setup: "The relay worker is online. Add the Google OAuth Client ID to wolf-music-remote to enable Google Sign-In.",
-        err_room_offline: "No desktop app is online for this room. Enable Phone Remote in Wolf Music.",
-        err_account_mismatch: "This Google account does not match the owner account signed in on Wolf Music.",
-        err_invalid_pin: "Incorrect PIN. {n} attempts left.",
-        err_pin_locked: "Too many wrong PIN attempts. Try again in {n}s.",
-        err_google_not_configured: "Google Client ID is not configured on the relay server yet.",
-        err_network: "Could not reach the relay server. Check your connection and try again.",
-        err_pin_changed: "The PIN was changed on the desktop app. Please enter the new PIN.",
-        err_session_expired: "Your session expired. Please sign in again.",
+        room: "Room code", pin: "PIN (4 digits)", connect: "Connect",
+        connecting: "Linking…", connected: "Live", offline: "Offline", reconnecting: "Retry…",
+        logout: "Sign out", change: "Switch",
+        setup: "Google OAuth Client ID is not configured on wolf-music-remote.",
+        err_room_offline: "No desktop app is online for this room.",
+        err_account_mismatch: "Google account does not match the desktop owner.",
+        err_invalid_pin: "Incorrect PIN. {n} tries left.",
+        err_pin_locked: "Locked due to wrong PINs. Retry in {n}s.",
+        err_network: "Could not reach relay server.",
+        err_pin_changed: "Desktop PIN changed. Enter the new PIN.",
+        nav_now: "Now", nav_lyrics: "Lyrics", nav_queue: "Queue", nav_search: "Search", nav_more: "More",
+        tab_lyrics: "Lyrics", tab_queue: "Up Next", tab_search: "Search",
+        clear_queue: "Clear", search_ph: "Search songs, artists…", search_go: "Go",
+        sub_library: "Library", sub_studio: "Audio & Studio",
+        liked_music: "Liked Music", tap_to_play: "Tap to play",
+        smart_playlists: "Smart Playlists", your_playlists: "Your Playlists", local_files: "Local Files",
+        refresh: "Refresh", vocal_remover: "Vocal Remover (Karaoke)", fx_presets: "Speed & Reverb FX",
+        start: "Start", pause: "Pause", skip: "Skip", reset: "Reset", sleep_timer: "Sleep Timer",
+        no_lyrics: "No lyrics available for this song.", no_queue: "Queue is empty.",
+        search_hint: "Search YouTube Music and your local library.",
+        searching: "Searching…", no_results: "No matching tracks found.",
+        off: "Off", min_suffix: "m", smart_names: ["Top 7 days","Late night","Forgotten","Local Hi-Res"],
+        songs_count: "{n} songs",
       },
     };
 
     let lang = (navigator.language || "vi").startsWith("vi") ? "vi" : "en";
     const t = (k, vars = {}) => {
-      let s = (I18N[lang] && I18N[lang][k]) || I18N.en[k] || k;
-      for (const [vk, vv] of Object.entries(vars)) s = s.replace(`{${vk}}`, vv);
+      let s = (I18N[lang] && I18N[lang][k]) ?? I18N.en[k] ?? k;
+      if (typeof s === "string") for (const [vk, vv] of Object.entries(vars)) s = s.replace(`{${vk}}`, vv);
       return s;
     };
-
     const $ = (id) => document.getElementById(id);
-    let googleClientId = "";
-    let idToken = "";
-    let googleUser = null;
-    let session = null;
-    let ws = null;
-    let retryTimer = null;
-    let retryDelay = 1200;
-    let dragSeek = false;
-    let dragVol = false;
-    let lastCover = "";
 
+    let googleClientId = "", idToken = "", googleUser = null, session = null;
+    let ws = null, retryTimer = null, retryDelay = 1200;
+    let dragSeek = false, dragVol = false, dragVr = false;
+    let lastCover = "", state = null, lyricsLines = [], activeTab = "now", activeLyricIdx = -1;
+    let libLoaded = false;
+
+    function fmtTime(sec) {
+      const s = Math.max(0, Math.floor(sec || 0));
+      return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+    }
+    function esc(s) {
+      return String(s || "").replace(/[&<>"']/g, (c) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+    }
     function applyLang() {
       $("lang-btn").textContent = lang === "vi" ? "EN" : "VI";
       $("auth-title").textContent = t("title");
@@ -435,48 +570,34 @@
       $("lbl-room").textContent = t("room");
       $("lbl-pin").textContent = t("pin");
       $("connect-btn").textContent = t("connect");
-      $("logout-btn").textContent = t("logout");
       $("switch-google").textContent = t("change");
-      if (!$("setup-banner").classList.contains("hide")) {
-        $("setup-banner").textContent = t("setup");
-      }
+      document.querySelectorAll("[data-t]").forEach((el) => { el.textContent = t(el.dataset.t); });
+      document.querySelectorAll("[data-ph]").forEach((el) => { el.placeholder = t(el.dataset.ph); });
+      renderStudioChips();
     }
-
-    function fmtTime(sec) {
-      const s = Math.max(0, Math.floor(sec || 0));
-      return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
-    }
-
     function showAuthError(msg) {
       const el = $("auth-error");
-      if (!msg) { el.classList.add("hide"); el.textContent = ""; return; }
-      el.textContent = msg;
-      el.classList.remove("hide");
+      el.textContent = msg || "";
+      el.classList.toggle("hide", !msg);
     }
-
     function refreshConnectEnabled() {
       const room = $("room-input").value.trim().toUpperCase();
       const pin = $("pin-input").value.trim();
       $("connect-btn").disabled = !(googleClientId && idToken && room.length >= 4 && /^\d{4}$/.test(pin));
     }
-
-    function decodeJwtPayload(jwt) {
+    function decodeJwt(jwt) {
       try {
-        const b64 = jwt.split(".")[1].replace(/-/g, "+").replace(/_/g, "/");
-        const padded = b64 + "=".repeat((4 - (b64.length % 4)) % 4);
-        return JSON.parse(decodeURIComponent(escape(atob(padded))));
-      } catch {
-        return null;
-      }
+        const b = jwt.split(".")[1].replace(/-/g, "+").replace(/_/g, "/");
+        return JSON.parse(decodeURIComponent(escape(atob(b + "=".repeat((4 - b.length % 4) % 4)))));
+      } catch { return null; }
     }
-
-    function renderGoogleButton() {
+    function renderGoogleBtn() {
       if (!googleClientId || !window.google?.accounts?.id) return;
       window.google.accounts.id.initialize({
         client_id: googleClientId,
         callback: (res) => {
           idToken = res.credential || "";
-          const p = decodeJwtPayload(idToken);
+          const p = decodeJwt(idToken);
           if (p) {
             googleUser = { email: p.email || "", name: p.name || p.email || "", picture: p.picture || "" };
             $("user-avatar").src = googleUser.picture;
@@ -488,25 +609,25 @@
           }
           refreshConnectEnabled();
         },
-        auto_select: false,
       });
       $("gsi-container").innerHTML = "";
-      window.google.accounts.id.renderButton($("gsi-container"), {
-        theme: "filled_black",
-        size: "large",
-        shape: "pill",
-        width: 280,
-        locale: lang,
-      });
+      window.google.accounts.id.renderButton($("gsi-container"), { theme: "filled_black", size: "large", shape: "pill", width: 280, locale: lang });
+    }
+    function sendCmd(cmd, extras = {}) {
+      if (!ws || ws.readyState !== WebSocket.OPEN) return;
+      ws.send(JSON.stringify({ type: "cmd", cmd, ...extras }));
+    }
+    function setConnStatus(mode) {
+      $("status-dot").classList.toggle("ok", mode === "connected");
+      $("status-text").textContent = t(mode);
     }
 
     function applyState(s) {
       if (!s) return;
+      state = s;
       $("track-title").textContent = s.title || "Wolf Music";
       $("track-artist").textContent = s.artist || "—";
-      $("pp-icon").innerHTML = s.playing
-        ? '<path d="M6 5h4v14H6zm8 0h4v14h-4z"/>'
-        : '<path d="M8 5v14l11-7z"/>';
+      $("pp-icon").innerHTML = s.playing ? '<path d="M6 5h4v14H6zm8 0h4v14h-4z"/>' : '<path d="M8 5v14l11-7z"/>';
       const dur = Math.max(0, Number(s.duration_secs) || 0);
       const pos = Math.max(0, Number(s.position_secs) || 0);
       $("seek").max = Math.max(1, dur);
@@ -514,102 +635,225 @@
       $("pos").textContent = fmtTime(pos);
       $("dur").textContent = fmtTime(dur);
       const volPct = Math.round((Number(s.volume) || 0) * 100);
-      if (!dragVol) {
-        $("vol").value = volPct;
-        $("vol-pct").textContent = `${volPct}%`;
-      }
-      const liked = Boolean(s.liked);
+      if (!dragVol) { $("vol").value = volPct; $("vol-pct").textContent = `${volPct}%`; }
       const likeBtn = $("like-btn");
-      likeBtn.classList.toggle("liked", liked);
-      likeBtn.querySelector("svg").setAttribute("fill", liked ? "currentColor" : "none");
+      likeBtn.classList.toggle("liked", Boolean(s.liked));
+      likeBtn.querySelector("svg").setAttribute("fill", s.liked ? "currentColor" : "none");
+      $("shuffle-btn").classList.toggle("on", Boolean(s.shuffle));
+      $("repeat-btn").classList.toggle("on", s.repeat && s.repeat !== "off");
+      $("repeat-btn").title = `Repeat: ${s.repeat || "off"}`;
+
+      $("eq-toggle").classList.toggle("on", Boolean(s.eq_on));
+      if (!dragVr) { $("vr-slider").value = s.vocal_remover || 0; $("vr-pct").textContent = `${s.vocal_remover || 0}%`; }
+      $("pomo-phase").textContent = (s.pomodoro_phase || "idle").toUpperCase();
+      $("pomo-time").textContent = s.pomodoro_remaining || "25:00";
+      $("pomo-pause").textContent = s.pomodoro_paused ? t("start") : t("pause");
+      $("sleep-left").textContent = s.sleep_mins_left > 0 ? `${s.sleep_mins_left}${t("min_suffix")}` : t("off");
+      renderStudioChips();
+      renderQueue();
+      highlightLyric(pos * 1000);
 
       const cover = s.cover_url || "";
       if (cover !== lastCover) {
         lastCover = cover;
         if (cover) {
-          $("cover-img").src = cover;
-          $("cover-img").classList.remove("hide");
-          $("cover-ph").classList.add("hide");
-          $("ambient").style.backgroundImage = `url("${cover}")`;
-          $("ambient").classList.add("on");
+          $("cover-img").src = cover; $("cover-img").classList.remove("hide"); $("cover-ph").classList.add("hide");
+          $("ambient").style.backgroundImage = `url("${cover}")`; $("ambient").classList.add("on");
         } else {
-          $("cover-img").classList.add("hide");
-          $("cover-ph").classList.remove("hide");
-          $("ambient").classList.remove("on");
+          $("cover-img").classList.add("hide"); $("cover-ph").classList.remove("hide"); $("ambient").classList.remove("on");
         }
       }
     }
 
-    function setConnStatus(mode) {
-      const dot = $("status-dot");
-      dot.classList.toggle("ok", mode === "connected");
-      $("status-text").textContent = t(mode);
+    function renderLyrics(lines) {
+      lyricsLines = Array.isArray(lines) ? lines : [];
+      activeLyricIdx = -1;
+      const box = $("lyrics-list");
+      if (!lyricsLines.length) {
+        box.innerHTML = `<div class="empty">${t("no_lyrics")}</div>`;
+        return;
+      }
+      box.innerHTML = lyricsLines.map((l, i) =>
+        `<div class="lyr-line" data-i="${i}" data-ms="${l.start_ms || 0}">${esc(l.text)}${l.trans ? `<span class="trans">${esc(l.trans)}</span>` : ""}</div>`
+      ).join("");
+      box.querySelectorAll(".lyr-line").forEach((el) => {
+        el.onclick = () => sendCmd("seek", { value: Math.max(0, Number(el.dataset.ms) / 1000) });
+      });
+    }
+    function highlightLyric(ms) {
+      if (!lyricsLines.length || activeTab !== "lyrics") return;
+      let idx = -1;
+      for (let i = 0; i < lyricsLines.length; i++) {
+        if ((lyricsLines[i].start_ms || 0) <= ms + 120) idx = i;
+        else break;
+      }
+      if (idx === activeLyricIdx) return;
+      activeLyricIdx = idx;
+      const box = $("lyrics-list");
+      box.querySelectorAll(".lyr-line").forEach((el, i) => el.classList.toggle("active", i === idx));
+      if (idx >= 0) {
+        const activeEl = box.querySelector(`[data-i="${idx}"]`);
+        if (activeEl) activeEl.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
     }
 
-    function sendCmd(cmd, value) {
-      if (!ws || ws.readyState !== WebSocket.OPEN) return;
-      const msg = { type: "cmd", cmd };
-      if (typeof value === "number") msg.value = value;
-      ws.send(JSON.stringify(msg));
+    function renderQueue() {
+      const box = $("queue-list");
+      const q = state?.queue || [];
+      const base = state?.queue_index || 0;
+      if (!q.length) { box.innerHTML = `<div class="empty">${t("no_queue")}</div>`; return; }
+      box.innerHTML = q.map((tr, off) => {
+        const idx = base + off;
+        const img = tr.cover_url ? `<img src="${esc(tr.cover_url)}" alt="">` : `<div class="row-ph"></div>`;
+        return `<div class="track-row ${off === 0 ? "cur" : ""}" data-jump="${idx}">
+          ${img}
+          <div class="meta"><div class="t">${esc(tr.title)}</div><div class="a">${esc(tr.artist)}</div></div>
+          ${off > 0 ? `<button class="row-act" data-rem="${idx}" type="button">×</button>` : ""}
+        </div>`;
+      }).join("");
+      box.querySelectorAll("[data-jump]").forEach((el) => {
+        el.onclick = (e) => {
+          if (e.target.closest("[data-rem]")) return;
+          sendCmd("queue_jump", { value: Number(el.dataset.jump) });
+        };
+      });
+      box.querySelectorAll("[data-rem]").forEach((el) => {
+        el.onclick = (e) => { e.stopPropagation(); sendCmd("queue_remove", { value: Number(el.dataset.rem) }); };
+      });
     }
 
-    function enterPlayer(sess) {
+    function renderSearch(tracks) {
+      const box = $("search-results");
+      if (!tracks.length) { box.innerHTML = `<div class="empty">${t("no_results")}</div>`; return; }
+      box.innerHTML = tracks.map((tr, i) => {
+        const img = tr.cover_url ? `<img src="${esc(tr.cover_url)}" alt="">` : `<div class="row-ph"></div>`;
+        return `<div class="track-row" data-play="${i}">
+          ${img}
+          <div class="meta"><div class="t">${esc(tr.title)}</div><div class="a">${esc(tr.artist)}</div></div>
+          <button class="row-act" data-next="${i}" type="button" title="Play next">↪</button>
+          <button class="row-act" data-add="${i}" type="button" title="Enqueue">+</button>
+        </div>`;
+      }).join("");
+      box.querySelectorAll("[data-play]").forEach((el) => {
+        el.onclick = (e) => {
+          if (e.target.closest("[data-next],[data-add]")) return;
+          sendCmd("play_track", { track: tracks[Number(el.dataset.play)] });
+        };
+      });
+      box.querySelectorAll("[data-next]").forEach((el) => {
+        el.onclick = (e) => { e.stopPropagation(); sendCmd("play_next", { track: tracks[Number(el.dataset.next)] }); };
+      });
+      box.querySelectorAll("[data-add]").forEach((el) => {
+        el.onclick = (e) => { e.stopPropagation(); sendCmd("enqueue_track", { track: tracks[Number(el.dataset.add)] }); };
+      });
+    }
+
+    function renderLibrary(data) {
+      libLoaded = true;
+      const smartNames = t("smart_names");
+      const smart = Array.isArray(data.smart) ? data.smart : [];
+      $("smart-grid").innerHTML = smart.map((s) =>
+        `<button class="smart-card" data-smart="${s.index}" type="button">
+          <div class="name">${esc(smartNames[s.index] || "Smart")}</div>
+          <div class="cnt">${t("songs_count", { n: s.count || 0 })}</div>
+        </button>`
+      ).join("");
+      $("smart-grid").querySelectorAll("[data-smart]").forEach((el) => {
+        el.onclick = () => sendCmd("play_smart", { value: Number(el.dataset.smart), flag: false });
+      });
+
+      const pls = Array.isArray(data.playlists) ? data.playlists : [];
+      $("playlists-list").innerHTML = pls.length ? pls.map((p) => {
+        const img = p.cover_url ? `<img src="${esc(p.cover_url)}" alt="">` : `<div class="row-ph"></div>`;
+        return `<div class="track-row" data-pl="${esc(p.id)}">${img}<div class="meta"><div class="t">${esc(p.title)}</div><div class="a">${esc(p.subtitle)}</div></div></div>`;
+      }).join("") : `<div class="empty">—</div>`;
+      $("playlists-list").querySelectorAll("[data-pl]").forEach((el) => {
+        el.onclick = () => sendCmd("play_playlist", { str: el.dataset.pl, flag: false });
+      });
+
+      const locs = Array.isArray(data.locals) ? data.locals : [];
+      $("locals-list").innerHTML = locs.length ? locs.map((tr, i) => {
+        return `<div class="track-row" data-loc="${i}"><div class="row-ph" style="display:flex;align-items:center;justify-content:center;">♪</div><div class="meta"><div class="t">${esc(tr.title)}</div><div class="a">${esc(tr.artist)}</div></div></div>`;
+      }).join("") : `<div class="empty">—</div>`;
+      $("locals-list").querySelectorAll("[data-loc]").forEach((el) => {
+        el.onclick = () => sendCmd("play_local", { value: Number(el.dataset.loc), flag: false });
+      });
+    }
+
+    function renderStudioChips() {
+      const eqCur = state?.eq_preset || "";
+      $("eq-presets").innerHTML = EQ_PRESETS.map((n) => `<button class="chip ${eqCur === n ? "on" : ""}" data-eq="${esc(n)}" type="button">${esc(n)}</button>`).join("");
+      $("eq-presets").querySelectorAll("[data-eq]").forEach((el) => {
+        el.onclick = () => sendCmd("eq_preset", { str: el.dataset.eq });
+      });
+      const fxCur = state?.fx_preset || "normal";
+      $("fx-chips").innerHTML = FX_PRESETS.map(([k, lbl]) => `<button class="chip ${fxCur === k ? "on" : ""}" data-fx="${k}" type="button">${lbl}</button>`).join("");
+      $("fx-chips").querySelectorAll("[data-fx]").forEach((el) => {
+        el.onclick = () => sendCmd("fx_preset", { str: el.dataset.fx });
+      });
+      const slCur = state?.sleep_mins_left || 0;
+      $("sleep-chips").innerHTML = SLEEP_OPTIONS.map((m) =>
+        `<button class="chip ${m === 0 && slCur === 0 ? "on" : ""}" data-sl="${m}" type="button">${m === 0 ? t("off") : `${m}${t("min_suffix")}`}</button>`
+      ).join("");
+      $("sleep-chips").querySelectorAll("[data-sl]").forEach((el) => {
+        el.onclick = () => sendCmd("sleep_timer", { value: Number(el.dataset.sl) });
+      });
+    }
+
+    function switchTab(name) {
+      activeTab = name;
+      ["now","lyrics","queue","search","more"].forEach((k) => {
+        $(`tab-${k}`).classList.toggle("hide", k !== name);
+      });
+      document.querySelectorAll(".tab").forEach((b) => b.classList.toggle("active", b.dataset.tab === name));
+      if (name === "more" && !libLoaded) sendCmd("get_library");
+    }
+
+    function enterApp(sess) {
       session = sess;
       try { localStorage.setItem(SESSION_KEY, JSON.stringify(sess)); } catch {}
-      $("auth-card").classList.add("hide");
-      $("player-card").classList.remove("hide");
-      $("room-badge").textContent = `#${sess.room}`;
-      $("owner-label").textContent = sess.email || "";
+      $("auth-wrap").classList.add("hide");
+      $("app-shell").classList.remove("hide");
+      $("conn-pill").classList.remove("hide");
+      $("owner-footer").textContent = `${sess.email || ""} · #${sess.room}`;
       if (sess.state) applyState(sess.state);
       openSocket();
     }
-
-    function leavePlayer(errKey) {
-      clearTimeout(retryTimer);
-      retryTimer = null;
+    function leaveApp(errKey) {
+      clearTimeout(retryTimer); retryTimer = null;
       if (ws) { try { ws.close(); } catch {} ws = null; }
-      session = null;
+      session = null; libLoaded = false;
       try { localStorage.removeItem(SESSION_KEY); } catch {}
-      $("player-card").classList.add("hide");
-      $("auth-card").classList.remove("hide");
+      $("app-shell").classList.add("hide");
+      $("conn-pill").classList.add("hide");
+      $("auth-wrap").classList.remove("hide");
       $("ambient").classList.remove("on");
       if (errKey) showAuthError(t(errKey));
       refreshConnectEnabled();
     }
-
     function openSocket() {
       if (!session) return;
       clearTimeout(retryTimer);
       setConnStatus("connecting");
-      const url = `${RELAY_WS}/ws?role=client&room=${encodeURIComponent(session.room)}&token=${encodeURIComponent(session.token)}`;
-      ws = new WebSocket(url);
+      ws = new WebSocket(`${RELAY_WS}/ws?role=client&room=${encodeURIComponent(session.room)}&token=${encodeURIComponent(session.token)}`);
       ws.onopen = () => { retryDelay = 1200; };
       ws.onmessage = (ev) => {
-        let msg;
-        try { msg = JSON.parse(ev.data); } catch { return; }
+        let msg; try { msg = JSON.parse(ev.data); } catch { return; }
         if (msg.type === "init") {
           setConnStatus(msg.host_online ? "connected" : "offline");
           if (msg.state) applyState(msg.state);
-        } else if (msg.type === "host_online") {
-          setConnStatus("connected");
-        } else if (msg.type === "host_offline") {
-          setConnStatus("offline");
-        } else if (msg.type === "state") {
-          setConnStatus("connected");
-          applyState(msg.state);
-        }
+          if (msg.lyrics?.lines) renderLyrics(msg.lyrics.lines);
+        } else if (msg.type === "host_online") setConnStatus("connected");
+        else if (msg.type === "host_offline") setConnStatus("offline");
+        else if (msg.type === "state") { setConnStatus("connected"); applyState(msg.state); }
+        else if (msg.type === "lyrics") renderLyrics(msg.lines || []);
+        else if (msg.type === "search_results") renderSearch(msg.tracks || []);
+        else if (msg.type === "library_data") renderLibrary(msg);
       };
       ws.onclose = (ev) => {
         if (!session) return;
-        if (ev.code === 4001) {
-          leavePlayer("err_pin_changed");
-          return;
-        }
-        if (ev.code === 1006 && retryDelay > 4000) {
-          setConnStatus("reconnecting");
-        } else {
-          setConnStatus("reconnecting");
-        }
+        if (ev.code === 4001) { leaveApp("err_pin_changed"); return; }
+        setConnStatus("reconnecting");
         retryTimer = setTimeout(openSocket, retryDelay);
         retryDelay = Math.min(10000, Math.round(retryDelay * 1.6));
       };
@@ -618,12 +862,10 @@
     async function doAuth() {
       const room = $("room-input").value.trim().toUpperCase();
       const pin = $("pin-input").value.trim();
-      showAuthError("");
-      $("connect-btn").disabled = true;
+      showAuthError(""); $("connect-btn").disabled = true;
       try {
         const res = await fetch(`${RELAY_HTTP}/auth`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
+          method: "POST", headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ room, id_token: idToken, pin }),
         });
         const data = await res.json().catch(() => ({}));
@@ -632,75 +874,75 @@
           else if (data.error === "account_mismatch") showAuthError(t("err_account_mismatch"));
           else if (data.error === "invalid_pin") showAuthError(t("err_invalid_pin", { n: data.remaining ?? 0 }));
           else if (data.error === "pin_locked") showAuthError(t("err_pin_locked", { n: data.retry_after_secs ?? 60 }));
-          else if (data.error === "google_not_configured") showAuthError(t("err_google_not_configured"));
-          else showAuthError(t("err_session_expired"));
-          refreshConnectEnabled();
-          return;
+          else showAuthError(t("err_network"));
+          refreshConnectEnabled(); return;
         }
-        enterPlayer({ room, token: data.token, email: data.email || googleUser?.email || "", state: data.state });
-      } catch {
-        showAuthError(t("err_network"));
-        refreshConnectEnabled();
-      }
+        enterApp({ room, token: data.token, email: data.email || googleUser?.email || "", state: data.state });
+      } catch { showAuthError(t("err_network")); refreshConnectEnabled(); }
     }
 
     async function boot() {
       applyLang();
+      $("search-results").innerHTML = `<div class="empty">${t("search_hint")}</div>`;
+      $("lyrics-list").innerHTML = `<div class="empty">${t("no_lyrics")}</div>`;
       const params = new URLSearchParams(location.search);
       const urlRoom = (params.get("room") || "").trim().toUpperCase();
       if (urlRoom) $("room-input").value = urlRoom;
 
-      $("lang-btn").onclick = () => { lang = lang === "vi" ? "en" : "vi"; applyLang(); renderGoogleButton(); };
+      $("lang-btn").onclick = () => { lang = lang === "vi" ? "en" : "vi"; applyLang(); renderGoogleBtn(); };
       $("room-input").oninput = () => { $("room-input").value = $("room-input").value.toUpperCase().replace(/[^A-Z0-9]/g, ""); refreshConnectEnabled(); };
       $("pin-input").oninput = () => { $("pin-input").value = $("pin-input").value.replace(/\D/g, "").slice(0, 4); refreshConnectEnabled(); };
       $("connect-btn").onclick = doAuth;
-      $("switch-google").onclick = () => {
-        idToken = "";
-        googleUser = null;
-        $("user-chip").classList.add("hide");
-        $("gsi-container").classList.remove("hide");
-        renderGoogleButton();
-        refreshConnectEnabled();
-      };
-      $("logout-btn").onclick = () => leavePlayer("");
+      $("switch-google").onclick = () => { idToken = ""; googleUser = null; $("user-chip").classList.add("hide"); $("gsi-container").classList.remove("hide"); renderGoogleBtn(); refreshConnectEnabled(); };
+      $("logout-btn").onclick = () => leaveApp("");
+
       $("prev-btn").onclick = () => sendCmd("prev");
       $("pp-btn").onclick = () => sendCmd("play_pause");
       $("next-btn").onclick = () => sendCmd("next");
       $("like-btn").onclick = () => sendCmd("like");
+      $("shuffle-btn").onclick = () => sendCmd("shuffle");
+      $("repeat-btn").onclick = () => sendCmd("repeat");
       $("seek").oninput = () => { dragSeek = true; $("pos").textContent = fmtTime(Number($("seek").value)); };
-      $("seek").onchange = () => { dragSeek = false; sendCmd("seek", Number($("seek").value)); };
+      $("seek").onchange = () => { dragSeek = false; sendCmd("seek", { value: Number($("seek").value) }); };
       $("vol").oninput = () => { dragVol = true; $("vol-pct").textContent = `${$("vol").value}%`; };
-      $("vol").onchange = () => { dragVol = false; sendCmd("volume", Number($("vol").value) / 100); };
+      $("vol").onchange = () => { dragVol = false; sendCmd("volume", { value: Number($("vol").value) / 100 }); };
 
-      // Resume prior session if room matches (or no room param provided).
+      $("queue-clear-btn").onclick = () => sendCmd("queue_clear");
+      $("search-form").onsubmit = (e) => {
+        e.preventDefault();
+        const q = $("search-input").value.trim();
+        if (!q) return;
+        $("search-results").innerHTML = `<div class="empty">${t("searching")}</div>`;
+        sendCmd("search", { str: q });
+      };
+      $("play-liked-btn").onclick = () => sendCmd("play_liked", { flag: false });
+      $("refresh-lib-btn").onclick = () => sendCmd("get_library");
+      $("sub-lib-btn").onclick = () => { $("sub-lib-btn").classList.add("active"); $("sub-studio-btn").classList.remove("active"); $("sub-library").classList.remove("hide"); $("sub-studio").classList.add("hide"); };
+      $("sub-studio-btn").onclick = () => { $("sub-studio-btn").classList.add("active"); $("sub-lib-btn").classList.remove("active"); $("sub-studio").classList.remove("hide"); $("sub-library").classList.add("hide"); };
+      $("eq-toggle").onclick = () => sendCmd("eq_toggle", { flag: !Boolean(state?.eq_on) });
+      $("vr-slider").oninput = () => { dragVr = true; $("vr-pct").textContent = `${$("vr-slider").value}%`; };
+      $("vr-slider").onchange = () => { dragVr = false; sendCmd("vocal_remover", { value: Number($("vr-slider").value) }); };
+      $("pomo-start").onclick = () => sendCmd("pomodoro_start");
+      $("pomo-pause").onclick = () => sendCmd("pomodoro_pause");
+      $("pomo-skip").onclick = () => sendCmd("pomodoro_skip");
+      $("pomo-reset").onclick = () => sendCmd("pomodoro_reset");
+      document.querySelectorAll(".tab").forEach((b) => { b.onclick = () => switchTab(b.dataset.tab); });
+
       try {
         const saved = JSON.parse(localStorage.getItem(SESSION_KEY) || "null");
-        if (saved?.token && saved?.room && (!urlRoom || saved.room === urlRoom)) {
-          enterPlayer(saved);
-        }
+        if (saved?.token && saved?.room && (!urlRoom || saved.room === urlRoom)) enterApp(saved);
       } catch {}
-
       try {
         const cfg = await fetch(`${RELAY_HTTP}/config`).then((r) => r.json());
         googleClientId = (cfg?.google_client_id || "").trim();
-        if (!googleClientId) {
-          $("setup-banner").textContent = t("setup");
-          $("setup-banner").classList.remove("hide");
-        } else {
-          const waitGsi = setInterval(() => {
-            if (window.google?.accounts?.id) {
-              clearInterval(waitGsi);
-              renderGoogleButton();
-            }
-          }, 150);
-          setTimeout(() => clearInterval(waitGsi), 8000);
+        if (!googleClientId) { $("setup-banner").textContent = t("setup"); $("setup-banner").classList.remove("hide"); }
+        else {
+          const w = setInterval(() => { if (window.google?.accounts?.id) { clearInterval(w); renderGoogleBtn(); } }, 150);
+          setTimeout(() => clearInterval(w), 8000);
         }
-      } catch {
-        showAuthError(t("err_network"));
-      }
+      } catch { showAuthError(t("err_network")); }
       refreshConnectEnabled();
     }
-
     boot();
   </script>
 </body>
