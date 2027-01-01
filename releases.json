@@ -1,5 +1,30 @@
 [
     {
+        "tag_name":  "v1.0.4.28",
+        "name":  "Wolf Music 1.0.4.28",
+        "body":  "Sua loi Dieu khien dien thoai bao chua dang nhap du da dang nhap Google trong app: ho tro doc simpleText va tu dong lay email tu account/accounts_list, kem o nhap nhanh Gmail chu may ngay trong Cai dat -\u003e Am thanh.",
+        "draft":  false,
+        "prerelease":  false,
+        "published_at":  "2027-01-01T17:05:36Z",
+        "html_url":  "https://github.com/kunichiro-art/wolf-music-releases/releases/tag/v1.0.4.28",
+        "assets":  [
+                       {
+                           "name":  "wolf-music-portable-1.0.4.28.zip",
+                           "size":  22670102,
+                           "digest":  "sha256:ff57bf9dbf0d458bea0db4664ac16d3113e43ef3ff1f8ad4db5142d2b71f44ad",
+                           "download_count":  0,
+                           "browser_download_url":  "https://github.com/kunichiro-art/wolf-music-releases/releases/download/v1.0.4.28/wolf-music-portable-1.0.4.28.zip"
+                       },
+                       {
+                           "name":  "Wolf-Music-Setup-1.0.4.28.exe",
+                           "size":  17374667,
+                           "digest":  "sha256:8a9ebce9a6dc973ad098be666d521f70875befbfac562494e334b8ea58324409",
+                           "download_count":  0,
+                           "browser_download_url":  "https://github.com/kunichiro-art/wolf-music-releases/releases/download/v1.0.4.28/Wolf-Music-Setup-1.0.4.28.exe"
+                       }
+                   ]
+    },
+    {
         "tag_name":  "v1.0.4.27",
         "name":  "Wolf Music 1.0.4.27",
         "body":  "Nang cap Dieu khien bang dien thoai sang kien truc GitHub Pages + Dang nhap Google + Cloudflare Worker Relay + ma PIN 4 so (chi chu may khop tai khoan Google moi dieu khien duoc, chay duoc ca Wi-Fi va 4G/5G, khong con loi man hinh den / chan tuong lua).",
@@ -12,14 +37,14 @@
                            "name":  "wolf-music-portable-1.0.4.27.zip",
                            "size":  22660998,
                            "digest":  "sha256:da018250207511fd98e0350dca0f6440df44b862a528e23b04110c4b310d853a",
-                           "download_count":  0,
+                           "download_count":  1,
                            "browser_download_url":  "https://github.com/kunichiro-art/wolf-music-releases/releases/download/v1.0.4.27/wolf-music-portable-1.0.4.27.zip"
                        },
                        {
                            "name":  "Wolf-Music-Setup-1.0.4.27.exe",
                            "size":  17369415,
                            "digest":  "sha256:df5f1f4829df7960f55ab4223ab1e004ee400511eb481eeb4ba965f8e2919f1f",
-                           "download_count":  0,
+                           "download_count":  2,
                            "browser_download_url":  "https://github.com/kunichiro-art/wolf-music-releases/releases/download/v1.0.4.27/Wolf-Music-Setup-1.0.4.27.exe"
                        }
                    ]
