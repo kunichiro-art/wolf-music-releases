@@ -1,5 +1,30 @@
 [
     {
+        "tag_name":  "v1.0.4.26",
+        "name":  "Wolf Music 1.0.4.26",
+        "body":  "7 tinh nang moi 100% Rust: Tu doi EQ theo thiet bi am thanh; Tuy chinh rieng tung bai hat (Start/End/Volume/EQ) + Sua tag \u0026 .lrc nhac Local; AutoMix chuyen bai thong minh; Tach giong hat Karaoke (Vocal Remover DSP); Dieu khien dien thoai qua Wi-Fi noi bo (QR + PIN); Dong ho tap trung Pomodoro tich hop nhac \u0026 Dynamic Island; Smart Playlists tu dong tu Wolf Wrapped \u0026 Nhac Local Hi-Res.",
+        "draft":  false,
+        "prerelease":  false,
+        "published_at":  "2027-01-01T15:59:43Z",
+        "html_url":  "https://github.com/kunichiro-art/wolf-music-releases/releases/tag/v1.0.4.26",
+        "assets":  [
+                       {
+                           "name":  "wolf-music-portable-1.0.4.26.zip",
+                           "size":  22623988,
+                           "digest":  "sha256:8f1332b27c8c0f37fd9ab47a19fc5ac94438c5d27e1b3930de06fd21ca51d3bf",
+                           "download_count":  0,
+                           "browser_download_url":  "https://github.com/kunichiro-art/wolf-music-releases/releases/download/v1.0.4.26/wolf-music-portable-1.0.4.26.zip"
+                       },
+                       {
+                           "name":  "Wolf-Music-Setup-1.0.4.26.exe",
+                           "size":  17360566,
+                           "digest":  "sha256:390bc8fe6aa4a55fab2bcaac1bf54a79b8f5a1e1fd40220995f14d70e3dda113",
+                           "download_count":  0,
+                           "browser_download_url":  "https://github.com/kunichiro-art/wolf-music-releases/releases/download/v1.0.4.26/Wolf-Music-Setup-1.0.4.26.exe"
+                       }
+                   ]
+    },
+    {
         "tag_name":  "v1.0.4.25",
         "name":  "Wolf Music 1.0.4.25",
         "body":  "## Wolf Music 1.0.4.25\n\n### What\u0027s changed\n- feat(eq): Added 24-filter **Parametric EQ** mode (PK/LS/HS/LP/HP) with live log frequency response curve, Preamp dB, **Equalizer APO / AutoEq / Peace .txt import \u0026 export**, 1-click *Copy from 10-band*, and expanded graphic presets from 10 to **22 Apple Music presets**.\n- feat(fx): Added **Sped Up / Nightcore / Slowed + Reverb / Daycore / Vinyl Warm** built-in presets, personal saved presets (\fx_presets.json), and **Remember for this song** per-track speed/pitch/reverb overrides that auto-apply \u0026 restore.\n- feat(library): Added **Local files** library tab (works offline \u0026 signed out) scanning user folders recursively for MP3, FLAC, WAV, M4A, AAC, ALAC, OGG, Opus, and AIFF with tags, ReplayGain, and embedded artwork via lofty + Symphonia decoders.\n- feat(audio): Added **Bit-perfect output (WASAPI Exclusive)** toggle on Windows with live *Intact / Fallback* status, automatic DSP/mixer bypass, immediate release on pause, and graceful fallback to shared mode.\n- i18n: Full EN/VI translations for all new settings and labels; existing UI layout and theme preserved 100%.",
@@ -12,14 +37,14 @@
                            "name":  "wolf-music-portable-1.0.4.25.zip",
                            "size":  22318292,
                            "digest":  "sha256:fac9c8801510688b102c7c19d8f3c571b76476a895b73ad2508f066fe40cc5b8",
-                           "download_count":  0,
+                           "download_count":  1,
                            "browser_download_url":  "https://github.com/kunichiro-art/wolf-music-releases/releases/download/v1.0.4.25/wolf-music-portable-1.0.4.25.zip"
                        },
                        {
                            "name":  "Wolf-Music-Setup-1.0.4.25.exe",
                            "size":  17168880,
                            "digest":  "sha256:78ef01505ce8baf88163e894351ec736d4ef10af3868edac597887fe6dd91002",
-                           "download_count":  0,
+                           "download_count":  2,
                            "browser_download_url":  "https://github.com/kunichiro-art/wolf-music-releases/releases/download/v1.0.4.25/Wolf-Music-Setup-1.0.4.25.exe"
                        }
                    ]
